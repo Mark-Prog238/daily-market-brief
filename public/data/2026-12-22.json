@@ -9,10 +9,10 @@
     { "text": "Brent Oil: $90.49", "tone": "blue" }
   ],
   "files": {
-    "audio": "./files/2026-12-22/04_Audio_Summary_2026-12-22.mp3",
-    "pdf1": "./files/2026-12-22/01_Quick_Summary_2026-12-22.pdf",
-    "pdf2": "./files/2026-12-22/02_Asset_Deep_Dive_2026-12-22.pdf",
-    "pdf3": "./files/2026-12-22/03_News_and_Geopolitics_2026-12-22.pdf"
+    "audio": "/files/2026-12-22/04_Audio_Summary_2026-12-22.mp3",
+    "pdf1": "/files/2026-12-22/01_Quick_Summary_2026-12-22.pdf",
+    "pdf2": "/files/2026-12-22/02_Asset_Deep_Dive_2026-12-22.pdf",
+    "pdf3": "/files/2026-12-22/03_News_and_Geopolitics_2026-12-22.pdf"
   },
   "kpis": [
     { "label": "EUR / USD", "val": "1.0699", "sub": "+0.31% · USD cushion", "tone": "up" },
