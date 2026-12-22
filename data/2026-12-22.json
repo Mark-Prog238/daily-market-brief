@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-22",
+  "displayDate": "Tuesday, December 22, 2026 · 09:00 CET",
+  "regime": "Stagflationary Tightening",
+  "badges": [
+    { "text": "Equities: 4-Day Rally", "tone": "green" },
+    { "text": "Crypto: Extreme Fear (12)", "tone": "red" },
+    { "text": "US 10Y: 4.98% (85% Jan Hike)", "tone": "amber" },
+    { "text": "Brent Oil: $90.49", "tone": "blue" }
+  ],
+  "files": {
+    "audio": "./files/2026-12-22/04_Audio_Summary_2026-12-22.mp3",
+    "pdf1": "./files/2026-12-22/01_Quick_Summary_2026-12-22.pdf",
+    "pdf2": "./files/2026-12-22/02_Asset_Deep_Dive_2026-12-22.pdf",
+    "pdf3": "./files/2026-12-22/03_News_and_Geopolitics_2026-12-22.pdf"
+  },
+  "kpis": [
+    { "label": "EUR / USD", "val": "1.0699", "sub": "+0.31% · USD cushion", "tone": "up" },
+    { "label": "US 10Y Yield", "val": "4.98%", "sub": "85% Jan Fed hike odds", "tone": "down" },
+    { "label": "S&P 500 / Futures", "val": "7,349 / 7,333", "sub": "+0.66% close · -0.22% pre", "tone": "warn" },
+    { "label": "STOXX 600 / DAX", "val": "647 / 25,789", "sub": "+0.50% / +1.27% (Defense)", "tone": "up" },
+    { "label": "Brent / WTI Oil", "val": "$90.49 / $81.51", "sub": "-0.1% · Saudi vs Hormuz", "tone": "warn" },
+    { "label": "Gold Futures", "val": "$3,618", "sub": "-1.19% (52W Hi $5.78k)", "tone": "down" },
+    { "label": "DXY Dollar Index", "val": "106.18", "sub": "-0.11% · ECB @ 2.75%", "tone": "neutral" },
+    { "label": "Bitcoin / F&G", "val": "$44,920", "sub": "Fear 12/100 · -64.4% ATH", "tone": "down" }
+  ],
+  "councilSeats": [
+    {
+      "seat": "Seat 1 · Macro & Geopolitics",
+      "bias": "DEFENSIVE",
+      "tone": "down",
+      "summary": "Brent holding $90.49 (Saudi exports offsetting Hormuz ship attacks) avoids an acute shock but keeps inflation sticky with US 10Y at 4.98% into tomorrow's US PCE print. Unanimous House chip controls shift bias defensive on semis & crypto; EUR/USD at 1.07 cushions unhedged USD holdings."
+    },
+    {
+      "seat": "Seat 2 · Fundamentals & Valuation",
+      "bias": "SOFTWARE TILT",
+      "tone": "up",
+      "summary": "Unanimous House chip controls tilt top conviction toward cash-generative software & custom silicon: (1) GOOGL (~18.8x P/E, Gemini 1/3 cost win), (2) MSFT (23.6x, Azure +48% YoY), (3) NVDA (sized down, <10x fwd P/E). Stretched: META ($114.8B debt, $135–$145B capex) & AAPL (+24.7% YTD)."
+    },
+    {
+      "seat": "Seat 3 · Technicals & Contrarian Risk",
+      "bias": "STAGED BIDS",
+      "tone": "blue",
+      "summary": "US500 -0.22% premarket (7,333) is routine holiday noise—do not chase 4-day V-bounces; keep staggered limit bids below spot. Crypto shows textbook capitulation (F&G 12, 57.9% supply at a loss) vs -$902M/wk ETF outflows & Dec 25 $9.45B Deribit expiry: zero leverage, hard stops."
+    }
+  ],
+  "assets": [
+    {
+      "ticker": "VWCE", "tv": "XETR:VWCE", "name": "Vanguard FTSE All-World UCITS ETF", "cat": "etf", "sym": "€", "dec": 2,
+      "cur": 171.94, "chg1d": "+0.15%", "ytd": "+6.3%", "ath": 173.99, "athDate": "Oct 2026", "dd": "-1.2%",
+      "wLow": 166.15, "wHigh": 172.10, "mLow": 161.28, "mHigh": 172.10, "qLow": 158.26, "qHigh": 173.99, "avg": 165.40,
+      "pe": "15.4x", "cap": "€63.8B", "risk": 3, "conviction": "High", "stance": "Core DCA / Hold", "isBuy": true,
+      "buyZone": "€162–€166", "truckZone": "€142–€148", "invalid": "<€161.70 (Dec low)",
+      "bull": "Low-cost global US/EU/EM diversification; weak EUR (1.07) cushions unhedged USD earnings.",
+      "bear": "Synchronized Fed (4.00–4.25%) and ECB (2.75%) tightening caps multiple expansion.",
+      "council": "Core portfolio anchor. Keep steady monthly DCA and deploy extra tranches on pullbacks to €162–€166."
+    },
+    {
+      "ticker": "SPY", "tv": "AMEX:SPY", "name": "SPDR S&P 500 ETF Trust", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 730.21, "chg1d": "-0.17% pre", "ytd": "+8.4%", "ath": 781.62, "athDate": "Oct 2026", "dd": "-6.6%",
+      "wLow": 696.15, "wHigh": 734.90, "mLow": 688.57, "mHigh": 734.90, "qLow": 665.00, "qHigh": 781.62, "avg": 718.00,
+      "pe": "21.8x", "cap": "$640B", "risk": 4, "conviction": "Medium", "stance": "Hold / Buy Pullbacks", "isBuy": true,
+      "buyZone": "$695–$710", "truckZone": "$635–$660", "invalid": "<$688.57 (Dec 15 low)",
+      "bull": "Broadening 4-day rally (+6.6% since Dec 15) across every S&P 500 sector beyond megacap tech.",
+      "bear": "US 10Y at 4.98% and 85% Jan Fed hike odds create a valuation ceiling pre-PCE.",
+      "council": "Avoid chasing the 4-day bounce into thin holiday volume; accumulate on dips toward $700."
+    },
+    {
+      "ticker": "QQQ", "tv": "NASDAQ:QQQ", "name": "Invesco QQQ Trust (Nasdaq-100)", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 677.59, "chg1d": "+0.52%", "ytd": "+9.2%", "ath": 762.86, "athDate": "Oct 6, 2026", "dd": "-11.2%",
+      "wLow": 649.73, "wHigh": 679.00, "mLow": 644.16, "mHigh": 682.00, "qLow": 620.00, "qHigh": 762.86, "avg": 673.07,
+      "pe": "26.4x", "cap": "$315B", "risk": 5, "conviction": "Medium", "stance": "Slow Buy on Dips", "isBuy": true,
+      "buyZone": "$645–$660", "truckZone": "$580–$610", "invalid": "<$644.16 (Dec 7 low)",
+      "bull": "Strong technical rebound above its 52-week average ($673.07) led by GOOGL, MSFT, AMZN.",
+      "bear": "Semiconductor export bill weighs on chip constituents; rate-sensitive duration.",
+      "council": "Use $645–$660 retests to build tech index exposure rather than chasing near $680."
+    },
+    {
+      "ticker": "GOOGL", "tv": "NASDAQ:GOOGL", "name": "Alphabet Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 290.16, "chg1d": "+2.72%", "ytd": "-8.4%", "ath": 408.61, "athDate": "2026 Peak", "dd": "-29.0%",
+      "wLow": 259.00, "wHigh": 293.00, "mLow": 259.00, "mHigh": 312.00, "qLow": 259.00, "qHigh": 378.00, "avg": 322.00,
+      "pe": "18.8x", "cap": "$3.47T", "risk": 5, "conviction": "High", "stance": "Tranche Buy (#1 Top Pick)", "isBuy": true,
+      "buyZone": "$265–$275", "truckZone": "$235–$250", "invalid": "<$259.00 (52W floor)",
+      "bull": "Custom silicon (TPUs) + Gemini tying Claude Opus at ~1/3 cost insulates margins from GPU export bans; cheapest Mag 7 ex-NVDA.",
+      "bear": "Minor $1B FTC settlement sets precedent for AI feature toggles in education; bounce is +12% off floor.",
+      "council": "Promoted to #1 Fundamental Buy at 09:00 CET. Don't chase the +12% spike—stage limit bids at $265–$275."
+    },
+    {
+      "ticker": "MSFT", "tv": "NASDAQ:MSFT", "name": "Microsoft Corp.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 456.00, "chg1d": "+2.95%", "ytd": "-5.1%", "ath": 559.15, "athDate": "2026 Peak", "dd": "-18.5%",
+      "wLow": 422.29, "wHigh": 465.74, "mLow": 422.29, "mHigh": 482.00, "qLow": 418.00, "qHigh": 530.00, "avg": 472.00,
+      "pe": "23.6x", "cap": "$3.41T", "risk": 4, "conviction": "High", "stance": "Slow Buy (#2 Quality)", "isBuy": true,
+      "buyZone": "$425–$440", "truckZone": "$355–$380", "invalid": "<$422.29 (Dec 16 low)",
+      "bull": "Azure revenue +48% YoY ($33.17B); enterprise FCF shields margins from hardware trade friction; 0.82% dividend.",
+      "bear": "Minor Copilot monetization skepticism and recent West Europe Azure DNS incident.",
+      "council": "#2 Fundamental Buy. High-quality compounder on an 18.5% sale—accumulate steadily below $440."
+    },
+    {
+      "ticker": "NVDA", "tv": "NASDAQ:NVDA", "name": "Nvidia Corp.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 141.44, "chg1d": "+0.16%", "ytd": "-33.0%", "ath": 243.37, "athDate": "Oct 6, 2026", "dd": "-41.9%",
+      "wLow": 128.50, "wHigh": 142.80, "mLow": 117.07, "mHigh": 168.00, "qLow": 117.07, "qHigh": 243.37, "avg": 174.50,
+      "pe": "<10x Fwd", "cap": "$3.45T", "risk": 8, "conviction": "Medium", "stance": "Tranche Buy (#3 · Sized Down)", "isBuy": true,
+      "buyZone": "$125–$132", "truckZone": "$108–$117", "invalid": "<$117.07 (new 52W low)",
+      "bull": "DOJ confirmed no evidence of wrongdoing; trades <10x forward earnings even after a 20% 2028 EPS haircut; 4-day win streak.",
+      "bear": "US House unanimously passed sweeping chip export controls heading to Trump; geopolitical EPS overhang.",
+      "council": "Sized down from #1 to #3 after the unanimous House vote. Deep value is real, but wait for $125–$132 pullbacks."
+    },
+    {
+      "ticker": "AAPL", "tv": "NASDAQ:AAPL", "name": "Apple Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 342.01, "chg1d": "+1.26%", "ytd": "+24.7%", "ath": 350.00, "athDate": "Dec 2026", "dd": "-2.3%",
+      "wLow": 330.50, "wHigh": 345.00, "mLow": 318.00, "mHigh": 350.00, "qLow": 295.00, "qHigh": 350.00, "avg": 312.00,
+      "pe": "33.5x", "cap": "$5.1T", "risk": 5, "conviction": "Medium", "stance": "Hold & Wait for Dip", "isBuy": false,
+      "buyZone": "$310–$322", "truckZone": "$280–$295", "invalid": "<$305.00 (trend break)",
+      "bull": "Top-performing Mag 7 stock of 2026 (+24.7% YTD); fortress cash flows; Yorkville Ives 2027 top pick.",
+      "bear": "Crowded positioning near ATH; $8.5B memory commitments; Michael Burry disclosed short/puts; retaliatory trade risk.",
+      "council": "Hold existing core shares, do not add near ATH—wait for a 6–9% pullback into $310–$322."
+    },
+    {
+      "ticker": "AMZN", "tv": "NASDAQ:AMZN", "name": "Amazon.com Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 270.03, "chg1d": "+2.13%", "ytd": "+14.5%", "ath": 287.20, "athDate": "2026 Peak", "dd": "-6.0%",
+      "wLow": 250.30, "wHigh": 271.50, "mLow": 248.00, "mHigh": 276.00, "qLow": 236.00, "qHigh": 287.20, "avg": 258.00,
+      "pe": "31.2x", "cap": "$2.86T", "risk": 5, "conviction": "Medium", "stance": "Hold & Wait for Dip", "isBuy": false,
+      "buyZone": "$248–$256", "truckZone": "$220–$232", "invalid": "<$248.00 (HL break)",
+      "bull": "Signed 20-year nuclear power deal with Vistra & X-energy securing long-term AI data center power.",
+      "bear": "Heavy AI capex funded in a ~5% 10Y yield environment forces faster ROI scrutiny.",
+      "council": "Strong strategic positioning, but only 6% off ATH—wait for $248–$256 dips to add."
+    },
+    {
+      "ticker": "META", "tv": "NASDAQ:META", "name": "Meta Platforms Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 704.00, "chg1d": "+2.10%", "ytd": "+6.8%", "ath": 779.82, "athDate": "2026 Peak", "dd": "-9.7%",
+      "wLow": 677.91, "wHigh": 712.45, "mLow": 655.00, "mHigh": 725.00, "qLow": 620.00, "qHigh": 779.82, "avg": 688.00,
+      "pe": "27.4x", "cap": "$1.78T", "risk": 7, "conviction": "Cautious", "stance": "Cautious Hold / Trim", "isBuy": false,
+      "buyZone": "$640–$670", "truckZone": "$530–$565", "invalid": "<$677.91 (Dec pivot)",
+      "bull": "Q3 revenue grew +26% YoY to $64.6B; one of only 3 Mag 7 stocks positive in 2026.",
+      "bear": "Total debt doubled to $114.8B, $9.89B legal charge hit FCF, and $135–$145B 2026 capex looms over 2027 guidance.",
+      "council": "Balance-sheet strain makes META the most vulnerable Mag 7 name if rates stay >5%. Wait for $640–$670."
+    },
+    {
+      "ticker": "TSLA", "tv": "NASDAQ:TSLA", "name": "Tesla Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 391.54, "chg1d": "+1.85%", "ytd": "-4.2%", "ath": 488.54, "athDate": "Dec 2024", "dd": "-19.9%",
+      "wLow": 368.00, "wHigh": 396.00, "mLow": 352.00, "mHigh": 405.00, "qLow": 330.00, "qHigh": 438.00, "avg": 378.00,
+      "pe": "85x+", "cap": "$1.25T", "risk": 8, "conviction": "Cautious", "stance": "Tactical Watch", "isBuy": false,
+      "buyZone": "$345–$360", "truckZone": "$290–$315", "invalid": "<$350.00 (range break)",
+      "bull": "High-beta beneficiary of year-end risk-on bounces and autonomy/robotics narrative.",
+      "bear": "Elevated valuation multiple highly sensitive to 4.98% US 10Y yields and auto margin pressure.",
+      "council": "Trading above its quarterly average ($378). Keep on tactical watch; only engage on deeper pullbacks."
+    },
+    {
+      "ticker": "ASML", "tv": "NASDAQ:ASML", "name": "ASML Holding N.V. (EU Semis)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 742.00, "chg1d": "-0.85%", "ytd": "-11.5%", "ath": 1110.09, "athDate": "Jul 2024", "dd": "-33.2%",
+      "wLow": 725.00, "wHigh": 768.00, "mLow": 710.00, "mHigh": 795.00, "qLow": 695.00, "qHigh": 860.00, "avg": 775.00,
+      "pe": "28.0x", "cap": "$292B", "risk": 7, "conviction": "Medium", "stance": "Watch Policy / Slow DCA", "isBuy": true,
+      "buyZone": "$690–$725", "truckZone": "$610–$650", "invalid": "<$690.00 (Q low)",
+      "bull": "Irreplaceable EUV lithography monopoly; EU Commission actively defending ASML against US extraterritorial MATCH Act.",
+      "bear": "Direct crossfire of US chip export controls and China revenue restrictions.",
+      "council": "World-class European moat at -33% off ATH, but wait for Trump chip-bill signing clarity before sizing up."
+    },
+    {
+      "ticker": "MRVL", "tv": "NASDAQ:MRVL", "name": "Marvell Technology (Catalyst)", "cat": "catalyst", "sym": "$", "dec": 2,
+      "cur": 74.50, "chg1d": "+1.40%", "ytd": "-31.0%", "ath": 127.48, "athDate": "Jan 2025", "dd": "-41.6%",
+      "wLow": 69.20, "wHigh": 75.80, "mLow": 66.50, "mHigh": 84.00, "qLow": 66.50, "qHigh": 102.00, "avg": 85.00,
+      "pe": "22.5x Fwd", "cap": "$64B", "risk": 7, "conviction": "Speculative", "stance": "Speculative Buy (Reset)", "isBuy": true,
+      "buyZone": "$67–$72", "truckZone": "$56–$62", "invalid": "<$65.00 (150W EMA)",
+      "bull": "All-stock Lumentum (LITE) merger projected Year-1 EPS accretive; 36 analysts Moderate Buy, 0 Sells, ~76% implied upside.",
+      "bear": "Short-term share dilution overhang and AI infrastructure multiple compression.",
+      "council": "High-asymmetry satellite turnaround pick; scale in near $67–$72 support."
+    },
+    {
+      "ticker": "FSLR", "tv": "NASDAQ:FSLR", "name": "First Solar Inc. (Catalyst)", "cat": "catalyst", "sym": "$", "dec": 2,
+      "cur": 136.40, "chg1d": "+0.95%", "ytd": "-28.5%", "ath": 306.77, "athDate": "Jun 2024", "dd": "-55.5%",
+      "wLow": 131.20, "wHigh": 139.00, "mLow": 130.50, "mHigh": 158.00, "qLow": 130.50, "qHigh": 195.00, "avg": 162.00,
+      "pe": "11.2x Fwd", "cap": "$14.6B", "risk": 8, "conviction": "Speculative", "stance": "Speculative Buy (Reset)", "isBuy": true,
+      "buyZone": "$125–$135", "truckZone": "$105–$118", "invalid": "<$124.00 (support break)",
+      "bull": "33 analysts Moderate Buy (~79% buy tilt, $250.62 consensus target = >70% upside); 92% institutional ownership.",
+      "bear": "Guidance cuts, US solar tax-credit / tariff policy uncertainty, and module oversupply risk.",
+      "council": "Deeply oversold near $133 support; keep position small with strict policy-risk stop."
+    },
+    {
+      "ticker": "BTC", "tv": "BINANCE:BTCUSDT", "name": "Bitcoin", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 44920, "chg1d": "-1.30%", "ytd": "-47.9%", "ath": 126198, "athDate": "Oct 2025", "dd": "-64.4%",
+      "wLow": 43200, "wHigh": 47200, "mLow": 40863, "mHigh": 60200, "qLow": 40863, "qHigh": 83100, "avg": 61500,
+      "pe": "N/A", "cap": "$916B", "risk": 8, "conviction": "Medium", "stance": "Contrarian Slow Buy (Spot)", "isBuy": true,
+      "buyZone": "$40.8k–$43.5k", "truckZone": "$30k–$36k", "invalid": "<$40,863 (cascade)",
+      "bull": "Extreme Fear (12) + 57.9% supply at a loss = textbook capitulation; Strategy bought 1,500 BTC; quantum-exposed BTC fell a record 1.60M BTC in 30d.",
+      "bear": "Spot BTC ETFs saw -$902.4M wk / -$114.6M Mon outflows; 4.98% 10Y yield; $9.45B Dec 25 Deribit expiry gamma risk.",
+      "council": "Spot only, zero leverage. Stagger small contrarian bids in $40.8k–$43.5k around Dec 25 expiry; save heavy conviction for $30k–$36k."
+    },
+    {
+      "ticker": "ETH", "tv": "BINANCE:ETHUSDT", "name": "Ethereum", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 1464, "chg1d": "-2.80%", "ytd": "-54.0%", "ath": 4950, "athDate": "Aug 2025", "dd": "-70.4%",
+      "wLow": 1420, "wHigh": 1590, "mLow": 1350, "mHigh": 2000, "qLow": 1350, "qHigh": 2750, "avg": 1980,
+      "pe": "N/A", "cap": "$176B", "risk": 9, "conviction": "Cautious", "stance": "Slow Buy (Secondary)", "isBuy": true,
+      "buyZone": "$1,280–$1,400", "truckZone": "$950–$1,100", "invalid": "<$1,250 (breakdown)",
+      "bull": "Deep -70% drawdown creates strong long-term mean-reversion convexity if liquidity turns.",
+      "bear": "L1 competition and weaker institutional ETF demand than Bitcoin.",
+      "council": "Keep smaller than BTC allocation; accumulate patiently in $1,280–$1,400 spot only."
+    },
+    {
+      "ticker": "SOL", "tv": "BINANCE:SOLUSDT", "name": "Solana", "cat": "crypto", "sym": "$", "dec": 2,
+      "cur": 56.91, "chg1d": "-3.45%", "ytd": "-61.0%", "ath": 294.00, "athDate": "Jan 2025", "dd": "-80.6%",
+      "wLow": 55.20, "wHigh": 62.50, "mLow": 52.00, "mHigh": 74.00, "qLow": 52.00, "qHigh": 118.00, "avg": 79.00,
+      "pe": "N/A", "cap": "$28B", "risk": 9, "conviction": "Cautious", "stance": "Cautious Watch", "isBuy": false,
+      "buyZone": "$46–$52 (on base)", "truckZone": "$32–$38", "invalid": "<$45.00 (extension)",
+      "bull": "RWA holder growth continues rising beneath weak price action; high beta on rebounds.",
+      "bear": "Daily downtrend intact; DEX volume hit a 2-year low amid broad altcoin deleveraging.",
+      "council": "Do not catch a falling knife—wait for multi-day base formation in $46–$52."
+    }
+  ],
+  "geopolitics": [
+    { "region": "US / China / EU", "impact": "HIGH", "title": "US House Unanimously Passes Sweeping Chip Export Controls", "detail": "Legislation heads to President Trump's desk after Senate passage. The European Commission formally objected to the US MATCH Act over extraterritorial reach affecting European suppliers like ASML. Asian chipmakers sold off overnight (SK Hynix -4.5%, Kospi -1.8%)." },
+    { "region": "Middle East / Oil", "impact": "HIGH", "title": "Trump to Host Israeli PM Gadi Eisenkot; Brent Holds $90.49", "detail": "Iran, Gaza demilitarization, and regional security dominate the agenda. Saudi crude exports surged to their highest level since February, offsetting renewed ship attacks in the Strait of Hormuz (Brent $90.49, WTI $81.51)." },
+    { "region": "Central Banks", "impact": "HIGH", "title": "Fed (4.00–4.25%) & ECB (2.75%) Locked in Tightening Mode", "detail": "Persistent 2026 energy inflation forced synchronized 25 bps hikes this month (ECB's 3rd hike of 2026). Markets price an 85% probability of another Fed hike in January 2027. Bank of England held at 4.0%." },
+    { "region": "Europe / Asia", "impact": "MEDIUM", "title": "Ukraine EU Bid Friction, Crimea Strike & North Korea Nuclear Expansion", "detail": "Ukraine's EU membership bid hit friction with Europe's farm lobby as Russia reported a fresh Crimea bridge strike. North Korea's Kim Jong Un vowed to expand nuclear forces in 2027. Barrick invoked force majeure at Pakistan's Reko Diq copper-gold mine." }
+  ],
+  "movers": [
+    { "ticker": "MTU / RENK / BAE", "move": "+6.8% / +5.5% / +5.3%", "tone": "up", "detail": "European defense & aerospace led the DAX (+1.27%) and STOXX 600 (+0.50%) to a 3rd straight gain alongside tariff-relieved automakers." },
+    { "ticker": "LOG.MC (Logista)", "move": "-9.5% (€36.00)", "tone": "down", "detail": "Plunged in Madrid after Altria disclosed plans to sell ~20% of Imperial Brands' indirect stake if an Imperial takeover completes." },
+    { "ticker": "IMB.L (Imperial Brands)", "move": "-4.6% (3,414p)", "tone": "down", "detail": "Unanimously rejected a 4th cash takeover bid (£38.50/sh, £29.1B) from Altria & Japan Tobacco; firm-bid deadline is Thu Dec 24 (18:00 CET)." },
+    { "ticker": "AAL.L & NOVN.SW", "move": "-3.9% / -2.2%", "tone": "down", "detail": "Chile suspended Anglo American's Los Bronces copper mine for 10 days; Novartis's ianalumab missed its Phase III VAYHIT1 primary endpoint." }
+  ],
+  "calendar": [
+    { "when": "Tue Dec 22 · 16:00 CET", "event": "US Consumer Confidence (est. 101.5 vs 103.3) & Richmond Fed", "assets": "S&P 500, QQQ, EUR/USD", "impact": "MEDIUM" },
+    { "when": "Wed Dec 23 · 14:30 CET", "event": "US PCE Inflation (BEA) — Decisive for Jan Fed Hike Odds", "assets": "All Equities, 10Y Yield, BTC/ETH", "impact": "HIGH" },
+    { "when": "Thu Dec 24 · 18:00 CET", "event": "Altria / Japan Tobacco Firm-Bid Deadline for Imperial Brands; Holiday Early Closes", "assets": "IMB.L, LOG.MC, Thin Liquidity", "impact": "MEDIUM" },
+    { "when": "Fri Dec 25 (Holiday)", "event": "$9.45B Deribit Bitcoin Options Expiry (Equity Markets Closed)", "assets": "BTC, ETH, SOL (High Gamma)", "impact": "HIGH" },
+    { "when": "Mon Dec 28", "event": "Year-End Institutional Rebalancing, Tax-Loss Harvesting & Trump Chip-Bill Watch", "assets": "NVDA, ASML, Beaten-Down Tech", "impact": "MEDIUM" }
+  ]
+}
