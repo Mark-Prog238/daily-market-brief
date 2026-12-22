@@ -12,20 +12,9 @@ import {
   Cell,
   ReferenceLine,
 } from "recharts";
-import {
-  TrendingUp,
-  TrendingDown,
-  AlertTriangle,
-  Minus,
-  ArrowUpRight,
-  ShieldAlert,
-  Target,
-  BarChart3,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { DailyReport, KpiItem, GeoItem } from "@/lib/types";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { cn, formatAssetPrice } from "@/lib/utils";
 
 interface OverviewModuleProps {
   report: DailyReport;
@@ -50,49 +39,49 @@ function parsePercent(val: string): number {
 
 function getKpiToneClasses(tone: KpiItem["tone"]): {
   sub: string;
-  accent: string;
+  dot: string;
 } {
   switch (tone) {
     case "up":
       return {
         sub: "text-emerald-400",
-        accent: "border-t-emerald-500/60",
+        dot: "bg-emerald-400",
       };
     case "down":
       return {
-        sub: "text-rose-400",
-        accent: "border-t-rose-500/60",
+        sub: "text-red-400",
+        dot: "bg-red-400",
       };
     case "warn":
       return {
         sub: "text-amber-400",
-        accent: "border-t-amber-500/60",
+        dot: "bg-amber-400",
       };
     default:
       return {
         sub: "text-muted-foreground",
-        accent: "border-t-border",
+        dot: "bg-muted-foreground/40",
       };
   }
 }
 
-function KpiToneIcon({ tone }: { tone: KpiItem["tone"] }) {
-  switch (tone) {
-    case "up":
-      return <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />;
-    case "down":
-      return <TrendingDown className="h-3.5 w-3.5 text-rose-400" />;
-    case "warn":
-      return <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />;
-    default:
-      return <Minus className="h-3.5 w-3.5 text-muted-foreground" />;
+function getGeoImpactTone(impact: GeoItem["impact"]): {
+  dot: string;
+  text: string;
+} {
+  if (impact === "HIGH") {
+    return { dot: "bg-red-400", text: "text-red-400" };
   }
+  if (impact === "MEDIUM") {
+    return { dot: "bg-amber-400", text: "text-amber-400" };
+  }
+  return { dot: "bg-muted-foreground/50", text: "text-muted-foreground" };
 }
 
-function getImpactBadgeVariant(impact: GeoItem["impact"]): "bear" | "warn" | "secondary" {
-  if (impact === "HIGH") return "bear";
-  if (impact === "MEDIUM") return "warn";
-  return "secondary";
+function getRiskColor(risk: number): string {
+  if (risk <= 3) return "text-emerald-400";
+  if (risk <= 6) return "text-amber-400";
+  return "text-red-400";
 }
 
 function YtdTooltip({
@@ -104,18 +93,31 @@ function YtdTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null;
   const item = payload[0].payload;
+  const chgNeg = item.chg1d.trim().startsWith("-");
   return (
-    <div className="rounded-md border border-border bg-popover px-3 py-2 text-xs shadow-lg">
-      <div className="flex items-center justify-between gap-4 font-semibold text-foreground">
-        <span className="font-mono">{item.ticker}</span>
-        <span className={item.ytdNum >= 0 ? "text-emerald-400 tabular-nums" : "text-rose-400 tabular-nums"}>
+    <div className="rounded-md border border-border bg-background px-3 py-2 text-xs shadow-md">
+      <div className="flex items-center justify-between gap-5 font-mono">
+        <span className="font-semibold text-foreground">{item.ticker}</span>
+        <span
+          className={cn(
+            "font-semibold tabular-nums",
+            item.ytdNum >= 0 ? "text-emerald-400" : "text-red-400"
+          )}
+        >
           {item.ytdLabel} YTD
         </span>
       </div>
       <div className="mt-0.5 text-[11px] text-muted-foreground">{item.name}</div>
-      <div className="mt-1 flex items-center justify-between gap-4 border-t border-border pt-1 text-[11px]">
-        <span className="text-muted-foreground">1D Change</span>
-        <span className="font-mono tabular-nums text-foreground">{item.chg1d}</span>
+      <div className="mt-1.5 flex items-center justify-between gap-5 border-t border-border pt-1 text-[11px]">
+        <span className="uppercase tracking-wider text-muted-foreground">1D</span>
+        <span
+          className={cn(
+            "font-mono tabular-nums",
+            chgNeg ? "text-red-400" : "text-emerald-400"
+          )}
+        >
+          {item.chg1d}
+        </span>
       </div>
     </div>
   );
@@ -154,103 +156,119 @@ export function OverviewModule({
 
   const positiveCount = ytdChartData.filter((d) => d.ytdNum >= 0).length;
   const negativeCount = ytdChartData.length - positiveCount;
-  const chartHeight = Math.max(360, ytdChartData.length * 26);
+  const chartHeight = Math.max(360, ytdChartData.length * 25);
 
   return (
-    <div className="space-y-5">
-      {/* 8-Card Macro & FX Barometer Grid */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className="space-y-4">
+      {/* 8-Cell Edge-to-Edge Hairline-Divided Macro & FX Strip */}
+      <section className="space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
             Macro &amp; FX Barometer
           </h2>
-          <Badge variant="outline" className="font-mono text-[10px]">
-            {report.regime}
-          </Badge>
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <span className="text-muted-foreground">Regime</span>
+            <span className="text-foreground">{report.regime}</span>
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-4 xl:grid-cols-8">
           {report.kpis.slice(0, 8).map((kpi) => {
             const toneStyles = getKpiToneClasses(kpi.tone);
             return (
-              <Card
+              <div
                 key={kpi.label}
-                className={`border-t-2 ${toneStyles.accent} transition-colors hover:border-border/80`}
+                className="flex flex-col justify-between bg-card px-3 py-2.5 transition-colors hover:bg-accent/40"
               >
-                <CardContent className="p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                      {kpi.label}
-                    </span>
-                    <KpiToneIcon tone={kpi.tone} />
-                  </div>
-                  <div className="mt-1.5 truncate text-lg font-bold tracking-tight text-foreground tabular-nums">
-                    {kpi.val}
-                  </div>
-                  <div className={`mt-1 truncate text-[11px] font-medium ${toneStyles.sub}`}>
-                    {kpi.sub}
-                  </div>
-                </CardContent>
-              </Card>
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="truncate text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                    {kpi.label}
+                  </span>
+                  <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", toneStyles.dot)} />
+                </div>
+                <div className="mt-1.5 truncate font-mono text-[15px] font-semibold tracking-tight text-foreground tabular-nums">
+                  {kpi.val}
+                </div>
+                <div
+                  className={cn(
+                    "mt-0.5 truncate font-mono text-[11px] tabular-nums",
+                    toneStyles.sub
+                  )}
+                >
+                  {kpi.sub}
+                </div>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* Main Split: YTD Performance Chart + Conviction Setups & Geopolitics */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      {/* Main Split: YTD Performance Chart + Conviction Table & Geopolitics */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* Left: Recharts Horizontal YTD BarChart */}
-        <Card className="xl:col-span-7">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-primary" />
-              <CardTitle>Tracked Universe · YTD Performance (%)</CardTitle>
+        <section className="flex flex-col overflow-hidden rounded-md border border-border bg-card xl:col-span-7">
+          <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+              Tracked Universe · YTD Performance (%)
+            </h3>
+            <div className="flex items-center gap-2.5 font-mono text-[11px] tabular-nums">
+              <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                {positiveCount} UP
+              </span>
+              <span className="text-border">/</span>
+              <span className="inline-flex items-center gap-1.5 text-red-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                {negativeCount} DN
+              </span>
             </div>
-            <div className="flex items-center gap-2">
-              <Badge variant="bull" className="tabular-nums">
-                {positiveCount} Up
-              </Badge>
-              <Badge variant="bear" className="tabular-nums">
-                {negativeCount} Down
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="pt-0">
+          </div>
+
+          <div className="flex-1 px-3 py-3">
             <div style={{ width: "100%", height: chartHeight }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={ytdChartData}
                   layout="vertical"
-                  margin={{ top: 4, right: 24, left: 4, bottom: 4 }}
+                  margin={{ top: 4, right: 20, left: 0, bottom: 4 }}
                 >
                   <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="hsl(240 4% 16%)"
+                    strokeDasharray="2 3"
+                    stroke="hsl(220 11% 14%)"
                     horizontal={false}
                   />
                   <XAxis
                     type="number"
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fill: "hsl(240 5% 58%)", fontSize: 11 }}
-                    axisLine={{ stroke: "hsl(240 4% 20%)" }}
+                    tick={{
+                      fill: "hsl(220 9% 52%)",
+                      fontSize: 10,
+                      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                    }}
+                    axisLine={{ stroke: "hsl(220 11% 18%)" }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="ticker"
-                    width={58}
-                    tick={{ fill: "hsl(0 0% 92%)", fontSize: 11, fontFamily: "monospace" }}
+                    width={54}
+                    tick={{
+                      fill: "hsl(220 15% 88%)",
+                      fontSize: 11,
+                      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                    }}
                     axisLine={false}
                     tickLine={false}
                   />
-                  <ReferenceLine x={0} stroke="hsl(240 5% 36%)" strokeWidth={1} />
+                  <ReferenceLine x={0} stroke="hsl(220 9% 32%)" strokeWidth={1} />
                   <Tooltip
                     content={<YtdTooltip />}
-                    cursor={{ fill: "hsl(240 5% 14% / 0.65)" }}
+                    cursor={{ fill: "hsl(220 12% 13% / 0.65)" }}
                   />
                   <Bar
                     dataKey="ytdNum"
-                    radius={[0, 3, 3, 0]}
-                    barSize={16}
+                    radius={[0, 2, 2, 0]}
+                    barSize={14}
                     onClick={(_data, index) => {
                       const target = ytdChartData[index];
                       if (target) {
@@ -262,126 +280,137 @@ export function OverviewModule({
                     {ytdChartData.map((entry) => (
                       <Cell
                         key={entry.ticker}
-                        fill={entry.ytdNum >= 0 ? "#10b981" : "#f43f5e"}
+                        fill={entry.ytdNum >= 0 ? "#34d399" : "#f87171"}
+                        fillOpacity={0.85}
                       />
                     ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <p className="mt-2 text-[11px] text-muted-foreground">
-              Click any bar to inspect live TradingView chart, valuation bands, and council thesis in the Asset Terminal.
-            </p>
-          </CardContent>
-        </Card>
+          </div>
+
+          <div className="border-t border-border bg-background/40 px-4 py-2 text-[11px] text-muted-foreground">
+            Select any bar to open the live TradingView chart, range structure, and council thesis in the Asset Terminal.
+          </div>
+        </section>
 
         {/* Right: Top Conviction Buy Setups + Top Geopolitical Risks */}
-        <div className="space-y-5 xl:col-span-5">
-          {/* Top Conviction Buy Setups */}
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <div className="flex items-center gap-2">
-                <Target className="h-4 w-4 text-emerald-400" />
-                <CardTitle>Top Conviction Buy Setups</CardTitle>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
+        <div className="space-y-4 xl:col-span-5">
+          {/* Top Conviction Buy Setups Table */}
+          <section className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                Top Conviction Setups
+              </h3>
+              <button
+                type="button"
                 onClick={() => onSwitchModule("terminal")}
-                className="h-6 px-2 text-[11px] text-primary hover:text-primary"
+                className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
               >
-                Full Terminal
+                Terminal
                 <ArrowUpRight className="h-3 w-3" />
-              </Button>
-            </CardHeader>
-            <CardContent className="space-y-2 pt-1">
-              {buySetups.map((asset) => (
-                <button
-                  key={asset.ticker}
-                  type="button"
-                  onClick={() => onOpenTicker(asset.ticker)}
-                  className="group flex w-full items-center justify-between gap-3 rounded-md border border-border/70 bg-secondary/40 px-3 py-2.5 text-left transition-colors hover:border-emerald-500/40 hover:bg-secondary/80"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-foreground group-hover:text-emerald-400">
-                        {asset.ticker}
-                      </span>
-                      <span className="truncate text-[11px] text-muted-foreground">
-                        {asset.name}
-                      </span>
-                    </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px]">
-                      <span className="text-muted-foreground">
-                        Buy Zone:{" "}
-                        <span className="font-mono text-emerald-400">{asset.buyZone}</span>
-                      </span>
-                      <span className="text-muted-foreground">
-                        Risk:{" "}
-                        <span className="font-mono text-foreground tabular-nums">
-                          {asset.risk}/10
+              </button>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border bg-background/60 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <th className="px-4 py-2">Asset</th>
+                    <th className="px-2.5 py-2 text-right">Last</th>
+                    <th className="px-2.5 py-2">Buy Zone</th>
+                    <th className="px-2.5 py-2 text-right">Risk</th>
+                    <th className="px-4 py-2 text-right">Conviction</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {buySetups.map((asset) => (
+                    <tr
+                      key={asset.ticker}
+                      onClick={() => onOpenTicker(asset.ticker)}
+                      className="group cursor-pointer transition-colors hover:bg-accent/50"
+                    >
+                      <td className="px-4 py-2">
+                        <div className="font-mono text-xs font-semibold text-foreground">
+                          {asset.ticker}
+                        </div>
+                        <div className="max-w-[120px] truncate text-[10px] text-muted-foreground">
+                          {asset.name}
+                        </div>
+                      </td>
+                      <td className="px-2.5 py-2 text-right font-mono text-xs tabular-nums text-foreground">
+                        {formatAssetPrice(asset.sym, asset.cur, asset.dec)}
+                      </td>
+                      <td className="px-2.5 py-2 font-mono text-[11px] tabular-nums text-emerald-400">
+                        {asset.buyZone}
+                      </td>
+                      <td className="px-2.5 py-2 text-right font-mono text-[11px] tabular-nums">
+                        <span className={getRiskColor(asset.risk)}>{asset.risk}</span>
+                        <span className="text-muted-foreground">/10</span>
+                      </td>
+                      <td className="px-4 py-2 text-right">
+                        <span className="inline-flex items-center justify-end gap-1.5 font-mono text-[11px] text-foreground">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          {asset.conviction}
                         </span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-                      {asset.sym}
-                      {asset.cur.toLocaleString(undefined, {
-                        minimumFractionDigits: asset.dec,
-                        maximumFractionDigits: asset.dec,
-                      })}
-                    </span>
-                    <Badge variant="bull" className="text-[10px]">
-                      {asset.conviction}
-                    </Badge>
-                  </div>
-                </button>
-              ))}
-            </CardContent>
-          </Card>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {/* Top Geopolitical Risks Summary */}
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <div className="flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-rose-400" />
-                <CardTitle>Top Geopolitical Risks</CardTitle>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
+          <section className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                Geopolitical Risk Desk
+              </h3>
+              <button
+                type="button"
                 onClick={() => onSwitchModule("geopolitics")}
-                className="h-6 px-2 text-[11px] text-primary hover:text-primary"
+                className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
               >
                 Intel Desk
                 <ArrowUpRight className="h-3 w-3" />
-              </Button>
-            </CardHeader>
-            <CardContent className="space-y-2.5 pt-1">
-              {topGeoRisks.map((geo, idx) => (
-                <div
-                  key={`${geo.region}-${idx}`}
-                  className="rounded-md border border-border/70 bg-secondary/30 p-3"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      {geo.region}
-                    </span>
-                    <Badge variant={getImpactBadgeVariant(geo.impact)} className="text-[10px]">
-                      {geo.impact}
-                    </Badge>
+              </button>
+            </div>
+
+            <div className="divide-y divide-border">
+              {topGeoRisks.map((geo, idx) => {
+                const tone = getGeoImpactTone(geo.impact);
+                return (
+                  <div
+                    key={`${geo.region}-${idx}`}
+                    className="px-4 py-2.5 transition-colors hover:bg-accent/40"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                        {geo.region}
+                      </span>
+                      <span
+                        className={cn(
+                          "inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider",
+                          tone.text
+                        )}
+                      >
+                        <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
+                        {geo.impact}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-foreground">
+                      {geo.title}
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
+                      {geo.detail}
+                    </p>
                   </div>
-                  <div className="mt-1 text-xs font-semibold text-foreground">
-                    {geo.title}
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
-                    {geo.detail}
-                  </p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </div>
     </div>

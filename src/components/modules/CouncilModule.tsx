@@ -1,16 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
-  ChevronRight,
-  Filter,
-  Scale,
-  ShieldAlert,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight } from "lucide-react";
 import {
   CartesianGrid,
   Cell,
@@ -23,9 +14,6 @@ import {
   YAxis,
   ZAxis,
 } from "recharts";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { AssetItem, CouncilSeat, DailyReport } from "@/lib/types";
 import { cn, formatAssetPrice } from "@/lib/utils";
 
@@ -47,9 +35,9 @@ interface ScatterPoint {
 }
 
 const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
-  { value: "all", label: "All Assets" },
-  { value: "etf", label: "Core ETFs" },
-  { value: "tech", label: "Mega-Cap Tech" },
+  { value: "all", label: "All" },
+  { value: "etf", label: "ETFs" },
+  { value: "tech", label: "Tech" },
   { value: "catalyst", label: "Catalyst" },
   { value: "crypto", label: "Crypto" },
 ];
@@ -73,62 +61,49 @@ function parseDrawdownPct(asset: AssetItem): number {
   return 0;
 }
 
-function getStanceBadgeVariant(asset: AssetItem): "bull" | "bear" | "warn" | "secondary" {
+function getStanceSignal(asset: AssetItem): { dot: string; text: string } {
   const s = asset.stance.toLowerCase();
-  if (asset.isBuy || s.includes("buy") || s.includes("accumulate")) return "bull";
-  if (s.includes("avoid") || s.includes("trim") || s.includes("sell") || s.includes("reduce")) {
-    return "bear";
+  if (asset.isBuy || s.includes("buy") || s.includes("accumulate")) {
+    return { dot: "bg-emerald-400", text: "text-emerald-400" };
   }
-  if (s.includes("watch") || s.includes("hold") || s.includes("wait")) return "warn";
-  return "secondary";
+  if (s.includes("avoid") || s.includes("trim") || s.includes("sell") || s.includes("reduce")) {
+    return { dot: "bg-red-400", text: "text-red-400" };
+  }
+  if (s.includes("watch") || s.includes("hold") || s.includes("wait")) {
+    return { dot: "bg-amber-400", text: "text-amber-400" };
+  }
+  return { dot: "bg-muted-foreground/50", text: "text-muted-foreground" };
 }
 
 function getScatterColor(point: ScatterPoint): string {
   const s = point.stance.toLowerCase();
-  if (point.isBuy || s.includes("buy") || s.includes("accumulate")) return "#10b981";
+  if (point.isBuy || s.includes("buy") || s.includes("accumulate")) return "#34d399";
   if (s.includes("avoid") || s.includes("trim") || s.includes("sell") || s.includes("reduce")) {
-    return "#ef4444";
+    return "#f87171";
   }
-  return "#f59e0b";
+  return "#fbbf24";
 }
 
-function getRiskTone(risk: number): string {
-  if (risk <= 3) return "text-emerald-400 bg-emerald-500/10 border-emerald-500/25";
-  if (risk <= 6) return "text-amber-400 bg-amber-500/10 border-amber-500/25";
-  return "text-red-400 bg-red-500/10 border-red-500/25";
+function getRiskColor(risk: number): string {
+  if (risk <= 3) return "text-emerald-400";
+  if (risk <= 6) return "text-amber-400";
+  return "text-red-400";
 }
 
-function getSeatAccent(tone: CouncilSeat["tone"]): {
-  border: string;
-  badge: "bull" | "bear" | "warn" | "default";
-  bar: string;
+function getSeatSignal(tone: CouncilSeat["tone"]): {
+  dot: string;
+  text: string;
 } {
   switch (tone) {
     case "up":
-      return {
-        border: "border-emerald-500/25 hover:border-emerald-500/40",
-        badge: "bull",
-        bar: "bg-emerald-500",
-      };
+      return { dot: "bg-emerald-400", text: "text-emerald-400" };
     case "down":
-      return {
-        border: "border-red-500/25 hover:border-red-500/40",
-        badge: "bear",
-        bar: "bg-red-500",
-      };
+      return { dot: "bg-red-400", text: "text-red-400" };
     case "warn":
-      return {
-        border: "border-amber-500/25 hover:border-amber-500/40",
-        badge: "warn",
-        bar: "bg-amber-500",
-      };
+      return { dot: "bg-amber-400", text: "text-amber-400" };
     case "blue":
     default:
-      return {
-        border: "border-primary/25 hover:border-primary/40",
-        badge: "default",
-        bar: "bg-primary",
-      };
+      return { dot: "bg-foreground", text: "text-foreground" };
   }
 }
 
@@ -143,36 +118,38 @@ function AsymmetryTooltip({ active, payload }: CustomTooltipProps) {
   if (!item) return null;
 
   return (
-    <div className="rounded-lg border border-border bg-zinc-950/95 px-3 py-2.5 text-xs shadow-xl backdrop-blur">
-      <div className="flex items-center justify-between gap-4 border-b border-border/70 pb-1.5">
-        <div>
-          <span className="font-mono text-sm font-bold text-foreground">{item.ticker}</span>
-          <span className="ml-2 text-[11px] text-muted-foreground">{item.name}</span>
+    <div className="rounded-md border border-border bg-background px-3 py-2 text-xs shadow-md">
+      <div className="flex items-center justify-between gap-4 border-b border-border pb-1.5">
+        <div className="flex items-baseline gap-2">
+          <span className="font-mono text-xs font-semibold text-foreground">
+            {item.ticker}
+          </span>
+          <span className="text-[11px] text-muted-foreground">{item.name}</span>
         </div>
-        <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
+        <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
           {item.priceFormatted}
         </span>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+      <div className="mt-1.5 grid grid-cols-2 gap-x-5 gap-y-1 text-[11px]">
         <span className="text-muted-foreground">Drawdown (ATH)</span>
-        <span className="text-right font-mono font-semibold tabular-nums text-red-400">
+        <span className="text-right font-mono font-medium text-red-400 tabular-nums">
           {item.ddLabel}
         </span>
         <span className="text-muted-foreground">Risk Score</span>
-        <span className="text-right font-mono font-semibold tabular-nums text-foreground">
-          {item.risk} / 10
+        <span className="text-right font-mono font-medium text-foreground tabular-nums">
+          {item.risk}/10
         </span>
         <span className="text-muted-foreground">IC Stance</span>
         <span
           className={cn(
-            "text-right font-semibold",
+            "text-right font-mono font-medium",
             item.isBuy ? "text-emerald-400" : "text-amber-400"
           )}
         >
           {item.stance}
         </span>
         <span className="text-muted-foreground">Conviction</span>
-        <span className="text-right font-medium text-foreground">{item.conviction}</span>
+        <span className="text-right font-mono text-foreground">{item.conviction}</span>
       </div>
     </div>
   );
@@ -255,100 +232,98 @@ export function CouncilModule({
     return { total, buys, avgRisk, avgDd };
   }, [filteredAssets]);
 
+  const totalBuyCount = React.useMemo(
+    () => report.assets.filter((a) => a.isBuy).length,
+    [report.assets]
+  );
+
   const renderSortIcon = (key: SortKey) => {
     if (sortKey !== key) {
-      return <ArrowUpDown className="h-3 w-3 opacity-40" />;
+      return <ArrowUpDown className="h-3 w-3 opacity-35" />;
     }
     return sortDir === "asc" ? (
-      <ArrowUp className="h-3 w-3 text-primary" />
+      <ArrowUp className="h-3 w-3 text-foreground" />
     ) : (
-      <ArrowDown className="h-3 w-3 text-primary" />
+      <ArrowDown className="h-3 w-3 text-foreground" />
     );
   };
 
   return (
-    <div className="space-y-5">
-      {/* 3-Seat Investment Committee Deliberation */}
-      <section className="space-y-3">
+    <div className="space-y-4">
+      {/* Hairline-Divided 3-Seat IC Memo Strip */}
+      <section className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-primary" />
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
-              Investment Committee Deliberation
-            </h2>
-            <Badge variant="outline" className="font-mono text-[10px]">
-              3-SEAT COUNCIL
-            </Badge>
+          <h2 className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Investment Committee Deliberation · 3-Seat Council
+          </h2>
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <span className="text-muted-foreground">Regime</span>
+            <span className="text-foreground">{report.regime}</span>
           </div>
-          <span className="text-[11px] text-muted-foreground">
-            Regime: <span className="font-medium text-foreground">{report.regime}</span>
-          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-3">
           {report.councilSeats.map((seat) => {
-            const accent = getSeatAccent(seat.tone);
+            const signal = getSeatSignal(seat.tone);
             return (
-              <Card
-                key={seat.seat}
-                className={cn(
-                  "relative overflow-hidden transition-colors",
-                  accent.border
-                )}
-              >
-                <div className={cn("h-0.5 w-full", accent.bar)} />
-                <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-foreground">{seat.seat}</CardTitle>
-                    <Badge variant={accent.badge}>{seat.bias}</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {seat.summary}
-                  </p>
-                </CardContent>
-              </Card>
+              <div key={seat.seat} className="flex flex-col gap-2 bg-card p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold tracking-tight text-foreground">
+                    {seat.seat}
+                  </h3>
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider",
+                      signal.text
+                    )}
+                  >
+                    <span className={cn("h-1.5 w-1.5 rounded-full", signal.dot)} />
+                    {seat.bias}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {seat.summary}
+                </p>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* Asymmetry Map ScatterChart */}
-      <Card>
-        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      {/* Monochrome Recharts Asymmetry Map ScatterChart */}
+      <section className="overflow-hidden rounded-md border border-border bg-card">
+        <div className="flex flex-col gap-2 border-b border-border px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-foreground">
-              <TrendingUp className="h-3.5 w-3.5 text-primary" />
-              Asymmetry Map: Drawdown from ATH vs. Risk Score
-            </CardTitle>
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+              Asymmetry Map · Drawdown from ATH vs. Risk Score
+            </h3>
             <p className="mt-0.5 text-[11px] text-muted-foreground">
-              Deeper drawdown at lower structural risk signals asymmetric entry opportunity. Click
-              any node to inspect the asset brief.
+              Deeper drawdown at lower structural risk signals asymmetric entry opportunity. Click any node to open the Asset Terminal.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Buy / Accumulate
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
               Watch / Hold
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
               Avoid / Trim
             </span>
           </div>
-        </CardHeader>
-        <CardContent>
-          <div className="h-[320px] w-full">
+        </div>
+
+        <div className="px-3 py-3">
+          <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 16, right: 24, bottom: 24, left: 4 }}>
+              <ScatterChart margin={{ top: 14, right: 20, bottom: 24, left: 4 }}>
                 <CartesianGrid
-                  stroke="hsl(240 4% 16%)"
-                  strokeDasharray="3 3"
+                  stroke="hsl(220 11% 14%)"
+                  strokeDasharray="2 3"
                   vertical
                   horizontal
                 />
@@ -358,14 +333,20 @@ export function CouncilModule({
                   name="Drawdown from ATH"
                   domain={[0, "dataMax + 8"]}
                   tickFormatter={(v: number) => `-${Math.round(v)}%`}
-                  tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                  stroke="#3f3f46"
+                  tick={{
+                    fill: "hsl(220 9% 52%)",
+                    fontSize: 10,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  }}
+                  stroke="hsl(220 11% 18%)"
+                  tickLine={false}
                   label={{
-                    value: "Drawdown from ATH (%)",
+                    value: "DRAWDOWN FROM ATH (%)",
                     position: "insideBottom",
                     offset: -14,
-                    fill: "#71717a",
-                    fontSize: 11,
+                    fill: "hsl(220 9% 46%)",
+                    fontSize: 9,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                   }}
                 />
                 <YAxis
@@ -374,42 +355,50 @@ export function CouncilModule({
                   name="Risk Score"
                   domain={[0, 10]}
                   ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
-                  tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                  stroke="#3f3f46"
+                  tick={{
+                    fill: "hsl(220 9% 52%)",
+                    fontSize: 10,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  }}
+                  stroke="hsl(220 11% 18%)"
+                  tickLine={false}
                   label={{
-                    value: "Risk Score (1-10)",
+                    value: "RISK SCORE (1–10)",
                     angle: -90,
                     position: "insideLeft",
                     offset: 12,
-                    fill: "#71717a",
-                    fontSize: 11,
+                    fill: "hsl(220 9% 46%)",
+                    fontSize: 9,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                   }}
                 />
-                <ZAxis range={[90, 90]} />
+                <ZAxis range={[76, 76]} />
                 <ReferenceLine
                   x={25}
-                  stroke="#52525b"
-                  strokeDasharray="4 4"
+                  stroke="hsl(220 9% 28%)"
+                  strokeDasharray="3 3"
                   label={{
-                    value: "-25% Value Zone",
+                    value: "-25% VALUE ZONE",
                     position: "insideTopRight",
-                    fill: "#71717a",
-                    fontSize: 10,
+                    fill: "hsl(220 9% 48%)",
+                    fontSize: 9,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                   }}
                 />
                 <ReferenceLine
                   y={5}
-                  stroke="#52525b"
-                  strokeDasharray="4 4"
+                  stroke="hsl(220 9% 28%)"
+                  strokeDasharray="3 3"
                   label={{
-                    value: "Mid Risk (5)",
+                    value: "MID RISK (5)",
                     position: "insideBottomLeft",
-                    fill: "#71717a",
-                    fontSize: 10,
+                    fill: "hsl(220 9% 48%)",
+                    fontSize: 9,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                   }}
                 />
                 <Tooltip
-                  cursor={{ strokeDasharray: "3 3", stroke: "#52525b" }}
+                  cursor={{ strokeDasharray: "2 2", stroke: "hsl(220 9% 36%)" }}
                   content={<AsymmetryTooltip />}
                 />
                 <Scatter
@@ -428,8 +417,8 @@ export function CouncilModule({
                     <Cell
                       key={point.ticker}
                       fill={getScatterColor(point)}
-                      fillOpacity={0.85}
-                      stroke="#09090b"
+                      fillOpacity={0.9}
+                      stroke="#0A0B0D"
                       strokeWidth={1.5}
                     />
                   ))}
@@ -437,206 +426,218 @@ export function CouncilModule({
               </ScatterChart>
             </ResponsiveContainer>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Investment Committee Action Matrix */}
-      <Card>
-        <CardHeader className="space-y-3 pb-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2 text-foreground">
-                <ShieldAlert className="h-3.5 w-3.5 text-primary" />
-                Investment Committee Action Matrix
-              </CardTitle>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Showing {summaryStats.total} of {report.assets.length} tracked assets ·{" "}
-                <span className="text-emerald-400">{summaryStats.buys} actionable buys</span> · Avg
-                DD{" "}
-                <span className="font-mono tabular-nums text-red-400">
-                  {summaryStats.avgDd.toFixed(1)}%
-                </span>{" "}
-                · Avg Risk{" "}
-                <span className="font-mono tabular-nums text-foreground">
-                  {summaryStats.avgRisk.toFixed(1)}/10
-                </span>
-              </p>
+      {/* Dense, Sortable Institutional IC Action Matrix */}
+      <section className="overflow-hidden rounded-md border border-border bg-card">
+        <div className="flex flex-col gap-2.5 border-b border-border px-4 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+              Investment Committee Action Matrix
+            </h3>
+            <p className="mt-0.5 font-mono text-[11px] tabular-nums text-muted-foreground">
+              {summaryStats.total}/{report.assets.length} TRACKED ·{" "}
+              <span className="text-emerald-400">{summaryStats.buys} BUYS</span> · AVG DD{" "}
+              <span className="text-red-400">{summaryStats.avgDd.toFixed(1)}%</span> · AVG RISK{" "}
+              <span className="text-foreground">{summaryStats.avgRisk.toFixed(1)}/10</span>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap items-center divide-x divide-border overflow-hidden rounded-md border border-border bg-background">
+              {CATEGORY_OPTIONS.map((opt) => {
+                const active = category === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setCategory(opt.value)}
+                    className={cn(
+                      "h-7 px-2.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
+                      active
+                        ? "bg-foreground text-background"
+                        : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Filter className="mr-1 h-3.5 w-3.5 text-muted-foreground" />
-              {CATEGORY_OPTIONS.map((opt) => (
-                <Button
-                  key={opt.value}
-                  size="sm"
-                  variant={category === opt.value ? "default" : "secondary"}
-                  onClick={() => setCategory(opt.value)}
-                  className="h-7 px-2.5 text-[11px]"
-                >
-                  {opt.label}
-                </Button>
-              ))}
-              <Button
-                size="sm"
-                variant={buyOnly ? "default" : "outline"}
-                onClick={() => setBuyOnly((prev) => !prev)}
+            <button
+              type="button"
+              onClick={() => setBuyOnly((prev) => !prev)}
+              className={cn(
+                "inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider tabular-nums transition-colors",
+                buyOnly
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+              )}
+            >
+              <span
                 className={cn(
-                  "h-7 px-2.5 text-[11px]",
-                  buyOnly && "bg-emerald-600 text-white hover:bg-emerald-500"
+                  "h-1.5 w-1.5 rounded-full",
+                  buyOnly ? "bg-emerald-600" : "bg-emerald-400"
                 )}
-              >
-                Buy-Only ({report.assets.filter((a) => a.isBuy).length})
-              </Button>
-            </div>
+              />
+              Buy-Only ({totalBuyCount})
+            </button>
           </div>
-        </CardHeader>
+        </div>
 
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-y border-border bg-secondary/40 text-[11px] uppercase tracking-wider text-muted-foreground">
-                  <th className="px-4 py-2.5 font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => handleSort("ticker")}
-                      className="inline-flex items-center gap-1 hover:text-foreground"
-                    >
-                      Asset {renderSortIcon("ticker")}
-                    </button>
-                  </th>
-                  <th className="px-3 py-2.5 text-right font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => handleSort("cur")}
-                      className="inline-flex items-center justify-end gap-1 hover:text-foreground"
-                    >
-                      Price / 1D {renderSortIcon("cur")}
-                    </button>
-                  </th>
-                  <th className="px-3 py-2.5 text-right font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => handleSort("dd")}
-                      className="inline-flex items-center justify-end gap-1 hover:text-foreground"
-                    >
-                      Drawdown {renderSortIcon("dd")}
-                    </button>
-                  </th>
-                  <th className="px-3 py-2.5 text-center font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => handleSort("risk")}
-                      className="inline-flex items-center justify-center gap-1 hover:text-foreground"
-                    >
-                      Risk {renderSortIcon("risk")}
-                    </button>
-                  </th>
-                  <th className="px-3 py-2.5 font-semibold">IC Stance &amp; Conviction</th>
-                  <th className="hidden px-3 py-2.5 font-semibold md:table-cell">Buy Zone</th>
-                  <th className="hidden px-3 py-2.5 font-semibold lg:table-cell">Truck Zone</th>
-                  <th className="w-8 px-3 py-2.5" />
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-border bg-background/60 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <th className="px-4 py-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSort("ticker")}
+                    className="inline-flex items-center gap-1 hover:text-foreground"
+                  >
+                    Asset {renderSortIcon("ticker")}
+                  </button>
+                </th>
+                <th className="px-3 py-2 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleSort("cur")}
+                    className="inline-flex items-center justify-end gap-1 hover:text-foreground"
+                  >
+                    Price / 1D {renderSortIcon("cur")}
+                  </button>
+                </th>
+                <th className="px-3 py-2 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleSort("dd")}
+                    className="inline-flex items-center justify-end gap-1 hover:text-foreground"
+                  >
+                    Drawdown {renderSortIcon("dd")}
+                  </button>
+                </th>
+                <th className="px-3 py-2 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleSort("risk")}
+                    className="inline-flex items-center justify-end gap-1 hover:text-foreground"
+                  >
+                    Risk {renderSortIcon("risk")}
+                  </button>
+                </th>
+                <th className="px-3 py-2">IC Stance &amp; Conviction</th>
+                <th className="hidden px-3 py-2 md:table-cell">Buy Zone</th>
+                <th className="hidden px-3 py-2 lg:table-cell">Truck Zone</th>
+                <th className="w-8 px-3 py-2" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {filteredAssets.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={8}
+                    className="px-4 py-8 text-center text-xs text-muted-foreground"
+                  >
+                    No assets match the current filter criteria.
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-border/60">
-                {filteredAssets.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={8}
-                      className="px-4 py-8 text-center text-xs text-muted-foreground"
+              ) : (
+                filteredAssets.map((asset) => {
+                  const isPositive1d = !asset.chg1d.trim().startsWith("-");
+                  const ddVal = parseDrawdownPct(asset);
+                  const stanceSignal = getStanceSignal(asset);
+                  return (
+                    <tr
+                      key={asset.ticker}
+                      onClick={() => onOpenTicker(asset.ticker)}
+                      className="group cursor-pointer transition-colors hover:bg-accent/50"
                     >
-                      No assets match the current filter criteria.
-                    </td>
-                  </tr>
-                ) : (
-                  filteredAssets.map((asset) => {
-                    const isPositive1d = !asset.chg1d.trim().startsWith("-");
-                    const ddVal = parseDrawdownPct(asset);
-                    return (
-                      <tr
-                        key={asset.ticker}
-                        onClick={() => onOpenTicker(asset.ticker)}
-                        className="group cursor-pointer transition-colors hover:bg-accent/50"
-                      >
-                        <td className="px-4 py-2.5">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-foreground group-hover:text-primary">
-                              {asset.ticker}
-                            </span>
-                            <span className="rounded bg-secondary px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
-                              {CATEGORY_LABELS[asset.cat]}
-                            </span>
-                          </div>
-                          <div className="mt-0.5 max-w-[180px] truncate text-[11px] text-muted-foreground">
-                            {asset.name}
-                          </div>
-                        </td>
-                        <td className="px-3 py-2.5 text-right font-mono tabular-nums">
-                          <div className="font-semibold text-foreground">
-                            {formatAssetPrice(asset.sym, asset.cur, asset.dec)}
-                          </div>
-                          <div
-                            className={cn(
-                              "text-[11px]",
-                              isPositive1d ? "text-emerald-400" : "text-red-400"
-                            )}
-                          >
-                            {asset.chg1d}
-                          </div>
-                        </td>
-                        <td className="px-3 py-2.5 text-right font-mono tabular-nums">
+                      <td className="px-4 py-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-mono text-xs font-semibold text-foreground">
+                            {asset.ticker}
+                          </span>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground/80">
+                            {CATEGORY_LABELS[asset.cat]}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 max-w-[180px] truncate text-[11px] text-muted-foreground">
+                          {asset.name}
+                        </div>
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono tabular-nums">
+                        <div className="text-xs font-medium text-foreground">
+                          {formatAssetPrice(asset.sym, asset.cur, asset.dec)}
+                        </div>
+                        <div
+                          className={cn(
+                            "text-[11px]",
+                            isPositive1d ? "text-emerald-400" : "text-red-400"
+                          )}
+                        >
+                          {asset.chg1d}
+                        </div>
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono tabular-nums">
+                        <span
+                          className={cn(
+                            "text-xs font-medium",
+                            ddVal <= -30
+                              ? "text-red-400"
+                              : ddVal <= -15
+                                ? "text-amber-400"
+                                : "text-muted-foreground"
+                          )}
+                        >
+                          {asset.dd}
+                        </span>
+                        <div className="text-[10px] text-muted-foreground">
+                          ATH {formatAssetPrice(asset.sym, asset.ath, asset.dec)}
+                        </div>
+                      </td>
+                      <td className="px-3 py-2 text-right font-mono text-xs tabular-nums">
+                        <span className={cn("font-semibold", getRiskColor(asset.risk))}>
+                          {asset.risk}
+                        </span>
+                        <span className="text-muted-foreground">/10</span>
+                      </td>
+                      <td className="px-3 py-2">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span
                             className={cn(
-                              "font-semibold",
-                              ddVal <= -30
-                                ? "text-red-400"
-                                : ddVal <= -15
-                                  ? "text-amber-400"
-                                  : "text-muted-foreground"
+                              "inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide",
+                              stanceSignal.text
                             )}
                           >
-                            {asset.dd}
+                            <span
+                              className={cn("h-1.5 w-1.5 rounded-full", stanceSignal.dot)}
+                            />
+                            {asset.stance}
                           </span>
-                          <div className="text-[10px] text-muted-foreground">
-                            ATH {formatAssetPrice(asset.sym, asset.ath, asset.dec)}
-                          </div>
-                        </td>
-                        <td className="px-3 py-2.5 text-center">
-                          <span
-                            className={cn(
-                              "inline-flex min-w-[44px] items-center justify-center rounded border px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums",
-                              getRiskTone(asset.risk)
-                            )}
-                          >
-                            {asset.risk}/10
+                          <span className="text-[11px] text-muted-foreground">
+                            {asset.conviction}
                           </span>
-                        </td>
-                        <td className="px-3 py-2.5">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <Badge variant={getStanceBadgeVariant(asset)}>{asset.stance}</Badge>
-                            <span className="text-[11px] text-muted-foreground">
-                              {asset.conviction}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="hidden px-3 py-2.5 font-mono text-[11px] tabular-nums text-emerald-400/90 md:table-cell">
-                          {asset.buyZone}
-                        </td>
-                        <td className="hidden px-3 py-2.5 font-mono text-[11px] tabular-nums text-amber-400/90 lg:table-cell">
-                          {asset.truckZone}
-                        </td>
-                        <td className="px-3 py-2.5 text-right text-muted-foreground group-hover:text-foreground">
-                          <ChevronRight className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+                        </div>
+                      </td>
+                      <td className="hidden px-3 py-2 font-mono text-[11px] tabular-nums text-emerald-400 md:table-cell">
+                        {asset.buyZone}
+                      </td>
+                      <td className="hidden px-3 py-2 font-mono text-[11px] tabular-nums text-amber-400 lg:table-cell">
+                        {asset.truckZone}
+                      </td>
+                      <td className="px-3 py-2 text-right text-muted-foreground group-hover:text-foreground">
+                        <ChevronRight className="ml-auto h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

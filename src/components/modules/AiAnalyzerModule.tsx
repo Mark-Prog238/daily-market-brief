@@ -1,25 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-  Sparkles,
-  Search,
-  KeyRound,
-  ShieldCheck,
-  Clock,
-  Database,
-  AlertCircle,
-  Eye,
-  EyeOff,
-  Trash2,
-  CheckCircle2,
-  Zap,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, Eye, EyeOff, Trash2 } from "lucide-react";
 import type { DailyReport, AssetItem } from "@/lib/types";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import { TradingViewAdvancedChart } from "./TradingViewWidgets";
 
 interface AiAnalyzerModuleProps {
@@ -161,6 +146,16 @@ function writeTodayUsage(used: number): void {
   }
 }
 
+function stanceColorClass(stance: string, isBuy?: boolean): string {
+  if (isBuy === true) return "text-emerald-400";
+  const upper = stance.toUpperCase();
+  if (upper.includes("BUY") || upper.includes("ACCUM")) return "text-emerald-400";
+  if (upper.includes("AVOID") || upper.includes("REDUCE") || upper.includes("SELL")) {
+    return "text-red-400";
+  }
+  return "text-amber-400";
+}
+
 export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
   const defaultAsset = report.assets[0] ?? null;
 
@@ -182,6 +177,7 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
   const [apiKey, setApiKey] = React.useState<string>("");
   const [apiKeyDraft, setApiKeyDraft] = React.useState<string>("");
   const [showKey, setShowKey] = React.useState<boolean>(false);
+  const [keyPanelOpen, setKeyPanelOpen] = React.useState<boolean>(false);
   const [keySavedFlash, setKeySavedFlash] = React.useState<boolean>(false);
   const [quotaLimit, setQuotaLimit] = React.useState<number>(5);
   const [quotaUsed, setQuotaUsed] = React.useState<number>(0);
@@ -271,15 +267,16 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
         return;
       }
 
-      // 3. Custom live Gemini 2.5 Flash call with guards
+      // 3. Custom live Gemini 3.5 Flash-Lite call with guards
       const todayUsed = readTodayUsage();
       setQuotaUsed(todayUsed);
 
       if (!apiKey) {
         setPreloadedAsset(null);
         setCustomResult(null);
+        setKeyPanelOpen(true);
         setError(
-          `Ticker "${clean}" is outside the 16 pre-loaded assets. Save your browser-only Gemini API key below to run a live analysis.`
+          `Ticker "${clean}" is outside the ${report.assets.length} pre-loaded assets. Configure your browser-only Gemini API key above to run a live IC query.`
         );
         return;
       }
@@ -292,7 +289,7 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
       }
 
       if (cooldownLeft > 0) {
-        setError(`Cooldown active: please wait ${cooldownLeft}s before the next live Gemini call.`);
+        setError(`Cooldown active: wait ${cooldownLeft}s before the next live Gemini call.`);
         return;
       }
 
@@ -321,7 +318,7 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
 
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
             apiKey
           )}`,
           {
@@ -351,7 +348,7 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
 
         const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
         if (!rawText) {
-          throw new Error("Empty response from Gemini 2.5 Flash.");
+          throw new Error("Empty response from Gemini 3.5 Flash-Lite.");
         }
 
         const cleanedJson = rawText
@@ -432,424 +429,443 @@ export function AiAnalyzerModule({ report }: AiAnalyzerModuleProps) {
   const quotaPct = Math.min(100, Math.round((remainingQuota / quotaLimit) * 100));
 
   return (
-    <div className="space-y-5">
-      {/* Top Bar: Search + Budget & Guardrails */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        {/* Search & Quick Picks */}
-        <Card className="xl:col-span-7">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <CardTitle>AI Ticker Analyzer · Any Global Equity or Crypto</CardTitle>
-              </div>
-              <Badge variant="bull" className="text-[10px]">
-                {report.assets.length} Pre-Loaded (0 Tokens)
-              </Badge>
+    <div className="space-y-4">
+      {/* Institutional Research-Query Terminal Bar */}
+      <div className="overflow-hidden rounded-md border border-border bg-card">
+        <div className="flex flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Sharp Query Input */}
+          <form onSubmit={handleSubmit} className="flex flex-1 items-center gap-2">
+            <div className="relative flex-1">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-muted-foreground">
+                &gt;
+              </span>
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value.toUpperCase())}
+                placeholder="TICKER LOOKUP (NVDA, BTC, PLTR, AMD, SAP, XRP...)"
+                className="h-8 rounded-sm border-border bg-background pl-7 font-mono text-xs uppercase tracking-wide"
+              />
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value.toUpperCase())}
-                  placeholder="Enter any ticker (e.g. PLTR, AMD, SAP, XRP, NVDA, BTC)..."
-                  className="pl-8 font-mono uppercase"
+            <button
+              type="submit"
+              disabled={loading}
+              className="h-8 shrink-0 rounded-sm bg-foreground px-4 font-mono text-xs font-semibold uppercase tracking-wider text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              {loading ? "Running..." : "Analyze"}
+            </button>
+          </form>
+
+          {/* Compact Mono Quota Meter + BYOK Drawer Toggle */}
+          <div className="flex flex-wrap items-center gap-4 lg:border-l lg:border-border lg:pl-4">
+            <div className="flex items-center gap-2.5">
+              <span className="section-label">Quota</span>
+              <div className="w-16 overflow-hidden rounded-none bg-secondary">
+                <div
+                  className={cn(
+                    "h-1 transition-all",
+                    remainingQuota === 0
+                      ? "bg-red-400"
+                      : remainingQuota <= 1
+                        ? "bg-amber-400"
+                        : "bg-emerald-400"
+                  )}
+                  style={{ width: `${quotaPct}%` }}
                 />
               </div>
-              <Button type="submit" disabled={loading}>
-                {loading ? "Analyzing..." : "Analyze"}
-              </Button>
-            </form>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] text-muted-foreground">Quick lookup:</span>
-              {QUICK_TICKERS.map((sym) => {
-                const isPreloaded = report.assets.some((a) => a.ticker === sym);
-                const isActive = activeTicker === sym;
-                return (
-                  <button
-                    key={sym}
-                    type="button"
-                    onClick={() => void runAnalysis(sym)}
-                    className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                      isActive
-                        ? "border-primary bg-primary/15 text-primary"
-                        : "border-border bg-secondary/50 text-foreground hover:bg-secondary"
-                    }`}
-                  >
-                    {sym}
-                    {isPreloaded && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="0-token pre-loaded" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Browser-only API Key & Daily Quota Guard */}
-        <Card className="xl:col-span-5">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-amber-400" />
-                <CardTitle>Gemini 2.5 Flash · Cost &amp; Quota Guard</CardTitle>
-              </div>
-              <span className="text-[10px] text-muted-foreground">
-                Browser-only · max 650 tok
+              <span className="font-mono text-xs font-medium tabular-nums text-foreground">
+                {remainingQuota}/{quotaLimit}
               </span>
+              {cooldownLeft > 0 && (
+                <span className="font-mono text-[11px] tabular-nums text-amber-400">
+                  {cooldownLeft}s
+                </span>
+              )}
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-1.5">
-              <div className="relative flex-1">
+
+            <button
+              type="button"
+              onClick={() => setKeyPanelOpen((open) => !open)}
+              className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-border bg-background px-2.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <span>BYOK</span>
+              <span
+                className={cn(
+                  "text-[10px]",
+                  apiKey ? "text-emerald-400" : "text-muted-foreground"
+                )}
+              >
+                {apiKey ? "SET" : "NONE"}
+              </span>
+              {keyPanelOpen ? (
+                <ChevronUp className="h-3 w-3" />
+              ) : (
+                <ChevronDown className="h-3 w-3" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Quick-Lookup Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background/40 px-4 py-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="section-label mr-1.5">Quick</span>
+            {QUICK_TICKERS.map((sym) => {
+              const isPreloaded = report.assets.some((a) => a.ticker === sym);
+              const isActive = activeTicker === sym;
+              return (
+                <button
+                  key={sym}
+                  type="button"
+                  onClick={() => void runAnalysis(sym)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[11px] transition-colors",
+                    isActive
+                      ? "border-foreground bg-foreground font-semibold text-background"
+                      : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                  )}
+                >
+                  {sym}
+                  {isPreloaded && (
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full",
+                        isActive ? "bg-emerald-600" : "bg-emerald-400"
+                      )}
+                      title="0-token pre-loaded"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            {report.assets.length} PRELOADED (0 TOK) · GEMINI 3.5 FLASH-LITE
+          </span>
+        </div>
+
+        {/* Collapsible BYOK Key & Daily Cap Drawer */}
+        {keyPanelOpen && (
+          <div className="flex flex-col gap-3 border-t border-border bg-background/60 px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-1 items-center gap-2">
+              <span className="section-label shrink-0">Gemini Key</span>
+              <div className="relative max-w-md flex-1">
                 <Input
                   type={showKey ? "text" : "password"}
                   value={apiKeyDraft}
                   onChange={(e) => setApiKeyDraft(e.target.value)}
-                  placeholder="Paste Gemini API key (stored in localStorage only)"
-                  className="pr-8 font-mono text-[11px]"
+                  placeholder="Browser-only localStorage key (max 650 tok/call)"
+                  className="h-7 rounded-sm border-border bg-background pr-8 font-mono text-[11px]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowKey((s) => !s)}
-                  className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   aria-label={showKey ? "Hide API key" : "Show API key"}
                 >
                   {showKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 </button>
               </div>
-              <Button type="button" size="sm" variant="secondary" onClick={handleSaveApiKey}>
-                {keySavedFlash ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> : "Save"}
-              </Button>
+              <button
+                type="button"
+                onClick={handleSaveApiKey}
+                className="h-7 rounded-sm border border-border bg-accent px-3 font-mono text-[11px] text-foreground transition-colors hover:bg-foreground hover:text-background"
+              >
+                {keySavedFlash ? "SAVED" : "SAVE"}
+              </button>
               {apiKey && (
-                <Button
+                <button
                   type="button"
-                  size="icon"
-                  variant="ghost"
                   onClick={handleClearApiKey}
                   title="Clear stored API key"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors hover:border-red-500/40 hover:text-red-400"
                 >
-                  <Trash2 className="h-3.5 w-3.5 text-rose-400" />
-                </Button>
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               )}
             </div>
 
-            {/* Daily Quota Bar + Limit Selector + Cooldown */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground">Daily Cap:</span>
-                  <div className="inline-flex rounded border border-border bg-secondary/40 p-0.5">
-                    {QUOTA_OPTIONS.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => handleChangeQuotaLimit(opt)}
-                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
-                          quotaLimit === opt
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {opt}/d
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 tabular-nums">
-                  {cooldownLeft > 0 && (
-                    <span className="inline-flex items-center gap-1 text-amber-400">
-                      <Clock className="h-3 w-3" />
-                      {cooldownLeft}s
-                    </span>
-                  )}
-                  <span className="font-mono text-foreground">
-                    {remainingQuota}/{quotaLimit} left
-                  </span>
-                </div>
-              </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-                <div
-                  className={`h-full transition-all ${
-                    remainingQuota === 0
-                      ? "bg-rose-500"
-                      : remainingQuota <= 1
-                      ? "bg-amber-500"
-                      : "bg-emerald-500"
-                  }`}
-                  style={{ width: `${quotaPct}%` }}
-                />
+            <div className="flex items-center gap-2">
+              <span className="section-label">Daily Cap</span>
+              <div className="inline-flex gap-px overflow-hidden rounded-sm border border-border bg-border">
+                {QUOTA_OPTIONS.map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => handleChangeQuotaLimit(opt)}
+                    className={cn(
+                      "px-2 py-1 font-mono text-[10px] tabular-nums transition-colors",
+                      quotaLimit === opt
+                        ? "bg-foreground font-semibold text-background"
+                        : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                    )}
+                  >
+                    {opt}/d
+                  </button>
+                ))}
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        )}
       </div>
 
       {/* Error Banner */}
       {error && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-          <span>{error}</span>
+        <div className="flex items-baseline gap-3 rounded-md border border-red-500/30 bg-card px-4 py-2.5 text-xs">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+            ERR
+          </span>
+          <span className="text-red-300">{error}</span>
         </div>
       )}
 
-      {/* Main Split: Analysis Dossier (Left) + Live TradingView Chart (Right) */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {/* Left: Institutional Brief */}
-        <Card className="xl:col-span-6">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-border pb-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-bold text-foreground">
+      {/* Main Split: IC Report Dossier (Left) + TradingView Tape (Right) */}
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border xl:grid-cols-12">
+        {/* Left: Structured IC Report Output */}
+        <div className="flex flex-col bg-card xl:col-span-6">
+          {/* Dossier Header */}
+          <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+            <div className="min-w-0">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono text-base font-bold tracking-tight text-foreground">
                   {activeTicker}
                 </span>
-                <span className="text-xs text-muted-foreground">
+                <span className="truncate text-xs text-muted-foreground">
                   {preloadedAsset?.name ?? customResult?.name ?? "Custom Ticker Lookup"}
                 </span>
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                {sourceMode === "preloaded" && preloadedAsset && (
-                  <Badge variant="bull" className="gap-1 text-[10px]">
-                    <ShieldCheck className="h-3 w-3" />
-                    0 Tokens · Pre-Loaded Dossier
-                  </Badge>
-                )}
-                {sourceMode === "cache" && customResult && (
-                  <Badge variant="default" className="gap-1 text-[10px]">
-                    <Database className="h-3 w-3" />
-                    0 Tokens · 24h Cache
-                    {cachedAt
-                      ? ` (${new Date(cachedAt).toLocaleTimeString([], {
+              <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground tabular-nums">
+                {sourceMode === "preloaded" && preloadedAsset && "PRELOADED DOSSIER · 0 TOK"}
+                {sourceMode === "cache" &&
+                  customResult &&
+                  `24H CACHE · 0 TOK${
+                    cachedAt
+                      ? ` · ${new Date(cachedAt).toLocaleTimeString([], {
                           hour: "2-digit",
                           minute: "2-digit",
-                        })})`
-                      : ""}
-                  </Badge>
-                )}
-                {sourceMode === "live" && customResult && (
-                  <Badge variant="warn" className="gap-1 text-[10px]">
-                    <Zap className="h-3 w-3" />
-                    Live · Gemini 2.5 Flash
-                  </Badge>
-                )}
+                        })}`
+                      : ""
+                  }`}
+                {sourceMode === "live" && customResult && "LIVE · GEMINI 3.5 FLASH-LITE"}
               </div>
             </div>
+
             {(preloadedAsset || customResult) && (
-              <Badge
-                variant={
-                  preloadedAsset
-                    ? preloadedAsset.isBuy
-                      ? "bull"
-                      : "warn"
-                    : customResult?.stance.toUpperCase().includes("BUY") ||
-                      customResult?.stance.toUpperCase().includes("ACCUM")
-                    ? "bull"
-                    : "warn"
-                }
-              >
-                {preloadedAsset ? preloadedAsset.stance : customResult?.stance}
-              </Badge>
-            )}
-          </CardHeader>
-
-          <CardContent className="space-y-4 pt-4">
-            {loading ? (
-              <div className="flex flex-col items-center justify-center gap-2 py-14 text-xs text-muted-foreground">
-                <Sparkles className="h-5 w-5 animate-pulse text-primary" />
-                <span>Querying Gemini 2.5 Flash for {activeTicker} (max 650 tokens)...</span>
+              <div className="shrink-0 text-right">
+                <div className="section-label">Stance</div>
+                <div
+                  className={cn(
+                    "font-mono text-xs font-bold uppercase tracking-wider",
+                    preloadedAsset
+                      ? stanceColorClass(preloadedAsset.stance, preloadedAsset.isBuy)
+                      : stanceColorClass(customResult?.stance ?? "")
+                  )}
+                >
+                  {preloadedAsset ? preloadedAsset.stance : customResult?.stance}
+                </div>
               </div>
-            ) : preloadedAsset ? (
-              <>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">Spot</div>
-                    <div className="mt-0.5 font-mono text-sm font-bold tabular-nums">
-                      {preloadedAsset.sym}
-                      {preloadedAsset.cur.toLocaleString(undefined, {
-                        minimumFractionDigits: preloadedAsset.dec,
-                        maximumFractionDigits: preloadedAsset.dec,
-                      })}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">1D / YTD</div>
-                    <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums">
-                      {preloadedAsset.chg1d} / {preloadedAsset.ytd}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">P/E · Cap</div>
-                    <div className="mt-0.5 truncate font-mono text-xs font-semibold">
-                      {preloadedAsset.pe} · {preloadedAsset.cap}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">Risk · Conv</div>
-                    <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums">
-                      {preloadedAsset.risk}/10 · {preloadedAsset.conviction}
-                    </div>
+            )}
+          </div>
+
+          {/* Dossier Body */}
+          {loading ? (
+            <div className="flex flex-1 items-center justify-center py-16 font-mono text-xs text-muted-foreground">
+              QUERYING GEMINI 3.5 FLASH-LITE · {activeTicker} (MAX 650 TOK)...
+            </div>
+          ) : preloadedAsset ? (
+            <div className="flex flex-1 flex-col">
+              {/* Primary Metrics Strip */}
+              <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">Spot</div>
+                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
+                    {preloadedAsset.sym}
+                    {preloadedAsset.cur.toLocaleString(undefined, {
+                      minimumFractionDigits: preloadedAsset.dec,
+                      maximumFractionDigits: preloadedAsset.dec,
+                    })}
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-md border border-emerald-500/25 bg-emerald-500/5 p-2.5">
-                    <div className="text-[10px] font-semibold uppercase text-emerald-400">
-                      Buy Zone
-                    </div>
-                    <div className="mt-0.5 font-mono text-xs text-foreground">
-                      {preloadedAsset.buyZone}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-primary/25 bg-primary/5 p-2.5">
-                    <div className="text-[10px] font-semibold uppercase text-primary">
-                      Truck Zone
-                    </div>
-                    <div className="mt-0.5 font-mono text-xs text-foreground">
-                      {preloadedAsset.truckZone}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-rose-500/25 bg-rose-500/5 p-2.5">
-                    <div className="text-[10px] font-semibold uppercase text-rose-400">
-                      Invalidation
-                    </div>
-                    <div className="mt-0.5 font-mono text-xs text-foreground">
-                      {preloadedAsset.invalid}
-                    </div>
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">1D / YTD</div>
+                  <div className="mt-1 font-mono text-xs font-medium tabular-nums text-foreground">
+                    {preloadedAsset.chg1d} / {preloadedAsset.ytd}
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-md border border-border/70 bg-secondary/25 p-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                      Bull Thesis
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                      {preloadedAsset.bull}
-                    </p>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/25 p-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-400">
-                      Bear Thesis
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                      {preloadedAsset.bear}
-                    </p>
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">P/E · Cap</div>
+                  <div className="mt-1 truncate font-mono text-xs font-medium tabular-nums text-foreground">
+                    {preloadedAsset.pe} · {preloadedAsset.cap}
                   </div>
                 </div>
-
-                <div className="rounded-md border border-primary/25 bg-primary/5 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                    Investment Council Verdict
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">Risk · Conv</div>
+                  <div className="mt-1 font-mono text-xs font-medium tabular-nums text-foreground">
+                    {preloadedAsset.risk}/10 · {preloadedAsset.conviction}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-foreground">
+                </div>
+              </div>
+
+              {/* Tactical Levels Strip */}
+              <div className="grid grid-cols-1 gap-px border-b border-border bg-border sm:grid-cols-3">
+                <div className="bg-card px-4 py-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                    Buy Zone
+                  </div>
+                  <div className="mt-1 font-mono text-xs tabular-nums text-foreground">
+                    {preloadedAsset.buyZone}
+                  </div>
+                </div>
+                <div className="bg-card px-4 py-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                    Truck Zone
+                  </div>
+                  <div className="mt-1 font-mono text-xs tabular-nums text-foreground">
+                    {preloadedAsset.truckZone}
+                  </div>
+                </div>
+                <div className="bg-card px-4 py-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+                    Invalidation
+                  </div>
+                  <div className="mt-1 font-mono text-xs tabular-nums text-foreground">
+                    {preloadedAsset.invalid}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bull / Bear Thesis Split */}
+              <div className="grid grid-cols-1 gap-px border-b border-border bg-border sm:grid-cols-2">
+                <div className="bg-card px-5 py-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                    Bull Thesis
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {preloadedAsset.bull}
+                  </p>
+                </div>
+                <div className="bg-card px-5 py-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+                    Bear Thesis
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {preloadedAsset.bear}
+                  </p>
+                </div>
+              </div>
+
+              {/* Council Verdict */}
+              <div className="flex-1 bg-card px-5 py-4">
+                <div className="border-l-2 border-foreground pl-3">
+                  <div className="section-label text-foreground">Investment Council Verdict</div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {preloadedAsset.council}
                   </p>
                 </div>
-              </>
-            ) : customResult ? (
-              <>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">Conviction</div>
-                    <div className="mt-0.5 font-mono text-xs font-bold text-foreground">
-                      {customResult.conviction}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/40 p-2.5">
-                    <div className="text-[10px] uppercase text-muted-foreground">Risk Score</div>
-                    <div className="mt-0.5 font-mono text-xs font-bold tabular-nums text-foreground">
-                      {customResult.riskScore}/10
-                    </div>
-                  </div>
-                  <div className="col-span-2 rounded-md border border-border/70 bg-secondary/40 p-2.5 sm:col-span-1">
-                    <div className="text-[10px] uppercase text-muted-foreground">Valuation</div>
-                    <div className="mt-0.5 truncate text-xs font-medium text-foreground">
-                      {customResult.valuationNote}
-                    </div>
+              </div>
+            </div>
+          ) : customResult ? (
+            <div className="flex flex-1 flex-col">
+              {/* Custom Metrics Strip */}
+              <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-3">
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">Conviction</div>
+                  <div className="mt-1 font-mono text-xs font-semibold text-foreground">
+                    {customResult.conviction}
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-md border border-emerald-500/25 bg-emerald-500/5 p-2.5">
-                    <div className="text-[10px] font-semibold uppercase text-emerald-400">
-                      Tactical Buy Zone
-                    </div>
-                    <div className="mt-0.5 font-mono text-xs text-foreground">
-                      {customResult.buyZone}
-                    </div>
-                  </div>
-                  <div className="rounded-md border border-rose-500/25 bg-rose-500/5 p-2.5">
-                    <div className="text-[10px] font-semibold uppercase text-rose-400">
-                      Invalidation
-                    </div>
-                    <div className="mt-0.5 font-mono text-xs text-foreground">
-                      {customResult.invalidation}
-                    </div>
+                <div className="bg-card px-4 py-3">
+                  <div className="section-label">Risk Score</div>
+                  <div className="mt-1 font-mono text-xs font-semibold tabular-nums text-foreground">
+                    {customResult.riskScore}/10
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-md border border-border/70 bg-secondary/25 p-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                      Bull Case
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                      {customResult.bullCase}
-                    </p>
-                  </div>
-                  <div className="rounded-md border border-border/70 bg-secondary/25 p-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-400">
-                      Bear Case
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                      {customResult.bearCase}
-                    </p>
+                <div className="col-span-2 bg-card px-4 py-3 sm:col-span-1">
+                  <div className="section-label">Valuation</div>
+                  <div className="mt-1 truncate font-mono text-xs text-foreground">
+                    {customResult.valuationNote}
                   </div>
                 </div>
+              </div>
 
-                <div className="rounded-md border border-border/70 bg-secondary/25 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                    Key Catalysts
+              {/* Custom Tactical Levels */}
+              <div className="grid grid-cols-1 gap-px border-b border-border bg-border sm:grid-cols-2">
+                <div className="bg-card px-4 py-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                    Tactical Buy Zone
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {customResult.catalysts}
+                  <div className="mt-1 font-mono text-xs tabular-nums text-foreground">
+                    {customResult.buyZone}
+                  </div>
+                </div>
+                <div className="bg-card px-4 py-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+                    Invalidation
+                  </div>
+                  <div className="mt-1 font-mono text-xs tabular-nums text-foreground">
+                    {customResult.invalidation}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bull / Bear */}
+              <div className="grid grid-cols-1 gap-px border-b border-border bg-border sm:grid-cols-2">
+                <div className="bg-card px-5 py-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                    Bull Case
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {customResult.bullCase}
                   </p>
                 </div>
-
-                <div className="rounded-md border border-primary/25 bg-primary/5 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                    Council Synthesis
+                <div className="bg-card px-5 py-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+                    Bear Case
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-foreground">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {customResult.bearCase}
+                  </p>
+                </div>
+              </div>
+
+              {/* Catalysts */}
+              <div className="border-b border-border bg-card px-5 py-3.5">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                  Key Catalysts
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {customResult.catalysts}
+                </p>
+              </div>
+
+              {/* Council Synthesis */}
+              <div className="flex-1 bg-card px-5 py-4">
+                <div className="border-l-2 border-foreground pl-3">
+                  <div className="section-label text-foreground">Council Synthesis</div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {customResult.councilSynthesis}
                   </p>
                 </div>
-              </>
-            ) : (
-              <div className="py-12 text-center text-xs text-muted-foreground">
-                Enter any ticker above to inspect its pre-loaded institutional brief (0 tokens) or run a live Gemini 2.5 Flash analysis.
               </div>
-            )}
-          </CardContent>
-        </Card>
+            </div>
+          ) : (
+            <div className="flex flex-1 items-center justify-center px-6 py-16 text-center font-mono text-xs text-muted-foreground">
+              ENTER ANY TICKER ABOVE FOR PRE-LOADED IC BRIEF (0 TOK) OR LIVE GEMINI 3.5 FLASH-LITE QUERY.
+            </div>
+          )}
+        </div>
 
         {/* Right: Side-by-Side Live TradingView Advanced Chart */}
-        <Card className="xl:col-span-6">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-border pb-3">
-            <CardTitle>Live Market Tape · {activeTvSymbol}</CardTitle>
-            <Badge variant="outline" className="font-mono text-[10px]">
-              TradingView Live
-            </Badge>
-          </CardHeader>
-          <CardContent className="p-3">
+        <div className="flex flex-col bg-card xl:col-span-6">
+          <div className="flex items-center justify-between border-b border-border px-5 py-3">
+            <span className="section-label">Live Market Tape</span>
+            <span className="font-mono text-xs tabular-nums text-foreground">
+              {activeTvSymbol}
+            </span>
+          </div>
+          <div className="flex-1 p-3">
             <TradingViewAdvancedChart symbol={activeTvSymbol} height={480} />
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

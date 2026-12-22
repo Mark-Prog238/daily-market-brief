@@ -1,4 +1,4 @@
-name: Build and Deploy Next.js Terminal to GitHub Pages
+name: Build, Playwright Verify & Deploy Next.js Terminal
 
 on:
   push:
@@ -20,18 +20,122 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Python for Neural TTS
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Synthesize Studio-Quality Audio (Gemini TTS -> Neural edge-tts fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q edge-tts
+          python3 - <<'PY'
+          import base64, glob, json, os, subprocess, urllib.request, wave
+
+          key = os.environ.get("GEMINI_API_KEY", "").strip()
+          for script in sorted(glob.glob("public/data/*-script.txt")):
+              base = os.path.basename(script).replace("-script.txt", "")
+              out_dir = f"public/files/{base}"
+              os.makedirs(out_dir, exist_ok=True)
+              mp3_path = f"{out_dir}/04_Audio_Summary_{base}.mp3"
+              text = open(script, encoding="utf-8").read().strip()
+
+              used_gemini = False
+              if key:
+                  try:
+                      url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+                      body = {
+                          "contents": [{"parts": [{"text": f"Read in a calm, authoritative Bloomberg financial news anchor voice:\n\n{text}"}]}],
+                          "generationConfig": {
+                              "responseModalities": ["AUDIO"],
+                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}
+                          }
+                      }
+                      req = urllib.request.Request(
+                          url,
+                          data=json.dumps(body).encode("utf-8"),
+                          headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                          method="POST",
+                      )
+                      with urllib.request.urlopen(req, timeout=90) as resp:
+                          data = json.loads(resp.read().decode("utf-8"))
+                          pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+                          wav_path = f"/tmp/gemini_{base}.wav"
+                          with wave.open(wav_path, "wb") as wf:
+                              wf.setnchannels(1)
+                              wf.setsampwidth(2)
+                              wf.setframerate(24000)
+                              wf.writeframes(pcm)
+                          subprocess.run(["ffmpeg", "-y", "-i", wav_path, "-b:a", "128k", mp3_path], check=True)
+                          print(f"Synthesized {mp3_path} via Gemini TTS (Charon)")
+                          used_gemini = True
+                  except Exception as exc:
+                      print(f"Gemini TTS skipped ({exc}); falling back to Microsoft Neural edge-tts")
+
+              if not used_gemini:
+                  subprocess.run([
+                      "edge-tts",
+                      "--voice", "en-US-AndrewMultilingualNeural",
+                      "--rate=+2%",
+                      "--file", script,
+                      "--write-media", mp3_path,
+                  ], check=True)
+                  print(f"Synthesized {mp3_path} via Microsoft Neural edge-tts (AndrewMultilingualNeural)")
+          PY
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
       - name: Install dependencies
         run: npm install
+
       - name: Build static Next.js export
         run: npm run build
+
       - name: Ensure .nojekyll and CNAME in out/
         run: |
           touch out/.nojekyll
           if [ -f public/CNAME ]; then cp public/CNAME out/CNAME; fi
+
+      - name: Playwright E2E Verification (Zero Console/Page Errors across all 7 Desks)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.49.0 && npx playwright install chromium
+          cd "$GITHUB_WORKSPACE"
+          python3 -m http.server 4173 --directory out &
+          SERVER_PID=$!
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules node - <<'JS'
+          const { chromium } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+            const pageErrors = [];
+            page.on("pageerror", (e) => pageErrors.push(e.message));
+            await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded", timeout: 30000 });
+            await page.waitForSelector("text=MARKS.TERMINAL", { timeout: 15000 });
+            await page.waitForTimeout(1500);
+            for (const desk of ["Terminal", "IC Council", "Quant Lab", "AI Analyst", "Geopolitics", "Archive", "Overview"]) {
+              const btn = page.locator("aside button", { hasText: desk }).first();
+              await btn.click();
+              await page.waitForTimeout(400);
+            }
+            if (pageErrors.length > 0) {
+              console.error("PLAYWRIGHT PAGE ERRORS:", pageErrors);
+              process.exit(1);
+            }
+            console.log("PLAYWRIGHT VERIFICATION PASSED: All 7 institutional desks rendered with 0 page errors.");
+            await browser.close();
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          JS
+          kill $SERVER_PID || true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

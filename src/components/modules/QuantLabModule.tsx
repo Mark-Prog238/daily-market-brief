@@ -2,15 +2,6 @@
 
 import * as React from "react";
 import {
-  AlertTriangle,
-  Calculator,
-  CheckCircle2,
-  Coins,
-  Layers,
-  ShieldCheck,
-  TrendingUp,
-} from "lucide-react";
-import {
   Area,
   AreaChart,
   CartesianGrid,
@@ -19,9 +10,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { AssetItem } from "@/lib/types";
 import { cn, formatAssetPrice } from "@/lib/utils";
@@ -37,9 +25,9 @@ interface SplitPreset {
 }
 
 const SPLIT_PRESETS: SplitPreset[] = [
-  { key: "balanced", label: "Balanced 30/40/30", weights: [0.3, 0.4, 0.3] },
-  { key: "defensive", label: "Defensive 20/30/50", weights: [0.2, 0.3, 0.5] },
-  { key: "front", label: "Front-Loaded 50/30/20", weights: [0.5, 0.3, 0.2] },
+  { key: "balanced", label: "30 / 40 / 30", weights: [0.3, 0.4, 0.3] },
+  { key: "defensive", label: "20 / 30 / 50", weights: [0.2, 0.3, 0.5] },
+  { key: "front", label: "50 / 30 / 20", weights: [0.5, 0.3, 0.2] },
 ];
 
 const DRAWDOWN_BENCHMARKS: { drawdown: number; recovery: number; reference: string }[] = [
@@ -88,19 +76,26 @@ function DcaTooltip({ active, payload }: DcaTooltipProps) {
   const gain = pt.projected - pt.invested;
 
   return (
-    <div className="rounded-lg border border-border bg-zinc-950/95 px-3 py-2 text-xs shadow-xl">
-      <div className="border-b border-border/70 pb-1 font-semibold text-foreground">
-        Year {pt.year}
+    <div className="rounded-sm border border-border bg-card px-3 py-2 text-xs shadow-lg">
+      <div className="border-b border-border pb-1 font-mono text-[11px] font-semibold text-foreground tabular-nums">
+        YEAR {pt.year}
       </div>
-      <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
-        <span className="text-muted-foreground">Total Invested</span>
-        <span className="text-right font-mono text-foreground">{formatEur(pt.invested)}</span>
-        <span className="text-muted-foreground">Projected Value</span>
-        <span className="text-right font-mono font-semibold text-emerald-400">
+      <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+        <span className="text-muted-foreground">Invested</span>
+        <span className="text-right font-mono tabular-nums text-foreground">
+          {formatEur(pt.invested)}
+        </span>
+        <span className="text-muted-foreground">Projected</span>
+        <span className="text-right font-mono font-semibold tabular-nums text-emerald-400">
           {formatEur(pt.projected)}
         </span>
-        <span className="text-muted-foreground">Compounding Gain</span>
-        <span className="text-right font-mono text-primary">
+        <span className="text-muted-foreground">Net Gain</span>
+        <span
+          className={cn(
+            "text-right font-mono tabular-nums",
+            gain >= 0 ? "text-emerald-400" : "text-red-400"
+          )}
+        >
           {gain >= 0 ? "+" : ""}
           {formatEur(gain)}
         </span>
@@ -108,6 +103,13 @@ function DcaTooltip({ active, payload }: DcaTooltipProps) {
     </div>
   );
 }
+
+const TABS: { id: QuantTab; label: string }[] = [
+  { id: "kelly", label: "Kelly & Risk Sizing" },
+  { id: "tranche", label: "3-Tranche Simulator" },
+  { id: "dca", label: "Drawdown & DCA" },
+  { id: "fx", label: "EUR/USD FX Matrix" },
+];
 
 export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
   const [activeTab, setActiveTab] = React.useState<QuantTab>("kelly");
@@ -324,54 +326,49 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
     });
   }, [usdReturnPct, entryEurUsd]);
 
-  const tabs: { id: QuantTab; label: string; icon: React.ReactNode }[] = [
-    { id: "kelly", label: "Kelly & Risk Sizing", icon: <ShieldCheck className="h-3.5 w-3.5" /> },
-    { id: "tranche", label: "3-Tranche Simulator", icon: <Layers className="h-3.5 w-3.5" /> },
-    { id: "dca", label: "Drawdown & DCA", icon: <TrendingUp className="h-3.5 w-3.5" /> },
-    { id: "fx", label: "EUR/USD FX Matrix", icon: <Coins className="h-3.5 w-3.5" /> },
-  ];
-
   return (
-    <div className="space-y-5">
-      {/* Header & Sub-Tab Bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <Calculator className="h-4 w-4 text-primary" />
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            Quant &amp; Risk Lab
-          </h2>
-          <Badge variant="outline" className="font-mono text-[10px]">
-            4 INSTITUTIONAL MODELS
-          </Badge>
+    <div className="space-y-4">
+      {/* Segmented Underline Sub-Tab Bar */}
+      <div className="flex flex-col gap-2 border-b border-border sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex items-center gap-3 pb-2.5">
+          <h2 className="section-label text-foreground">Quant &amp; Risk Lab</h2>
+          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            04 MODELS
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {tabs.map((tab) => (
-            <Button
-              key={tab.id}
-              size="sm"
-              variant={activeTab === tab.id ? "default" : "secondary"}
-              onClick={() => setActiveTab(tab.id)}
-              className="h-8 px-3 text-xs"
-            >
-              {tab.icon}
-              {tab.label}
-            </Button>
-          ))}
-        </div>
+        <nav className="-mb-px flex items-center gap-5 overflow-x-auto" aria-label="Quant models">
+          {TABS.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={cn(
+                  "whitespace-nowrap border-b-2 pb-2.5 text-xs font-medium transition-colors",
+                  active
+                    ? "border-foreground text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       {/* TAB 1: Kelly Criterion & Risk Sizing */}
       {activeTab === "kelly" && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <Card className="lg:col-span-5">
-            <CardHeader>
-              <CardTitle className="text-foreground">Position Sizing Parameters</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-12">
+          {/* Inputs Panel */}
+          <div className="bg-card p-5 lg:col-span-5">
+            <div className="section-label mb-4">Position Sizing Parameters</div>
+            <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="block text-[11px] text-muted-foreground">
                     Portfolio Size (EUR)
                   </label>
                   <Input
@@ -380,11 +377,11 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                     step={1000}
                     value={portfolioEur}
                     onChange={(e) => setPortfolioEur(e.target.value)}
-                    className="font-mono tabular-nums"
+                    className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="block text-[11px] text-muted-foreground">
                     Stop-Loss (%)
                   </label>
                   <Input
@@ -394,14 +391,14 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                     step={0.5}
                     value={stopLossPct}
                     onChange={(e) => setStopLossPct(e.target.value)}
-                    className="font-mono tabular-nums"
+                    className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="block text-[11px] text-muted-foreground">
                     Win Probability (%)
                   </label>
                   <Input
@@ -411,12 +408,12 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                     step={1}
                     value={winProbPct}
                     onChange={(e) => setWinProbPct(e.target.value)}
-                    className="font-mono tabular-nums"
+                    className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
-                    Reward-to-Risk Ratio (R)
+                  <label className="block text-[11px] text-muted-foreground">
+                    Reward-to-Risk (R)
                   </label>
                   <Input
                     type="number"
@@ -424,134 +421,134 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                     step={0.1}
                     value={rewardRisk}
                     onChange={(e) => setRewardRisk(e.target.value)}
-                    className="font-mono tabular-nums"
+                    className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-medium text-muted-foreground">
+                <label className="block text-[11px] text-muted-foreground">
                   Fractional Kelly Multiplier
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {([0.25, 0.5, 1] as KellyFraction[]).map((frac) => (
-                    <Button
-                      key={frac}
-                      type="button"
-                      size="sm"
-                      variant={kellyFraction === frac ? "default" : "secondary"}
-                      onClick={() => setKellyFraction(frac)}
-                      className="font-mono text-xs"
-                    >
-                      {frac.toFixed(frac === 1 ? 1 : 2)}x{" "}
-                      {frac === 0.25 ? "Quarter" : frac === 0.5 ? "Half" : "Full"}
-                    </Button>
-                  ))}
+                <div className="grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-border bg-border">
+                  {([0.25, 0.5, 1] as KellyFraction[]).map((frac) => {
+                    const active = kellyFraction === frac;
+                    return (
+                      <button
+                        key={frac}
+                        type="button"
+                        onClick={() => setKellyFraction(frac)}
+                        className={cn(
+                          "px-2.5 py-1.5 font-mono text-[11px] tabular-nums transition-colors",
+                          active
+                            ? "bg-foreground font-semibold text-background"
+                            : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                        )}
+                      >
+                        {frac.toFixed(frac === 1 ? 1 : 2)}x{" "}
+                        {frac === 0.25 ? "Qtr" : frac === 0.5 ? "Half" : "Full"}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card className="lg:col-span-7">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-foreground">Kelly Sizing Output &amp; Guardrails</CardTitle>
-              <Badge variant={kellyMetrics.evPerR > 0 ? "bull" : "bear"} className="font-mono">
-                EV: {kellyMetrics.evPerR >= 0 ? "+" : ""}
+          {/* Output & Guardrails Panel */}
+          <div className="flex flex-col bg-card lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <span className="section-label">Kelly Sizing Output</span>
+              <span
+                className={cn(
+                  "font-mono text-xs font-semibold tabular-nums",
+                  kellyMetrics.evPerR > 0 ? "text-emerald-400" : "text-red-400"
+                )}
+              >
+                EV {kellyMetrics.evPerR >= 0 ? "+" : ""}
                 {kellyMetrics.evPerR.toFixed(2)}R
-              </Badge>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Optimal Kelly
-                  </div>
-                  <div
-                    className={cn(
-                      "mt-1 font-mono text-lg font-bold tabular-nums",
-                      kellyMetrics.optimalKellyPct > 0 ? "text-foreground" : "text-red-400"
-                    )}
-                  >
-                    {kellyMetrics.optimalKellyPct.toFixed(1)}%
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Fractional Alloc
-                  </div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-primary">
-                    {kellyMetrics.fractionalAllocPct.toFixed(1)}%
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    EUR Position Size
-                  </div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-emerald-400">
-                    {formatEur(kellyMetrics.positionEur)}
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Max Loss at Stop
-                  </div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-red-400">
-                    -{formatEur(kellyMetrics.maxLossEur)}
-                  </div>
-                  <div className="font-mono text-[10px] tabular-nums text-muted-foreground">
-                    {kellyMetrics.portfolioRiskPct.toFixed(2)}% of NAV
-                  </div>
+              </span>
+            </div>
+
+            {/* Structural Hairline Readout Strip */}
+            <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Optimal Kelly</div>
+                <div
+                  className={cn(
+                    "mt-1 font-mono text-lg font-semibold tabular-nums",
+                    kellyMetrics.optimalKellyPct > 0 ? "text-foreground" : "text-red-400"
+                  )}
+                >
+                  {kellyMetrics.optimalKellyPct.toFixed(1)}%
                 </div>
               </div>
-
-              <div className="space-y-2">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Risk-of-Ruin Guardrails
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Fractional Alloc</div>
+                <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-foreground">
+                  {kellyMetrics.fractionalAllocPct.toFixed(1)}%
                 </div>
+              </div>
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Position Size</div>
+                <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-emerald-400">
+                  {formatEur(kellyMetrics.positionEur)}
+                </div>
+              </div>
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Max Loss @ Stop</div>
+                <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-red-400">
+                  -{formatEur(kellyMetrics.maxLossEur)}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                  {kellyMetrics.portfolioRiskPct.toFixed(2)}% NAV
+                </div>
+              </div>
+            </div>
+
+            {/* Guardrails Wire */}
+            <div className="flex-1">
+              <div className="border-b border-border px-5 py-2">
+                <span className="section-label">Risk-of-Ruin Guardrails</span>
+              </div>
+              <div className="divide-y divide-border">
                 {kellyMetrics.guardrails.map((g, idx) => (
-                  <div
-                    key={idx}
-                    className={cn(
-                      "flex items-start gap-2 rounded-md border px-3 py-2 text-xs",
-                      g.level === "danger" &&
-                        "border-red-500/30 bg-red-500/10 text-red-300",
-                      g.level === "warn" &&
-                        "border-amber-500/30 bg-amber-500/10 text-amber-300",
-                      g.level === "ok" &&
-                        "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                    )}
-                  >
-                    {g.level === "ok" ? (
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    ) : (
-                      <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    )}
-                    <span>{g.text}</span>
+                  <div key={idx} className="flex items-baseline gap-3 px-5 py-2.5 text-xs">
+                    <span
+                      className={cn(
+                        "w-10 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-wider",
+                        g.level === "danger" && "text-red-400",
+                        g.level === "warn" && "text-amber-400",
+                        g.level === "ok" && "text-emerald-400"
+                      )}
+                    >
+                      {g.level === "danger" ? "HALT" : g.level === "warn" ? "WARN" : "PASS"}
+                    </span>
+                    <span className="leading-relaxed text-muted-foreground">{g.text}</span>
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
 
       {/* TAB 2: 3-Tranche Scaling & Blended Entry Simulator */}
       {activeTab === "tranche" && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <Card className="lg:col-span-5">
-            <CardHeader>
-              <CardTitle className="text-foreground">Tranche Ladder Configuration</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-12">
+          {/* Config Panel */}
+          <div className="bg-card p-5 lg:col-span-5">
+            <div className="section-label mb-4">Tranche Ladder Configuration</div>
+            <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
-                    Select Tracked Asset
+                  <label className="block text-[11px] text-muted-foreground">
+                    Tracked Asset
                   </label>
                   <select
                     value={selectedAsset?.ticker ?? ""}
                     onChange={(e) => handleSelectAsset(e.target.value)}
-                    className="flex h-8 w-full rounded-md border border-input bg-background px-2.5 text-xs text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex h-8 w-full rounded-sm border border-border bg-background px-2.5 font-mono text-xs text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   >
                     {assets.map((a) => (
                       <option key={a.ticker} value={a.ticker}>
@@ -562,7 +559,7 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-muted-foreground">
+                  <label className="block text-[11px] text-muted-foreground">
                     Total Budget (EUR)
                   </label>
                   <Input
@@ -571,45 +568,51 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                     step={500}
                     value={trancheBudgetEur}
                     onChange={(e) => setTrancheBudgetEur(e.target.value)}
-                    className="font-mono tabular-nums"
+                    className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-medium text-muted-foreground">
+                <label className="block text-[11px] text-muted-foreground">
                   Allocation Split Preset
                 </label>
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
-                  {SPLIT_PRESETS.map((preset) => (
-                    <Button
-                      key={preset.key}
-                      type="button"
-                      size="sm"
-                      variant={splitPreset === preset.key ? "default" : "secondary"}
-                      onClick={() => setSplitPreset(preset.key)}
-                      className="text-[11px]"
-                    >
-                      {preset.label}
-                    </Button>
-                  ))}
+                <div className="grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-border bg-border">
+                  {SPLIT_PRESETS.map((preset) => {
+                    const active = splitPreset === preset.key;
+                    return (
+                      <button
+                        key={preset.key}
+                        type="button"
+                        onClick={() => setSplitPreset(preset.key)}
+                        className={cn(
+                          "px-2 py-1.5 font-mono text-[11px] tabular-nums transition-colors",
+                          active
+                            ? "bg-foreground font-semibold text-background"
+                            : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                        )}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span>Editable Entry Prices ({selectedAsset?.sym ?? "$"})</span>
+                  <span>Entry Prices ({selectedAsset?.sym ?? "$"})</span>
                   {selectedAsset && (
-                    <span className="font-mono tabular-nums">
-                      Spot: {formatAssetPrice(selectedAsset.sym, selectedAsset.cur, selectedAsset.dec)}
+                    <span className="font-mono tabular-nums text-foreground">
+                      SPOT {formatAssetPrice(selectedAsset.sym, selectedAsset.cur, selectedAsset.dec)}
                     </span>
                   )}
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {[0, 1, 2].map((idx) => (
                     <div key={idx} className="space-y-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                        T{idx + 1} ({trancheMetrics.legs[idx]?.weightPct}%)
+                      <label className="block font-mono text-[10px] uppercase tabular-nums text-muted-foreground">
+                        T{idx + 1} · {trancheMetrics.legs[idx]?.weightPct}%
                       </label>
                       <Input
                         type="number"
@@ -625,418 +628,405 @@ export function QuantLabModule({ assets }: { assets: AssetItem[] }) {
                           next[idx] = e.target.value;
                           setTranchePrices(next);
                         }}
-                        className="font-mono tabular-nums"
+                        className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
                       />
                     </div>
                   ))}
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card className="lg:col-span-7">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-foreground">
+          {/* Output Panel */}
+          <div className="flex flex-col bg-card lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <span className="section-label">
                 Blended Execution Summary {selectedAsset ? `· ${selectedAsset.ticker}` : ""}
-              </CardTitle>
+              </span>
               {selectedAsset && (
-                <Badge variant="outline" className="font-mono tabular-nums">
-                  ATH: {formatAssetPrice(selectedAsset.sym, selectedAsset.ath, selectedAsset.dec)}
-                </Badge>
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  ATH {formatAssetPrice(selectedAsset.sym, selectedAsset.ath, selectedAsset.dec)}
+                </span>
               )}
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Blended Avg Entry
-                  </div>
-                  <div className="mt-1 font-mono text-base font-bold tabular-nums text-foreground">
-                    {selectedAsset
-                      ? formatAssetPrice(
-                          selectedAsset.sym,
-                          trancheMetrics.blendedAvg,
-                          selectedAsset.dec
-                        )
-                      : trancheMetrics.blendedAvg.toFixed(2)}
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Total Units
-                  </div>
-                  <div className="mt-1 font-mono text-base font-bold tabular-nums text-primary">
-                    {trancheMetrics.totalUnits.toLocaleString("en-US", {
-                      maximumFractionDigits: 4,
-                    })}
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Discount vs Spot
-                  </div>
-                  <div
-                    className={cn(
-                      "mt-1 font-mono text-base font-bold tabular-nums",
-                      trancheMetrics.discountVsCurPct >= 0
-                        ? "text-emerald-400"
-                        : "text-red-400"
-                    )}
-                  >
-                    {trancheMetrics.discountVsCurPct >= 0 ? "-" : "+"}
-                    {Math.abs(trancheMetrics.discountVsCurPct).toFixed(2)}%
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Upside to ATH
-                  </div>
-                  <div className="mt-1 font-mono text-base font-bold tabular-nums text-emerald-400">
-                    +{trancheMetrics.upsideToAthPct.toFixed(1)}%
-                  </div>
-                  <div className="font-mono text-[10px] tabular-nums text-muted-foreground">
-                    ATH Val: {formatEur(trancheMetrics.valueAtAth)}
-                  </div>
-                </div>
-              </div>
+            </div>
 
-              <div className="overflow-x-auto rounded-md border border-border">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-border bg-secondary/40 text-[10px] uppercase tracking-wider text-muted-foreground">
-                      <th className="px-3 py-2">Tranche</th>
-                      <th className="px-3 py-2 text-right">Weight</th>
-                      <th className="px-3 py-2 text-right">Budget</th>
-                      <th className="px-3 py-2 text-right">Entry Price</th>
-                      <th className="px-3 py-2 text-right">Units Acquired</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/60 font-mono tabular-nums">
-                    {trancheMetrics.legs.map((leg) => (
-                      <tr key={leg.label}>
-                        <td className="px-3 py-2 font-sans font-medium text-foreground">
-                          {leg.label}
-                        </td>
-                        <td className="px-3 py-2 text-right text-muted-foreground">
-                          {leg.weightPct}%
-                        </td>
-                        <td className="px-3 py-2 text-right text-foreground">
-                          {formatEur(leg.allocEur)}
-                        </td>
-                        <td className="px-3 py-2 text-right text-foreground">
-                          {selectedAsset
-                            ? formatAssetPrice(selectedAsset.sym, leg.price, selectedAsset.dec)
-                            : leg.price.toFixed(2)}
-                        </td>
-                        <td className="px-3 py-2 text-right text-primary">
-                          {leg.units.toLocaleString("en-US", { maximumFractionDigits: 4 })}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Blended Entry</div>
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
+                  {selectedAsset
+                    ? formatAssetPrice(
+                        selectedAsset.sym,
+                        trancheMetrics.blendedAvg,
+                        selectedAsset.dec
+                      )
+                    : trancheMetrics.blendedAvg.toFixed(2)}
+                </div>
               </div>
-            </CardContent>
-          </Card>
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Total Units</div>
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums text-foreground">
+                  {trancheMetrics.totalUnits.toLocaleString("en-US", {
+                    maximumFractionDigits: 4,
+                  })}
+                </div>
+              </div>
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">vs Spot</div>
+                <div
+                  className={cn(
+                    "mt-1 font-mono text-base font-semibold tabular-nums",
+                    trancheMetrics.discountVsCurPct >= 0 ? "text-emerald-400" : "text-red-400"
+                  )}
+                >
+                  {trancheMetrics.discountVsCurPct >= 0 ? "-" : "+"}
+                  {Math.abs(trancheMetrics.discountVsCurPct).toFixed(2)}%
+                </div>
+              </div>
+              <div className="bg-card px-4 py-3.5">
+                <div className="section-label">Upside to ATH</div>
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums text-emerald-400">
+                  +{trancheMetrics.upsideToAthPct.toFixed(1)}%
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                  {formatEur(trancheMetrics.valueAtAth)}
+                </div>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border bg-background/50 text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <th className="px-5 py-2 font-medium">Tranche</th>
+                    <th className="px-3 py-2 text-right font-medium">Weight</th>
+                    <th className="px-3 py-2 text-right font-medium">Budget</th>
+                    <th className="px-3 py-2 text-right font-medium">Entry Price</th>
+                    <th className="px-5 py-2 text-right font-medium">Units</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border font-mono tabular-nums">
+                  {trancheMetrics.legs.map((leg) => (
+                    <tr key={leg.label} className="hover:bg-accent/40">
+                      <td className="px-5 py-2.5 font-sans text-xs font-medium text-foreground">
+                        {leg.label}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-muted-foreground">
+                        {leg.weightPct}%
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-foreground">
+                        {formatEur(leg.allocEur)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-foreground">
+                        {selectedAsset
+                          ? formatAssetPrice(selectedAsset.sym, leg.price, selectedAsset.dec)
+                          : leg.price.toFixed(2)}
+                      </td>
+                      <td className="px-5 py-2.5 text-right text-foreground">
+                        {leg.units.toLocaleString("en-US", { maximumFractionDigits: 4 })}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       )}
 
       {/* TAB 3: Drawdown Recovery & DCA Compounding */}
       {activeTab === "dca" && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <Card className="lg:col-span-7">
-            <CardHeader>
-              <CardTitle className="text-foreground">DCA Compounding Trajectory</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Initial (EUR)
-                  </label>
-                  <Input
-                    type="number"
-                    min={0}
-                    step={1000}
-                    value={initialCapitalEur}
-                    onChange={(e) => setInitialCapitalEur(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Monthly DCA (EUR)
-                  </label>
-                  <Input
-                    type="number"
-                    min={0}
-                    step={100}
-                    value={monthlyDcaEur}
-                    onChange={(e) => setMonthlyDcaEur(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Annual Return (%)
-                  </label>
-                  <Input
-                    type="number"
-                    min={-50}
-                    max={100}
-                    step={0.5}
-                    value={annualReturnPct}
-                    onChange={(e) => setAnnualReturnPct(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Horizon (1–20 Yrs)
-                  </label>
-                  <Input
-                    type="number"
-                    min={1}
-                    max={20}
-                    step={1}
-                    value={horizonYears}
-                    onChange={(e) => setHorizonYears(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-12">
+          {/* DCA Panel */}
+          <div className="flex flex-col bg-card lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <span className="section-label">DCA Compounding Trajectory</span>
+              <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                MONTHLY COMPOUNDING
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 border-b border-border px-5 py-4 sm:grid-cols-4">
+              <div className="space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  Initial (EUR)
+                </label>
+                <Input
+                  type="number"
+                  min={0}
+                  step={1000}
+                  value={initialCapitalEur}
+                  onChange={(e) => setInitialCapitalEur(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  Monthly (EUR)
+                </label>
+                <Input
+                  type="number"
+                  min={0}
+                  step={100}
+                  value={monthlyDcaEur}
+                  onChange={(e) => setMonthlyDcaEur(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  CAGR (%)
+                </label>
+                <Input
+                  type="number"
+                  min={-50}
+                  max={100}
+                  step={0.5}
+                  value={annualReturnPct}
+                  onChange={(e) => setAnnualReturnPct(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  Horizon (Yrs)
+                </label>
+                <Input
+                  type="number"
+                  min={1}
+                  max={20}
+                  step={1}
+                  value={horizonYears}
+                  onChange={(e) => setHorizonYears(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-px border-b border-border bg-border">
+              <div className="bg-card px-4 py-3">
+                <div className="section-label">Total Invested</div>
+                <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
+                  {formatEur(dcaData.finalInvested)}
                 </div>
               </div>
-
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="rounded-md border border-border bg-secondary/30 p-2.5">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Total Invested
-                  </div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-foreground">
-                    {formatEur(dcaData.finalInvested)}
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-2.5">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Projected Value
-                  </div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-emerald-400">
-                    {formatEur(dcaData.finalValue)}
-                  </div>
-                </div>
-                <div className="rounded-md border border-border bg-secondary/30 p-2.5">
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Net Gain / Multiple
-                  </div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-primary">
-                    {dcaData.multiple.toFixed(2)}x
-                  </div>
+              <div className="bg-card px-4 py-3">
+                <div className="section-label">Projected Value</div>
+                <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-emerald-400">
+                  {formatEur(dcaData.finalValue)}
                 </div>
               </div>
-
-              <div className="h-[250px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={dcaData.points}
-                    margin={{ top: 10, right: 12, left: 4, bottom: 0 }}
+              <div className="bg-card px-4 py-3">
+                <div className="section-label">Multiple / Gain</div>
+                <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
+                  {dcaData.multiple.toFixed(2)}x{" "}
+                  <span
+                    className={cn(
+                      "text-[11px] font-normal",
+                      dcaData.totalGain >= 0 ? "text-emerald-400" : "text-red-400"
+                    )}
                   >
-                    <defs>
-                      <linearGradient id="dcaProjectedGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
-                      </linearGradient>
-                      <linearGradient id="dcaInvestedGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid stroke="hsl(240 4% 16%)" strokeDasharray="3 3" />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                      stroke="#3f3f46"
-                    />
-                    <YAxis
-                      tickFormatter={(v: number) =>
-                        v >= 1000000
-                          ? `€${(v / 1000000).toFixed(1)}M`
-                          : `€${Math.round(v / 1000)}k`
-                      }
-                      tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                      stroke="#3f3f46"
-                      width={56}
-                    />
-                    <Tooltip content={<DcaTooltip />} />
-                    <Area
-                      type="monotone"
-                      dataKey="projected"
-                      name="Projected Value"
-                      stroke="#10b981"
-                      strokeWidth={2}
-                      fill="url(#dcaProjectedGrad)"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="invested"
-                      name="Total Invested"
-                      stroke="#3b82f6"
-                      strokeWidth={1.5}
-                      strokeDasharray="4 4"
-                      fill="url(#dcaInvestedGrad)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                    ({dcaData.totalGain >= 0 ? "+" : ""}
+                    {formatEur(dcaData.totalGain)})
+                  </span>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="lg:col-span-5">
-            <CardHeader>
-              <CardTitle className="text-foreground">Drawdown Recovery Reference Table</CardTitle>
-              <p className="text-[11px] text-muted-foreground">
-                Asymmetric math of losses: deeper drawdowns require exponentially larger gains to
-                break even.
+            <div className="h-[250px] w-full p-4">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={dcaData.points}
+                  margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="dcaProjectedGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#34d399" stopOpacity={0.16} />
+                      <stop offset="100%" stopColor="#34d399" stopOpacity={0.01} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid stroke="hsl(220 11% 14%)" vertical={false} />
+                  <XAxis
+                    dataKey="label"
+                    tick={{ fill: "#71717a", fontSize: 10 }}
+                    axisLine={{ stroke: "hsl(220 11% 14%)" }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tickFormatter={(v: number) =>
+                      v >= 1000000
+                        ? `€${(v / 1000000).toFixed(1)}M`
+                        : `€${Math.round(v / 1000)}k`
+                    }
+                    tick={{ fill: "#71717a", fontSize: 10 }}
+                    axisLine={false}
+                    tickLine={false}
+                    width={52}
+                  />
+                  <Tooltip content={<DcaTooltip />} />
+                  <Area
+                    type="monotone"
+                    dataKey="projected"
+                    name="Projected Value"
+                    stroke="#34d399"
+                    strokeWidth={1.5}
+                    fill="url(#dcaProjectedGrad)"
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="invested"
+                    name="Total Invested"
+                    stroke="#71717a"
+                    strokeWidth={1.25}
+                    strokeDasharray="3 3"
+                    fillOpacity={0}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          {/* Drawdown Table Panel */}
+          <div className="flex flex-col bg-card lg:col-span-5">
+            <div className="border-b border-border px-5 py-3">
+              <div className="section-label">Drawdown Recovery Matrix</div>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                Asymmetric loss math: required gain to recover prior high-water mark.
               </p>
-            </CardHeader>
-            <CardContent className="p-0">
+            </div>
+            <div className="flex-1 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-y border-border bg-secondary/40 text-[10px] uppercase tracking-wider text-muted-foreground">
-                    <th className="px-4 py-2">Drawdown</th>
-                    <th className="px-3 py-2 text-right">Gain to Breakeven</th>
-                    <th className="px-4 py-2">Market Context</th>
+                  <tr className="border-b border-border bg-background/50 text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <th className="px-5 py-2 font-medium">Drawdown</th>
+                    <th className="px-3 py-2 text-right font-medium">Breakeven</th>
+                    <th className="px-5 py-2 font-medium">Context</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60">
+                <tbody className="divide-y divide-border">
                   {DRAWDOWN_BENCHMARKS.map((row) => (
                     <tr key={row.drawdown} className="hover:bg-accent/40">
-                      <td className="px-4 py-2.5 font-mono font-semibold tabular-nums text-red-400">
+                      <td className="px-5 py-2.5 font-mono font-semibold tabular-nums text-red-400">
                         -{row.drawdown}%
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono font-semibold tabular-nums text-emerald-400">
                         +{row.recovery.toFixed(1)}%
                       </td>
-                      <td className="px-4 py-2.5 text-[11px] text-muted-foreground">
+                      <td className="px-5 py-2.5 text-[11px] text-muted-foreground">
                         {row.reference}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
 
       {/* TAB 4: EUR/USD Currency Impact Matrix */}
       {activeTab === "fx" && (
-        <div className="space-y-4">
-          <Card>
-            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <CardTitle className="text-foreground">
-                  EUR/USD Currency Impact Matrix (European Investor Lens)
-                </CardTitle>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">
-                  Measures real EUR return for USD-denominated US tech &amp; global ETFs (VWCE)
-                  across EUR/USD exchange-rate shifts.
-                </p>
+        <div className="overflow-hidden rounded-md border border-border bg-card">
+          <div className="flex flex-col gap-3 border-b border-border px-5 py-3.5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="section-label">EUR/USD Currency Impact Matrix</div>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Real EUR return on USD-denominated assets across EUR/USD exit exchange rates.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-36 space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  USD Return (%)
+                </label>
+                <Input
+                  type="number"
+                  step={1}
+                  value={usdReturnPct}
+                  onChange={(e) => setUsdReturnPct(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="w-36 space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    USD Asset Return (%)
-                  </label>
-                  <Input
-                    type="number"
-                    step={1}
-                    value={usdReturnPct}
-                    onChange={(e) => setUsdReturnPct(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
-                </div>
-                <div className="w-36 space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Entry EUR/USD
-                  </label>
-                  <Input
-                    type="number"
-                    min={0.5}
-                    max={2.0}
-                    step={0.01}
-                    value={entryEurUsd}
-                    onChange={(e) => setEntryEurUsd(e.target.value)}
-                    className="font-mono tabular-nums"
-                  />
-                </div>
+              <div className="w-36 space-y-1">
+                <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                  Entry EUR/USD
+                </label>
+                <Input
+                  type="number"
+                  min={0.5}
+                  max={2.0}
+                  step={0.01}
+                  value={entryEurUsd}
+                  onChange={(e) => setEntryEurUsd(e.target.value)}
+                  className="h-8 rounded-sm border-border bg-background font-mono text-xs tabular-nums"
+                />
               </div>
-            </CardHeader>
+            </div>
+          </div>
 
-            <CardContent className="p-0">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-y border-border bg-secondary/40 text-[10px] uppercase tracking-wider text-muted-foreground">
-                      <th className="px-4 py-2.5">Exit EUR/USD</th>
-                      <th className="px-3 py-2.5 text-right">EUR/USD Shift</th>
-                      <th className="px-3 py-2.5 text-right">FX Tailwind / Drag</th>
-                      <th className="px-3 py-2.5 text-right">Real EUR Return</th>
-                      <th className="px-4 py-2.5 text-right">USD Return Needed to Breakeven</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/60 font-mono tabular-nums">
-                    {fxMatrix.map((row) => (
-                      <tr
-                        key={row.exitFx}
-                        className={cn(
-                          "transition-colors hover:bg-accent/40",
-                          row.isEntryRow && "bg-primary/10"
-                        )}
-                      >
-                        <td className="px-4 py-2.5 font-semibold text-foreground">
-                          {row.exitFx.toFixed(2)}
-                          {row.isEntryRow && (
-                            <Badge variant="default" className="ml-2 font-sans text-[9px]">
-                              ENTRY
-                            </Badge>
-                          )}
-                        </td>
-                        <td className="px-3 py-2.5 text-right text-muted-foreground">
-                          {row.fxMovePct >= 0 ? "+" : ""}
-                          {row.fxMovePct.toFixed(1)}%
-                        </td>
-                        <td
-                          className={cn(
-                            "px-3 py-2.5 text-right",
-                            row.fxImpactPct > 0.05
-                              ? "text-emerald-400"
-                              : row.fxImpactPct < -0.05
-                                ? "text-red-400"
-                                : "text-muted-foreground"
-                          )}
-                        >
-                          {row.fxImpactPct >= 0 ? "+" : ""}
-                          {row.fxImpactPct.toFixed(1)}%
-                        </td>
-                        <td
-                          className={cn(
-                            "px-3 py-2.5 text-right font-bold",
-                            row.realEurReturnPct >= 0 ? "text-emerald-400" : "text-red-400"
-                          )}
-                        >
-                          {row.realEurReturnPct >= 0 ? "+" : ""}
-                          {row.realEurReturnPct.toFixed(2)}%
-                        </td>
-                        <td className="px-4 py-2.5 text-right text-muted-foreground">
-                          {row.breakevenUsdPct >= 0 ? "+" : ""}
-                          {row.breakevenUsdPct.toFixed(1)}%
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-border bg-background/50 text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <th className="px-5 py-2 font-medium">Exit EUR/USD</th>
+                  <th className="px-3 py-2 text-right font-medium">FX Shift</th>
+                  <th className="px-3 py-2 text-right font-medium">FX Tailwind / Drag</th>
+                  <th className="px-3 py-2 text-right font-medium">Real EUR Return</th>
+                  <th className="px-5 py-2 text-right font-medium">USD Breakeven</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border font-mono tabular-nums">
+                {fxMatrix.map((row) => (
+                  <tr
+                    key={row.exitFx}
+                    className={cn(
+                      "transition-colors hover:bg-accent/40",
+                      row.isEntryRow && "bg-accent/60"
+                    )}
+                  >
+                    <td className="px-5 py-2.5 font-semibold text-foreground">
+                      <span>{row.exitFx.toFixed(2)}</span>
+                      {row.isEntryRow && (
+                        <span className="ml-2 font-mono text-[10px] font-medium uppercase text-muted-foreground">
+                          [ENTRY]
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 text-right text-muted-foreground">
+                      {row.fxMovePct >= 0 ? "+" : ""}
+                      {row.fxMovePct.toFixed(1)}%
+                    </td>
+                    <td
+                      className={cn(
+                        "px-3 py-2.5 text-right",
+                        row.fxImpactPct > 0.05
+                          ? "text-emerald-400"
+                          : row.fxImpactPct < -0.05
+                            ? "text-red-400"
+                            : "text-muted-foreground"
+                      )}
+                    >
+                      {row.fxImpactPct >= 0 ? "+" : ""}
+                      {row.fxImpactPct.toFixed(1)}%
+                    </td>
+                    <td
+                      className={cn(
+                        "px-3 py-2.5 text-right font-semibold",
+                        row.realEurReturnPct >= 0 ? "text-emerald-400" : "text-red-400"
+                      )}
+                    >
+                      {row.realEurReturnPct >= 0 ? "+" : ""}
+                      {row.realEurReturnPct.toFixed(2)}%
+                    </td>
+                    <td className="px-5 py-2.5 text-right text-muted-foreground">
+                      {row.breakevenUsdPct >= 0 ? "+" : ""}
+                      {row.breakevenUsdPct.toFixed(1)}%
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

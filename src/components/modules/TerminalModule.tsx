@@ -1,23 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  Activity,
-  Ban,
-  BarChart3,
-  Scale,
-  Search,
-  ShieldAlert,
-  Target,
-  TrendingDown,
-  TrendingUp,
-  Truck,
-  X,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Search, X } from "lucide-react";
 import {
   TradingViewAdvancedChart,
   TradingViewTechnicalGauge,
@@ -97,11 +81,9 @@ export function TerminalModule({
 
   if (!activeAsset) {
     return (
-      <Card className="border-zinc-800/80 bg-zinc-950">
-        <CardContent className="py-12 text-center text-xs text-zinc-400">
-          No market assets available in the current daily report.
-        </CardContent>
-      </Card>
+      <div className="rounded-md border border-border bg-card py-12 text-center text-xs text-muted-foreground">
+        No market assets available in the current daily report.
+      </div>
     );
   }
 
@@ -113,359 +95,377 @@ export function TerminalModule({
 
   return (
     <div className="space-y-4">
-      {/* Control Bar: Category Filters + Search */}
-      <div className="flex flex-col gap-3 rounded-lg border border-zinc-800/80 bg-zinc-950/90 p-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {CATEGORIES.map((cat) => {
-            const isActive = category === cat.key;
-            return (
-              <Button
-                key={cat.key}
-                type="button"
-                size="sm"
-                variant={isActive ? "default" : "secondary"}
-                onClick={() => setCategory(cat.key)}
-                className={cn(
-                  "h-7 gap-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider",
-                  isActive
-                    ? "bg-zinc-100 text-zinc-950 hover:bg-white"
-                    : "border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                )}
-              >
-                <span>{cat.label}</span>
-                <span
+      {/* Unified Hairline Control Bar + Ticker Strip */}
+      <div className="overflow-hidden rounded-md border border-border bg-card">
+        <div className="flex flex-col gap-2.5 border-b border-border px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="inline-flex flex-wrap items-center divide-x divide-border overflow-hidden rounded-md border border-border bg-background">
+            {CATEGORIES.map((cat) => {
+              const isActive = category === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setCategory(cat.key)}
                   className={cn(
-                    "font-mono text-[10px] tabular-nums",
-                    isActive ? "text-zinc-700" : "text-zinc-500"
+                    "inline-flex h-7 items-center gap-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
+                    isActive
+                      ? "bg-foreground text-background"
+                      : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
                   )}
                 >
-                  {categoryCounts[cat.key]}
-                </span>
-              </Button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter ticker or asset name..."
-            aria-label="Search ticker"
-            className="h-7 border-zinc-800 bg-zinc-900/90 pl-8 pr-7 text-xs text-zinc-100 placeholder:text-zinc-500 focus-visible:ring-zinc-600"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Clickable Ticker Strip */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-        {filteredAssets.length === 0 ? (
-          <div className="w-full rounded-md border border-dashed border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs text-zinc-500">
-            No tickers match &ldquo;{search}&rdquo; in {category.toUpperCase()}.
-          </div>
-        ) : (
-          filteredAssets.map((item) => {
-            const selected = item.ticker === activeAsset.ticker;
-            const up = isPositiveChange(item.chg1d);
-            const down = isNegativeChange(item.chg1d);
-            return (
-              <button
-                key={item.ticker}
-                type="button"
-                onClick={() => onSelectTicker(item.ticker)}
-                className={cn(
-                  "flex shrink-0 items-center gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors",
-                  selected
-                    ? "border-zinc-400/70 bg-zinc-900 text-white shadow-sm"
-                    : "border-zinc-800/80 bg-zinc-950/80 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900/60"
-                )}
-              >
-                <div className="flex items-center gap-1.5">
+                  <span>{cat.label}</span>
                   <span
                     className={cn(
-                      "h-1.5 w-1.5 rounded-full",
-                      item.isBuy ? "bg-emerald-400" : "bg-zinc-600"
+                      "font-mono text-[10px] tabular-nums",
+                      isActive ? "text-background/70" : "text-muted-foreground/70"
                     )}
-                  />
-                  <span className="font-mono text-xs font-bold tracking-tight">
-                    {item.ticker}
+                  >
+                    {categoryCounts[cat.key]}
                   </span>
-                </div>
-                <span className="font-mono text-[11px] tabular-nums text-zinc-400">
-                  {formatAssetPrice(item.sym, item.cur, item.dec)}
-                </span>
-                <span
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter ticker or asset..."
+              aria-label="Search ticker"
+              className="h-7 w-full rounded-md border border-border bg-background pl-8 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Hairline Ticker Strip */}
+        <div className="flex items-stretch divide-x divide-border overflow-x-auto bg-background">
+          {filteredAssets.length === 0 ? (
+            <div className="w-full px-3 py-2.5 text-xs text-muted-foreground">
+              No tickers match &ldquo;{search}&rdquo; in {category.toUpperCase()}.
+            </div>
+          ) : (
+            filteredAssets.map((item) => {
+              const selected = item.ticker === activeAsset.ticker;
+              const up = isPositiveChange(item.chg1d);
+              const down = isNegativeChange(item.chg1d);
+              return (
+                <button
+                  key={item.ticker}
+                  type="button"
+                  onClick={() => onSelectTicker(item.ticker)}
                   className={cn(
-                    "font-mono text-[10px] font-semibold tabular-nums",
-                    up
-                      ? "text-emerald-400"
-                      : down
-                        ? "text-red-400"
-                        : "text-zinc-400"
+                    "flex shrink-0 items-center gap-2.5 px-3 py-2 text-left transition-colors",
+                    selected
+                      ? "bg-accent text-foreground shadow-[inset_0_-2px_0_0_hsl(var(--foreground))]"
+                      : "bg-card text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                   )}
                 >
-                  {item.chg1d}
-                </span>
-              </button>
-            );
-          })
-        )}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full",
+                        item.isBuy ? "bg-emerald-400" : "bg-muted-foreground/35"
+                      )}
+                    />
+                    <span
+                      className={cn(
+                        "font-mono text-xs font-semibold tracking-tight",
+                        selected ? "text-foreground" : "text-foreground/90"
+                      )}
+                    >
+                      {item.ticker}
+                    </span>
+                  </span>
+                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {formatAssetPrice(item.sym, item.cur, item.dec)}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono text-[10px] font-medium tabular-nums",
+                      up
+                        ? "text-emerald-400"
+                        : down
+                          ? "text-red-400"
+                          : "text-muted-foreground"
+                    )}
+                  >
+                    {item.chg1d}
+                  </span>
+                </button>
+              );
+            })
+          )}
+        </div>
       </div>
 
       {/* Main 2-Column Institutional Terminal Layout */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* Left Column: TradingView Chart + Technical Gauge */}
         <div className="space-y-4 xl:col-span-7">
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-zinc-800/70 py-3">
+          <section className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
               <div className="flex items-center gap-2">
-                <BarChart3 className="h-4 w-4 text-zinc-400" />
-                <CardTitle className="text-zinc-200">
-                  {activeAsset.ticker} · Live Price Action
-                </CardTitle>
-                <span className="hidden font-mono text-[11px] text-zinc-500 sm:inline">
-                  ({activeAsset.tv})
+                <span className="font-mono text-xs font-semibold text-foreground">
+                  {activeAsset.ticker}
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Live Price Action
+                </span>
+                <span className="hidden font-mono text-[10px] text-muted-foreground/70 sm:inline">
+                  {activeAsset.tv}
                 </span>
               </div>
-              <Badge variant={activeAsset.isBuy ? "bull" : "secondary"}>
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider",
+                  activeAsset.isBuy ? "text-emerald-400" : "text-muted-foreground"
+                )}
+              >
+                <span
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    activeAsset.isBuy ? "bg-emerald-400" : "bg-muted-foreground/50"
+                  )}
+                />
                 {activeAsset.stance}
-              </Badge>
-            </CardHeader>
-            <CardContent className="p-2">
+              </span>
+            </div>
+            <div className="bg-background p-1.5">
               <TradingViewAdvancedChart symbol={activeAsset.tv} height={480} />
-            </CardContent>
-          </Card>
+            </div>
+          </section>
 
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-zinc-800/70 py-3">
-              <div className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-zinc-400" />
-                <CardTitle className="text-zinc-200">
-                  Technical Consensus · Oscillators &amp; Moving Averages
-                </CardTitle>
-              </div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+          <section className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                Technical Consensus · Oscillators &amp; Moving Averages
+              </h3>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                 1D Interval
               </span>
-            </CardHeader>
-            <CardContent className="p-2">
+            </div>
+            <div className="bg-background p-1.5">
               <TradingViewTechnicalGauge symbol={activeAsset.tv} />
-            </CardContent>
-          </Card>
+            </div>
+          </section>
         </div>
 
-        {/* Right Column: Asset Dossier, RangeChart, Execution Zones, Thesis & Council */}
-        <div className="space-y-4 xl:col-span-5">
-          {/* Asset Header & Valuation / Risk Metrics */}
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardContent className="space-y-4 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-mono text-xl font-bold tracking-tight text-white">
-                      {activeAsset.ticker}
-                    </h2>
-                    <Badge variant="outline" className="uppercase text-[10px]">
-                      {activeAsset.cat}
-                    </Badge>
-                    <Badge variant={activeAsset.isBuy ? "bull" : "warn"}>
-                      {activeAsset.conviction}
-                    </Badge>
-                  </div>
-                  <p className="mt-0.5 text-xs text-zinc-400">{activeAsset.name}</p>
-                </div>
-
-                <div className="text-right">
-                  <div className="font-mono text-2xl font-bold tabular-nums tracking-tight text-white">
-                    {formatAssetPrice(activeAsset.sym, activeAsset.cur, activeAsset.dec)}
-                  </div>
-                  <div className="mt-0.5 flex items-center justify-end gap-2 font-mono text-xs tabular-nums">
-                    <span
-                      className={cn(
-                        "font-semibold",
-                        chgPositive
-                          ? "text-emerald-400"
-                          : chgNegative
-                            ? "text-red-400"
-                            : "text-zinc-400"
-                      )}
-                    >
-                      1D {activeAsset.chg1d}
-                    </span>
-                    <span className="text-zinc-600">|</span>
-                    <span className="text-red-400/90">DD {activeAsset.dd}</span>
-                  </div>
-                </div>
+        {/* Right Column: Unified Institutional Dossier (Hairline-Divided, Zero Nested Cards) */}
+        <aside className="overflow-hidden rounded-md border border-border bg-card divide-y divide-border xl:col-span-5">
+          {/* Quote & Stance Header */}
+          <div className="flex items-start justify-between gap-3 px-4 py-3.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h2 className="font-mono text-lg font-bold tracking-tight text-foreground">
+                  {activeAsset.ticker}
+                </h2>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {activeAsset.cat}
+                </span>
               </div>
-
-              {/* Valuation / Cap / YTD / Risk Bar */}
-              <div className="grid grid-cols-2 gap-2.5 border-t border-zinc-800/80 pt-3 sm:grid-cols-4">
-                <div className="rounded-md border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    Valuation
-                  </div>
-                  <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-zinc-100">
-                    {activeAsset.pe}
-                  </div>
-                </div>
-
-                <div className="rounded-md border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    Mkt Cap
-                  </div>
-                  <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-zinc-100">
-                    {activeAsset.cap}
-                  </div>
-                </div>
-
-                <div className="rounded-md border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    YTD Perf
-                  </div>
-                  <div
-                    className={cn(
-                      "mt-0.5 font-mono text-xs font-semibold tabular-nums",
-                      ytdPositive
-                        ? "text-emerald-400"
-                        : ytdNegative
-                          ? "text-red-400"
-                          : "text-zinc-200"
-                    )}
-                  >
-                    {activeAsset.ytd}
-                  </div>
-                </div>
-
-                <div className="rounded-md border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2">
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    <span className="flex items-center gap-1">
-                      <ShieldAlert className="h-3 w-3 text-zinc-400" />
-                      Risk
-                    </span>
-                    <span className="font-mono tabular-nums text-zinc-200">
-                      {clampedRisk}/10
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex gap-0.5" aria-label={`Risk score ${clampedRisk} out of 10`}>
-                    {Array.from({ length: 10 }).map((_, idx) => {
-                      const filled = idx < clampedRisk;
-                      const barColor =
-                        clampedRisk >= 8
-                          ? "bg-red-500"
-                          : clampedRisk >= 5
-                            ? "bg-amber-400"
-                            : "bg-emerald-400";
-                      return (
-                        <span
-                          key={idx}
-                          className={cn(
-                            "h-1.5 flex-1 rounded-[1px]",
-                            filled ? barColor : "bg-zinc-800"
-                          )}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                {activeAsset.name}
+              </p>
+              <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px]">
+                <span
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    activeAsset.isBuy ? "bg-emerald-400" : "bg-amber-400"
+                  )}
+                />
+                <span className={activeAsset.isBuy ? "text-emerald-400" : "text-amber-400"}>
+                  {activeAsset.conviction}
+                </span>
               </div>
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Range Structure Chart */}
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardHeader className="border-b border-zinc-800/70 py-3">
-              <CardTitle className="text-zinc-200">
-                Multi-Horizon Price Structure (3M / 1M / 1W)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-3">
-              <RangeChart asset={activeAsset} />
-            </CardContent>
-          </Card>
+            <div className="shrink-0 text-right">
+              <div className="font-mono text-xl font-bold tracking-tight text-foreground tabular-nums">
+                {formatAssetPrice(activeAsset.sym, activeAsset.cur, activeAsset.dec)}
+              </div>
+              <div className="mt-1 flex items-center justify-end gap-2 font-mono text-[11px] tabular-nums">
+                <span
+                  className={cn(
+                    "font-medium",
+                    chgPositive
+                      ? "text-emerald-400"
+                      : chgNegative
+                        ? "text-red-400"
+                        : "text-muted-foreground"
+                  )}
+                >
+                  1D {activeAsset.chg1d}
+                </span>
+                <span className="text-border">|</span>
+                <span className="text-red-400">DD {activeAsset.dd}</span>
+              </div>
+            </div>
+          </div>
 
-          {/* Execution Levels: Buy Zone / Truck Zone / Invalidation */}
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardHeader className="border-b border-zinc-800/70 py-3">
-              <CardTitle className="text-zinc-200">Tactical Execution Zones</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-2.5 pt-3 sm:grid-cols-3">
-              <div className="rounded-md border border-emerald-500/25 bg-emerald-500/5 p-2.5">
-                <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                  <Target className="h-3.5 w-3.5" />
+          {/* Hairline Key-Value Fundamentals Grid */}
+          <div className="grid grid-cols-2 gap-px bg-border">
+            <div className="flex items-center justify-between bg-card px-4 py-2">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                Valuation
+              </span>
+              <span className="font-mono text-xs font-medium text-foreground tabular-nums">
+                {activeAsset.pe}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between bg-card px-4 py-2">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                Mkt Cap
+              </span>
+              <span className="font-mono text-xs font-medium text-foreground tabular-nums">
+                {activeAsset.cap}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between bg-card px-4 py-2">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                YTD Perf
+              </span>
+              <span
+                className={cn(
+                  "font-mono text-xs font-medium tabular-nums",
+                  ytdPositive
+                    ? "text-emerald-400"
+                    : ytdNegative
+                      ? "text-red-400"
+                      : "text-foreground"
+                )}
+              >
+                {activeAsset.ytd}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 bg-card px-4 py-2">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                Risk
+              </span>
+              <div className="flex items-center gap-2">
+                <div
+                  className="flex w-14 gap-px"
+                  aria-label={`Risk score ${clampedRisk} out of 10`}
+                >
+                  {Array.from({ length: 10 }).map((_, idx) => {
+                    const filled = idx < clampedRisk;
+                    const barColor =
+                      clampedRisk >= 8
+                        ? "bg-red-400"
+                        : clampedRisk >= 5
+                          ? "bg-amber-400"
+                          : "bg-emerald-400";
+                    return (
+                      <span
+                        key={idx}
+                        className={cn(
+                          "h-1.5 flex-1",
+                          filled ? barColor : "bg-border"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+                <span className="font-mono text-xs font-medium text-foreground tabular-nums">
+                  {clampedRisk}/10
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Execution Levels: Key-Value Hairline Rows (No Colored Background Boxes) */}
+          <div>
+            <div className="border-b border-border bg-background/60 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Tactical Execution Levels
+            </div>
+            <div className="divide-y divide-border">
+              <div className="flex items-center justify-between px-4 py-2 text-xs">
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Buy Zone
-                </div>
-                <div className="mt-1 font-mono text-xs font-semibold tabular-nums text-emerald-200">
+                </span>
+                <span className="font-mono text-xs font-medium text-emerald-400 tabular-nums">
                   {activeAsset.buyZone}
-                </div>
+                </span>
               </div>
-
-              <div className="rounded-md border border-amber-500/25 bg-amber-500/5 p-2.5">
-                <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-amber-400">
-                  <Truck className="h-3.5 w-3.5" />
+              <div className="flex items-center justify-between px-4 py-2 text-xs">
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                   Truck Zone
-                </div>
-                <div className="mt-1 font-mono text-xs font-semibold tabular-nums text-amber-200">
+                </span>
+                <span className="font-mono text-xs font-medium text-amber-400 tabular-nums">
                   {activeAsset.truckZone}
-                </div>
+                </span>
               </div>
-
-              <div className="rounded-md border border-red-500/25 bg-red-500/5 p-2.5">
-                <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-red-400">
-                  <Ban className="h-3.5 w-3.5" />
+              <div className="flex items-center justify-between px-4 py-2 text-xs">
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
                   Invalidation
-                </div>
-                <div className="mt-1 font-mono text-xs font-semibold tabular-nums text-red-200">
+                </span>
+                <span className="font-mono text-xs font-medium text-red-400 tabular-nums">
                   {activeAsset.invalid}
-                </div>
+                </span>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          {/* Bull Case / Bear Case / Council Verdict */}
-          <Card className="border-zinc-800/80 bg-zinc-950">
-            <CardHeader className="border-b border-zinc-800/70 py-3">
-              <CardTitle className="text-zinc-200">
-                Investment Thesis &amp; Council Verdict
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3 pt-3 text-xs leading-relaxed">
-              <div className="rounded-md border-l-2 border-emerald-500 bg-zinc-900/60 p-3">
-                <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                  <TrendingUp className="h-3.5 w-3.5" />
+          {/* Multi-Horizon Price Structure */}
+          <div>
+            <div className="border-b border-border bg-background/60 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Multi-Horizon Price Structure (3M / 1M / 1W)
+            </div>
+            <div className="p-3">
+              <RangeChart asset={activeAsset} />
+            </div>
+          </div>
+
+          {/* Restrained Bull / Bear / Council Notes */}
+          <div>
+            <div className="border-b border-border bg-background/60 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Investment Thesis &amp; Council Verdict
+            </div>
+            <div className="divide-y divide-border text-xs leading-relaxed">
+              <div className="px-4 py-3">
+                <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Bull Case
                 </div>
-                <p className="text-zinc-300">{activeAsset.bull}</p>
+                <p className="text-muted-foreground">{activeAsset.bull}</p>
               </div>
 
-              <div className="rounded-md border-l-2 border-red-500 bg-zinc-900/60 p-3">
-                <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-red-400">
-                  <TrendingDown className="h-3.5 w-3.5" />
+              <div className="px-4 py-3">
+                <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-red-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
                   Bear Case
                 </div>
-                <p className="text-zinc-300">{activeAsset.bear}</p>
+                <p className="text-muted-foreground">{activeAsset.bear}</p>
               </div>
 
-              <div className="rounded-md border border-zinc-700/70 bg-zinc-900/90 p-3">
-                <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-sky-400">
-                  <Scale className="h-3.5 w-3.5" />
+              <div className="bg-accent/20 px-4 py-3">
+                <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
                   Council Verdict
                 </div>
-                <p className="font-medium text-zinc-100">{activeAsset.council}</p>
+                <p className="font-medium text-foreground">{activeAsset.council}</p>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );
