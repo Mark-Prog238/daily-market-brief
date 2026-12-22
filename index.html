@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Market, Geopolitics &amp; Hedge Fund Council — Dec 22, 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    h1 { font-size: 20px; font-weight: 700; color: #f8fafc; letter-spacing: -0.3px; }
+    h2 { font-size: 13.5px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    h3 { font-size: 13px; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+    .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .b-green { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .b-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+    .b-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .b-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+
+    .media-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .audio-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .audio-wrap audio { height: 34px; max-width: 280px; }
+    .pdf-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pdf-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .pdf-btn:hover { background: #2563eb; border-color: #3b82f6; text-decoration: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 540px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 10px 12px; }
+    .kpi .lbl { font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
+    .kpi .val { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .kpi .chg { font-size: 11.5px; font-weight: 600; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      background: #111827; color: #cbd5e1; border: 1px solid #1f2937;
+      padding: 9px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
+    .hidden { display: none !important; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
+
+    .grid-chart { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 900px) {
+      .grid-chart, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    #tv-chart-box { height: 470px; width: 100%; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .meta-panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
+    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1f2937; font-size: 12.5px; }
+    .kv:last-of-type { border-bottom: none; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; color: #94a3b8; padding: 8px; border-bottom: 1px solid #1f2937; font-weight: 600; }
+    td { padding: 8px; border-bottom: 1px solid #1f2937; vertical-align: top; }
+    tbody tr.clickable:hover { background: #1e293b; cursor: pointer; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .up { color: #4ade80; font-weight: 600; }
+    .down { color: #f87171; font-weight: 600; }
+    .warn { color: #fbbf24; font-weight: 600; }
+    .blue { color: #60a5fa; font-weight: 600; }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 12.5px; color: #cbd5e1; }
+    li strong { color: #f8fafc; }
+    .footer { text-align: center; font-size: 11.5px; color: #64748b; padding: 14px 0 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- Live TradingView Ticker Tape -->
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        { "proName": "XETR:VWCE", "title": "VWCE" },
+        { "proName": "NASDAQ:NVDA", "title": "NVDA" },
+        { "proName": "NASDAQ:GOOGL", "title": "GOOGL" },
+        { "proName": "NASDAQ:MSFT", "title": "MSFT" },
+        { "proName": "NASDAQ:AAPL", "title": "AAPL" },
+        { "proName": "NASDAQ:AMZN", "title": "AMZN" },
+        { "proName": "NASDAQ:META", "title": "META" },
+        { "proName": "BINANCE:BTCUSDT", "title": "BTC" },
+        { "proName": "BINANCE:ETHUSDT", "title": "ETH" },
+        { "proName": "BINANCE:SOLUSDT", "title": "SOL" },
+        { "proName": "FX:EURUSD", "title": "EUR/USD" }
+      ],
+      "showSymbolLogo": true,
+      "colorTheme": "dark",
+      "isTransparent": false,
+      "displayMode": "adaptive",
+      "locale": "en"
+    }
+    </script>
+  </div>
+
+  <div class="wrap">
+    <!-- Header -->
+    <div class="card header-grid">
+      <div>
+        <h1>Daily Market, Geopolitics &amp; Hedge Fund Council</h1>
+        <div class="sub">Tuesday, December 22, 2026 &nbsp;·&nbsp; 09:00 CET &nbsp;·&nbsp; US, Europe, Core Watchlist &amp; Crypto</div>
+        <div class="badge-row">
+          <span class="badge b-green">Equities: 4-Day Rally</span>
+          <span class="badge b-red">Crypto: Extreme Fear (12)</span>
+          <span class="badge b-amber">Macro: Stagflation Tightening</span>
+        </div>
+      </div>
+      <div class="sub" style="text-align:right;">
+        Updated daily at 09:00 CET<br />
+        <span style="color:#64748b;">Informational analysis only — not financial advice</span>
+      </div>
+    </div>
+
+    <!-- Built-in Audio Player & Direct In-Browser PDF Links -->
+    <div class="media-bar">
+      <div class="audio-wrap">
+        <span style="font-size:12.5px;font-weight:700;color:#93c5fd;">&#127911; Audio Briefing (4.5 min):</span>
+        <audio controls preload="metadata" src="./files/2026-12-22/04_Audio_Summary_2026-12-22.mp3"></audio>
+      </div>
+      <div class="pdf-links">
+        <a class="pdf-btn" href="./files/2026-12-22/01_Quick_Summary_2026-12-22.pdf" target="_blank">&#128196; 01 Quick Summary PDF</a>
+        <a class="pdf-btn" href="./files/2026-12-22/02_Asset_Deep_Dive_2026-12-22.pdf" target="_blank">&#128202; 02 Asset Deep Dive PDF</a>
+        <a class="pdf-btn" href="./files/2026-12-22/03_News_and_Geopolitics_2026-12-22.pdf" target="_blank">&#127757; 03 News &amp; Geopolitics PDF</a>
+      </div>
+    </div>
+
+    <!-- Macro KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">EUR / USD</div><div class="val">1.0699</div><div class="chg up">+0.31% · USD cushion</div></div>
+      <div class="kpi"><div class="lbl">US 10Y Yield</div><div class="val">&gt;5.00%</div><div class="chg down">85% Jan Fed Hike</div></div>
+      <div class="kpi"><div class="lbl">S&amp;P 500</div><div class="val">7,349.16</div><div class="chg up">+0.66% (4d +6.6%)</div></div>
+      <div class="kpi"><div class="lbl">STOXX 600 / DAX</div><div class="val">647 / 25,789</div><div class="chg up">+0.50% / +1.27%</div></div>
+      <div class="kpi"><div class="lbl">Gold Futures</div><div class="val">$3,618</div><div class="chg down">-1.19% (52W Hi $5.78k)</div></div>
+      <div class="kpi"><div class="lbl">Bitcoin (BTC)</div><div class="val">$44,909</div><div class="chg down">-1.35% · -64.4% ATH</div></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="charts">1. Live TradingView Charts &amp; Council Plan</button>
+      <button class="tab-btn" data-tab="council">2. Hedge Fund Council Matrix &amp; 3-Seat Debate</button>
+      <button class="tab-btn" data-tab="geo">3. News, Geopolitics &amp; 7-Day Radar</button>
+    </div>
+
+    <!-- TAB 1: LIVE TRADINGVIEW CHARTS -->
+    <section id="tab-charts">
+      <div class="card">
+        <h2>Interactive TradingView Chart + ATH / W-M-Q Range &amp; Council Verdict</h2>
+        <div class="pills" id="symbol-pills"></div>
+        <div class="grid-chart">
+          <div id="tv-chart-box"></div>
+          <div class="meta-panel" id="asset-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HEDGE FUND COUNCIL MATRIX -->
+    <section id="tab-council" class="hidden">
+      <div class="card">
+        <div class="header-grid" style="margin-bottom:10px;">
+          <h2 style="margin:0;">Hedge Fund Council Consensus Action Matrix (Click any row to open live chart)</h2>
+          <div class="pills" style="margin:0;" id="filter-pills">
+            <button class="btn active" data-flt="all">All (10)</button>
+            <button class="btn" data-flt="buy">Buy / DCA</button>
+            <button class="btn" data-flt="equity">ETF &amp; Tech</button>
+            <button class="btn" data-flt="crypto">Crypto</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th><th class="num">Price</th><th class="num">vs ATH (Date)</th>
+                <th>Council Stance</th><th class="num">Buy / DCA Zone</th><th class="num">Truck / All-In Zone</th><th>Invalidation</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Seat 1 · Macro &amp; Geopolitics <span class="down" style="float:right;font-size:11px;">DEFENSIVE</span></h3>
+          <p class="sub" style="color:#cbd5e1;font-size:12.5px;margin-top:6px;">
+            Stagflationary tightening regime: 2026 Hormuz energy inflation forced synchronized Dec hikes from the Fed (4.00%–4.25%; 85% Jan odds) and ECB (2.75%), driving US 10Y &gt;5.0%. US chip export bill &amp; EU MATCH Act friction hit semis. Weak EUR (1.07) cushions unhedged USD holdings.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Seat 2 · Fundamentals &amp; Value <span class="up" style="float:right;font-size:11px;">SELECTIVE BUY</span></h3>
+          <p class="sub" style="color:#cbd5e1;font-size:12.5px;margin-top:6px;">
+            <strong>Top 3 Buys:</strong> (1) <strong>NVDA</strong> (&lt;10x fwd P/E post-DOJ clearance), (2) <strong>GOOGL</strong> (18.8x P/E, Gemini at 1/3 cost), (3) <strong>MSFT</strong> (23.6x, Azure +48% YoY). Flags <strong>META</strong> ($114.8B debt, $135–$145B capex) and <strong>AAPL</strong> (crowded near ATH) as stretched.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Seat 3 · Technicals &amp; Contrarian <span class="blue" style="float:right;font-size:11px;">STAGED BIDS</span></h3>
+          <p class="sub" style="color:#cbd5e1;font-size:12.5px;margin-top:6px;">
+            Don't chase 4-day V-bounces — buy pullbacks in tranches. Crypto shows textbook capitulation (F&amp;G 12, 57.9% supply at a loss) colliding with -$902M/wk ETF outflows &amp; Dec 25 $9.45B Deribit expiry — stagger BTC bids in $40.8k–$43.5k.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GEOPOLITICS, NEWS & 7-DAY RADAR -->
+    <section id="tab-geo" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Global Geopolitics &amp; Central Banks</h2>
+          <ul>
+            <li><strong>US Chip Export Bill &rarr; Trump:</strong> US House &amp; Senate passed broad semiconductor export restrictions; EU Commission formally opposed the MATCH Act over extraterritorial reach (ASML). SK Hynix fell -4.5% overnight.</li>
+            <li><strong>Fed &amp; ECB Tightening:</strong> Sticky 2026 energy costs pushed the Fed to 4.00%–4.25% (85% odds of Jan hike) and ECB to 2.75% deposit rate (3rd hike of 2026). Bank of England held at 4.0%.</li>
+            <li><strong>Flashpoints:</strong> North Korea's Kim Jong Un vowed to expand nuclear forces in 2027; Russia reported a fresh Ukraine strike on the Crimea bridge; Gaza demilitarization talks continue; Barrick invoked <em>force majeure</em> at Pakistan's Reko Diq mine.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Beaten-Down Catalysts &amp; Corporate Filings</h2>
+          <ul>
+            <li><strong>MRVL &amp; FSLR (Bullish Resets):</strong> Marvell's all-stock Lumentum merger is projected Year-1 accretive (36 analysts Moderate Buy, 0 Sells, ~76% upside); First Solar near $133 support carries &gt;70% consensus upside ($250.62 avg target).</li>
+            <li><strong>Logista (-9.5%) &amp; Imperial Brands (-4.6%):</strong> Imperial rejected a 4th £38.50/sh cash bid from Altria/Japan Tobacco (Thu Dec 24 deadline); Altria plans to sell ~20% of Imperial's indirect Logista stake if a deal closes.</li>
+            <li><strong>Anglo American (-3.9%) &amp; Novartis (-2.2%):</strong> Chile suspended Los Bronces copper mine for 10 days; Novartis's <em>ianalumab</em> missed its Phase III VAYHIT1 endpoint.</li>
+            <li><strong>ETF &amp; On-Chain Flows:</strong> Spot BTC ETFs saw -$902.4M last week &amp; -$114.6M Mon; Strategy bought 1,500 BTC ($68.3M); quantum-exposed BTC fell a record 1.60M BTC in 30d.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>7-Day Catalyst &amp; Volatility Radar (Dec 22–28, 2026)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Date / Time (CET)</th><th>Event / Catalyst</th><th>Most Sensitive Assets</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tue Dec 22 · 16:00</strong></td><td>US Consumer Confidence (est. 101.5 vs 103.3) &amp; Richmond Fed</td><td>S&amp;P 500, QQQ, EUR/USD</td></tr>
+              <tr><td><strong>Wed Dec 23 · 14:30</strong></td><td><strong>US PCE Inflation (BEA)</strong> — key input for Jan Fed hike odds</td><td>All Equities, 10Y Yield, BTC/ETH</td></tr>
+              <tr><td><strong>Thu Dec 24 · 18:00</strong></td><td>Altria / Japan Tobacco firm-bid deadline for Imperial Brands; early closes</td><td>IMB.L, LOG.MC, Thin Liquidity</td></tr>
+              <tr><td><strong>Fri Dec 25</strong></td><td><strong>$9.45B Deribit Bitcoin Options Expiry</strong> amid closed traditional markets</td><td>BTC, ETH, SOL (high gamma)</td></tr>
+              <tr><td><strong>Mon Dec 28</strong></td><td>Year-end rebalancing, tax-loss harvesting &amp; Trump chip-bill watch</td><td>NVDA, Semis, Beaten-Down Tech</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Daily Market &amp; Geopolitics Briefing · Hosted free on GitHub Pages · Live charts powered by TradingView · Informational use only
+    </div>
+  </div>
+
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <script>
+    const ASSETS = [
+      { ticker:"VWCE", tv:"XETR:VWCE", cat:"equity", isBuy:true, price:"€171.94", ath:"€173.99 (Oct '26)", dd:"-1.2%", stance:"Core DCA / Hold", buy:"€162–€166", truck:"€142–€148", inv:"<€161.70", w:"€166.15–€172.10", m:"€161.28–€172.10", q:"€158.26–€173.99", avg:"€165.40", note:"Weak EUR (1.07) cushions unhedged global holdings; steady DCA, extra tranches on €162–€166 dips." },
+      { ticker:"NVDA", tv:"NASDAQ:NVDA", cat:"equity", isBuy:true, price:"$141.44", ath:"$243.37 (Oct 6 '26)", dd:"-41.9%", stance:"Tranche Buy (#1 Value)", buy:"$125–$132", truck:"$108–$117", inv:"<$117.07", w:"$128.50–$142.80", m:"$117.07–$168.00", q:"$117.07–$243.37", avg:"$174.50", note:"Macro warns on US chip export bill, but Fundamentals ranks NVDA #1 (<10x fwd P/E, DOJ cleared). Scale in on pullbacks." },
+      { ticker:"GOOGL", tv:"NASDAQ:GOOGL", cat:"equity", isBuy:true, price:"$290.16", ath:"$408.61 ('26 Peak)", dd:"-29.0%", stance:"Tranche Buy (High Conv.)", buy:"$265–$275", truck:"$235–$250", inv:"<$259.00", w:"$259.00–$293.00", m:"$259.00–$312.00", q:"$259.00–$378.00", avg:"$322.00", note:"Cheapest Mag 7 ex-NVDA (~18.8x P/E) after Gemini tied Claude Opus at ~1/3 cost. Add on $265–$275 retests." },
+      { ticker:"MSFT", tv:"NASDAQ:MSFT", cat:"equity", isBuy:true, price:"$456.00", ath:"$559.15 ('26 Peak)", dd:"-18.5%", stance:"Slow Buy (Quality)", buy:"$425–$440", truck:"$355–$380", inv:"<$422.29", w:"$422.29–$465.74", m:"$422.29–$482.00", q:"$418.00–$530.00", avg:"$472.00", note:"Azure +48% YoY ($33.2B) outweighs minor Copilot noise. Accumulate steadily below $440." },
+      { ticker:"AAPL", tv:"NASDAQ:AAPL", cat:"equity", isBuy:false, price:"$342.01", ath:"$350.00 (Dec '26)", dd:"-2.3%", stance:"Hold & Wait for Dip", buy:"$310–$322", truck:"$280–$295", inv:"<$305.00", w:"$330.50–$345.00", m:"$318.00–$350.00", q:"$295.00–$350.00", avg:"$312.00", note:"Top Mag 7 performer (+24.7% YTD) but crowded near ATH with M. Burry puts. Wait for $310–$322." },
+      { ticker:"AMZN", tv:"NASDAQ:AMZN", cat:"equity", isBuy:false, price:"$270.03", ath:"$287.20 ('26 Peak)", dd:"-6.0%", stance:"Hold & Wait for Dip", buy:"$248–$256", truck:"$220–$232", inv:"<$248.00", w:"$250.30–$271.50", m:"$248.00–$276.00", q:"$236.00–$287.20", avg:"$258.00", note:"20-yr nuclear power deal secures AI energy moat, but >5% yields weigh on capex. Add at $248–$256." },
+      { ticker:"META", tv:"NASDAQ:META", cat:"equity", isBuy:false, price:"$704.00", ath:"$779.82 ('26 Peak)", dd:"-9.7%", stance:"Cautious Hold / Trim", buy:"$640–$670", truck:"$530–$565", inv:"<$677.91", w:"$677.91–$712.45", m:"$655.00–$725.00", q:"$620.00–$779.82", avg:"$688.00", note:"$114.8B debt, $9.89B legal charge, and $135–$145B capex strain FCF. Wait for $640–$670." },
+      { ticker:"BTC", tv:"BINANCE:BTCUSDT", cat:"crypto", isBuy:true, price:"$44,909", ath:"$126,198 (Oct '25)", dd:"-64.4%", stance:"Contrarian Slow Buy", buy:"$40.8k–$43.5k", truck:"$30k–$36k", inv:"<$40,863", w:"$43.2k–$47.2k", m:"$40.9k–$60.2k", q:"$40.9k–$83.1k", avg:"$61,500", note:"F&G 12 + 57.9% supply at a loss = capitulation vs -$902M/wk ETF outflows. Stagger buys around Dec 25 $9.45B expiry." },
+      { ticker:"ETH", tv:"BINANCE:ETHUSDT", cat:"crypto", isBuy:true, price:"$1,464", ath:"$4,950 (Aug '25)", dd:"-70.4%", stance:"Slow Buy (Secondary)", buy:"$1,280–$1,400", truck:"$950–$1,100", inv:"<$1,250", w:"$1,420–$1,590", m:"$1,350–$2,000", q:"$1,350–$2,750", avg:"$1,980", note:"Deep drawdown offers long-term asymmetry but lags BTC flows. Keep smaller allocation; add in $1,280–$1,400." },
+      { ticker:"SOL", tv:"BINANCE:SOLUSDT", cat:"crypto", isBuy:false, price:"$56.91", ath:"$294.00 (Jan '25)", dd:"-80.6%", stance:"Cautious Watch", buy:"$46–$52", truck:"$32–$38", inv:"<$45.00", w:"$55.20–$62.50", m:"$52.00–$74.00", q:"$52.00–$118.00", avg:"$79.00", note:"Daily downtrend intact with DEX volume at 2-yr lows. Wait for base-building in $46–$52." }
+    ];
+
+    function switchTab(tab) {
+      ["charts", "council", "geo"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    }
+
+    function loadAsset(ticker) {
+      const a = ASSETS.find(x => x.ticker === ticker) || ASSETS[0];
+      document.querySelectorAll("#symbol-pills .btn").forEach(b => b.classList.toggle("active", b.dataset.t === a.ticker));
+      document.getElementById("tv-chart-box").innerHTML = "";
+      if (window.TradingView) {
+        new TradingView.widget({
+          container_id: "tv-chart-box",
+          autosize: true,
+          symbol: a.tv,
+          interval: "D",
+          timezone: "Europe/Ljubljana",
+          theme: "dark",
+          style: "1",
+          locale: "en",
+          enable_publishing: false,
+          hide_side_toolbar: false,
+          allow_symbol_change: true,
+          studies: ["MASimple@tv-basicstudies", "RSI@tv-basicstudies"]
+        });
+      }
+      document.getElementById("asset-meta").innerHTML = `
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px;">${a.ticker} · <span class="up">${a.stance}</span></div>
+        <div class="kv"><span>Current Price</span><strong>${a.price}</strong></div>
+        <div class="kv"><span>All-Time High</span><strong class="down">${a.ath} (${a.dd})</strong></div>
+        <div class="kv"><span>Weekly Range (1W)</span><span>${a.w}</span></div>
+        <div class="kv"><span>Monthly Range (1M)</span><span>${a.m}</span></div>
+        <div class="kv"><span>Quarterly Range (3M)</span><span>${a.q}</span></div>
+        <div class="kv"><span>Avg Price Reference</span><span class="warn">${a.avg}</span></div>
+        <div class="kv"><span>Buy / DCA Zone</span><strong class="up">${a.buy}</strong></div>
+        <div class="kv"><span>Truck / All-In Zone</span><strong class="blue">${a.truck}</strong></div>
+        <div class="kv"><span>Invalidation / Risk</span><strong class="down">${a.inv}</strong></div>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-top:10px;line-height:1.45;"><strong>Council Take:</strong> ${a.note}</p>
+      `;
+    }
+
+    function renderMatrix(flt = "all") {
+      const list = ASSETS.filter(a => {
+        if (flt === "buy") return a.isBuy;
+        if (flt === "equity") return a.cat === "equity";
+        if (flt === "crypto") return a.cat === "crypto";
+        return true;
+      });
+      document.getElementById("matrix-body").innerHTML = list.map(a => `
+        <tr class="clickable" onclick="switchTab('charts'); loadAsset('${a.ticker}');">
+          <td><strong>${a.ticker}</strong></td>
+          <td class="num">${a.price}</td>
+          <td class="num down">${a.dd} · ${a.ath}</td>
+          <td><strong>${a.stance}</strong></td>
+          <td class="num up">${a.buy}</td>
+          <td class="num blue">${a.truck}</td>
+          <td class="down">${a.inv}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("symbol-pills").innerHTML = ASSETS.map(a =>
+      `<button class="btn" data-t="${a.ticker}" onclick="loadAsset('${a.ticker}')">${a.ticker}</button>`
+    ).join("");
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("#filter-pills .btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#filter-pills .btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderMatrix(b.dataset.flt);
+      });
+    });
+
+    renderMatrix("all");
+    window.addEventListener("load", () => loadAsset("NVDA"));
+  </script>
+</body>
+</html>
