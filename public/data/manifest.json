@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-22",
+  "latest": "2026-12-23",
   "reports": [
+    {
+      "date": "2026-12-23",
+      "label": "Wed, Dec 23, 2026 · 09:00 CET",
+      "headline": "US PCE Day (14:30 CET); US 10Y Breaks 5.02%; Chip Rout (NVDA -4%, ASML -4.8%); BTC Rebounds +4.8% to $47.1k",
+      "regime": "Pre-PCE Hawkish Tension",
+      "equitiesMood": "US Semis Slide · EU 4th Gain",
+      "cryptoMood": "Relief Bounce ($47.1k · Pre-Expiry)"
+    },
     {
       "date": "2026-12-22",
       "label": "Tue, Dec 22, 2026 · 09:00 CET",
