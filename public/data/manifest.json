@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-23",
+  "latest": "2026-12-24",
   "reports": [
+    {
+      "date": "2026-12-24",
+      "label": "Thu, Dec 24, 2026 · 09:00 CET",
+      "headline": "Christmas Eve: Core PCE Hits 3.41% (3Y High) Yet NVDA Surges +4.4% on SpaceX $250B Report; Oil Falls on Iran Relief; BTC Pre-Expiry $46.9k",
+      "regime": "Late-Cycle Reflation vs. Holiday Oil Relief",
+      "equitiesMood": "AI Rebound (S&P +0.8%, EU 5th Gain)",
+      "cryptoMood": "Pinned Pre-Expiry ($46.9k · Tomorrow $9.45B)"
+    },
     {
       "date": "2026-12-23",
       "label": "Wed, Dec 23, 2026 · 09:00 CET",
