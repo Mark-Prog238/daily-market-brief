@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-24",
+  "latest": "2026-12-25",
   "reports": [
+    {
+      "date": "2026-12-25",
+      "label": "Fri, Dec 25, 2026 · 09:00 CET",
+      "headline": "Christmas Day: BTC Surges +4.8% to $49.7k Into $10.8B Deribit Expiry; US-China Truce Extended Yet Trump Confirms S. 6088 Chip Law; Tokyo CPI 3.1%",
+      "regime": "US-China Truce vs. Chip Law & Crypto Expiry Squeeze",
+      "equitiesMood": "Western Closed · S&P +1.8% Wk · Nikkei -0.7%",
+      "cryptoMood": "Expiry Squeeze ($49.7k · Fear 10–13)"
+    },
     {
       "date": "2026-12-24",
       "label": "Thu, Dec 24, 2026 · 09:00 CET",
