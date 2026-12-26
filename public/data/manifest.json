@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-25",
+  "latest": "2026-12-26",
   "reports": [
+    {
+      "date": "2026-12-26",
+      "label": "Sat, Dec 26, 2026 · 09:00 CET",
+      "headline": "Boxing Day: China Drops Condition on S. 6088 Retaliation; BTC Fades From $50.7k to $48.9k While Gold Bids $3,645; Mon Semi Gap Risk",
+      "regime": "Beijing Unconditional S. 6088 Warning & Post-Expiry Crypto Fade",
+      "equitiesMood": "Weekend · Mon Semi Gap Risk (London Closed)",
+      "cryptoMood": "Post-Expiry Fade ($48.9k · Fear 14–15)"
+    },
     {
       "date": "2026-12-25",
       "label": "Fri, Dec 25, 2026 · 09:00 CET",
