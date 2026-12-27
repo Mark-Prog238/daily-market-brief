@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-26",
+  "latest": "2026-12-27",
   "reports": [
+    {
+      "date": "2026-12-27",
+      "label": "Sun, Dec 27, 2026 · 09:00 CET",
+      "headline": "Week Ahead: BoJ Today, Wed FOMC Minutes, Dec 31 China-Fab Licenses & Jan 1 S. 6088; BTC $49.3k on Metaplanet $112M Transfer",
+      "regime": "Final 4 Trading Days: BoJ, FOMC Minutes & Dec 31 Chip-License Countdown",
+      "equitiesMood": "Reopen Mon (London Shut) · SPX >200-DMA",
+      "cryptoMood": "Coiled ($49.3k · Fear 16 · Put Skew)"
+    },
     {
       "date": "2026-12-26",
       "label": "Sat, Dec 26, 2026 · 09:00 CET",
