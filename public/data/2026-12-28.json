@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-28",
+  "displayDate": "Monday, December 28, 2026 · 09:00 CET",
+  "regime": "Unsigned S. 6088 Shock, USD/JPY >162.20 Intervention Watch & BTC Breakdown",
+  "badges": [
+    { "text": "S. 6088 Law Unsigned · Megaspeed Charged", "tone": "red" },
+    { "text": "USD/JPY 162.20 · Yen Intervention Alert", "tone": "red" },
+    { "text": "BTC Breaks $48.7k -> $48.5k (Fear 13)", "tone": "amber" },
+    { "text": "London Closed · ES Futures -0.35%", "tone": "blue" }
+  ],
+  "files": {
+    "audio": "/files/2026-12-28/04_Audio_Summary_2026-12-28.mp3",
+    "pdf1": "/files/2026-12-28/01_Quick_Summary_2026-12-28.pdf",
+    "pdf2": "/files/2026-12-28/02_Asset_Deep_Dive_2026-12-28.pdf",
+    "pdf3": "/files/2026-12-28/03_News_and_Geopolitics_2026-12-28.pdf"
+  },
+  "kpis": [
+    { "label": "S&P 500 Futures", "val": "7,405", "sub": "-0.35% · Holding >7,357 pivot", "tone": "down" },
+    { "label": "KOSPI / Nikkei", "val": "5,178 / 60,188", "sub": "-1.3% (SK hynix -2%) / -0.09%", "tone": "down" },
+    { "label": "USD / JPY (ALERT)", "val": "162.20", "sub": "5-mo high · MoF/BoJ watch", "tone": "down" },
+    { "label": "EUR / USD · US 10Y", "val": "1.0700 / 5.02%", "sub": "ECB Feb pause vs Jan 27 Fed", "tone": "warn" },
+    { "label": "WTI / Brent Oil", "val": "<$80 / $90.80", "sub": "US–Iran talks hopes cap WTI", "tone": "up" },
+    { "label": "Gold Spot", "val": "$3,617/oz", "sub": "Overweight yen/geo hedge", "tone": "warn" },
+    { "label": "Bitcoin (LIVE)", "val": "$48,507", "sub": "-1.85% · Broke $48.7k (Fear 13)", "tone": "down" },
+    { "label": "ETH / SOL (LIVE)", "val": "$1,557 / $59.09", "sub": "ETH RSI oversold · SOL <$60", "tone": "down" }
+  ],
+  "councilSeats": [
+    {
+      "seat": "Seat 1 · Macro & Geopolitics",
+      "bias": "FED–ECB SPLIT & YEN RISK",
+      "tone": "down",
+      "summary": "ECB's Stournaras calling a Feb pause 'very likely' vs 85% Jan 27 Fed hike odds pins EUR/USD at 1.0700 (worst year since 2015) and US 10Y at 5.02%. Meanwhile BoJ dissenters pushed USD/JPY past 162.20 into the intervention zone, while Trump letting S. 6088 become law unsigned + Singapore's Megaspeed charges hit Asian semis. Stay Overweight Gold ($3,617), Hold VWCE, Cautious QQQ, Underweight Crypto."
+    },
+    {
+      "seat": "Seat 2 · Fundamentals & Valuation",
+      "bias": "TOP 3: NVDA · GOOGL · META",
+      "tone": "up",
+      "summary": "NVDA ($141.85, 10.3x fwd) is a BUY—stripping out 100% of China+HK (9.5% of rev) leaves ~11.4x fwd while SK hynix's ahead-of-schedule HBM4E ramp confirms AI demand. ASML ($1,360) is structurally sold out through 2027–28 (+55% Q3 rev), but UBS's $2.9B–$4.8B China risk favors buying dips ($1,150–$1,200). Top 3 Mon–Wed buys: NVDA, GOOGL (18.9x 27E), and META."
+    },
+    {
+      "seat": "Seat 3 · Technicals & Contrarian Risk",
+      "bias": "YEN/LIQUIDITY TRAP · NO 9:30 BUYS",
+      "tone": "blue",
+      "summary": "BTC lost the $48,703 H4 pivot ($48,507; BRTI $48,275; Fear 13) and SOL broke below $60 ($59.09). With London closed and USD/JPY >162.20, a surprise MoF yen intervention in paper-thin books could trigger mechanical carry-unwind selling across semis and stop-run BTC toward $46k. Rule: Do NOT buy the first 30 min of US open; respect ES 7,357 and use resting limits only."
+    }
+  ],
+  "assets": [
+    {
+      "ticker": "VWCE", "tv": "XETR:VWCE", "name": "Vanguard FTSE All-World UCITS ETF", "cat": "etf", "sym": "€", "dec": 2,
+      "cur": 173.45, "chg1d": "0.00%", "ytd": "+7.3%", "ath": 173.99, "athDate": "Oct 2026", "dd": "-0.3%",
+      "wLow": 166.15, "wHigh": 173.60, "mLow": 161.28, "mHigh": 173.60, "qLow": 158.26, "qHigh": 173.99, "avg": 166.10,
+      "pe": "15.5x", "cap": "€64.4B", "risk": 3, "conviction": "High", "stance": "Core Hold / Bid €171.50", "isBuy": true,
+      "buyZone": "€171.50–€172.50", "truckZone": "€166.00–€169.50", "invalid": "<€161.00 (Dec break)",
+      "bull": "Weak EUR (1.0700, ECB Feb pause signal) gives unhedged EUR investors a built-in FX cushion.",
+      "bear": "London closed today; thin Xetra order books and S. 6088 semi pressure could cause opening air-pockets.",
+      "council": "Core Hold; place passive limit bids at €171.50–€172.50 (major support €169.50)."
+    },
+    {
+      "ticker": "SPY", "tv": "AMEX:SPY", "name": "SPDR S&P 500 ETF Trust", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 738.05, "chg1d": "-0.35%", "ytd": "+8.2%", "ath": 781.62, "athDate": "Oct 2026", "dd": "-5.6%",
+      "wLow": 725.00, "wHigh": 741.20, "mLow": 688.57, "mHigh": 741.20, "qLow": 665.00, "qHigh": 781.62, "avg": 720.80,
+      "pe": "21.9x", "cap": "$645B", "risk": 4, "conviction": "Medium", "stance": "Neutral / Respect ES 7,357", "isBuy": false,
+      "buyZone": "$734.00–$736.00", "truckZone": "$688.00–$705.00", "invalid": "<$731.00 (pivot break)",
+      "bull": "ES futures (7,405, -0.35%) still hold above the critical 7,357 weekly risk-on/off pivot.",
+      "bear": "5.02% US 10Y + USD/JPY >162.20 intervention risk + Wed FOMC Minutes cap near-term upside at $742.",
+      "council": "Skip the first 30 min of US cash open; bid $734–$736 only if ES 7,357 holds."
+    },
+    {
+      "ticker": "QQQ", "tv": "NASDAQ:QQQ", "name": "Invesco QQQ Trust (Nasdaq-100)", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 676.00, "chg1d": "-0.54%", "ytd": "+7.8%", "ath": 762.86, "athDate": "Oct 6, 2026", "dd": "-11.4%",
+      "wLow": 660.00, "wHigh": 681.00, "mLow": 644.16, "mHigh": 682.00, "qLow": 620.00, "qHigh": 762.86, "avg": 673.50,
+      "pe": "26.3x", "cap": "$314B", "risk": 7, "conviction": "Cautious", "stance": "Cautious / Trim Into Res", "isBuy": false,
+      "buyZone": "$670.00–$673.00", "truckZone": "$630.00–$645.00", "invalid": "<$666.00 (breakdown)",
+      "bull": "Software/ad mega-caps (GOOGL, META, MSFT) are insulated from S. 6088 chip restrictions.",
+      "bear": "Asia semi sell-off (KOSPI -1.3%, SoftBank -4%) + Megaspeed charges + 5.02% 10Y weigh on tech open.",
+      "council": "Cautious/Trim into $682; only stage limit bids at $670–$673 after opening flush."
+    },
+    {
+      "ticker": "GOOGL", "tv": "NASDAQ:GOOGL", "name": "Alphabet Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 292.91, "chg1d": "0.00%", "ytd": "-6.0%", "ath": 402.62, "athDate": "May 13, 2026", "dd": "-27.2%",
+      "wLow": 270.00, "wHigh": 294.18, "mLow": 262.57, "mHigh": 309.54, "qLow": 259.00, "qHigh": 378.00, "avg": 320.50,
+      "pe": "18.9x 27E", "cap": "$3.50T", "risk": 5, "conviction": "High", "stance": "Top 3 Buy (#1 Clean GARP)", "isBuy": true,
+      "buyZone": "$288.00–$290.00", "truckZone": "$262.00–$284.00", "invalid": "<$260.60 (triangle break)",
+      "bull": "Seat 2 Top 3 Buy: cleanest 18.9x 27E GARP with zero S. 6088 export-control overhang.",
+      "bear": "Near-term resistance at $294–$298 ahead of Wednesday's FOMC Minutes.",
+      "council": "Deploy fresh capital on Monday morning dips into $288–$290 (support $284)."
+    },
+    {
+      "ticker": "MSFT", "tv": "NASDAQ:MSFT", "name": "Microsoft Corp.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 463.98, "chg1d": "0.00%", "ytd": "-10.8%", "ath": 559.15, "athDate": "2026 Peak", "dd": "-17.0%",
+      "wLow": 436.00, "wHigh": 465.74, "mLow": 422.29, "mHigh": 482.00, "qLow": 418.00, "qHigh": 530.00, "avg": 471.00,
+      "pe": "24.0x", "cap": "$3.47T", "risk": 4, "conviction": "High", "stance": "Core GARP / Bid $458", "isBuy": true,
+      "buyZone": "$458.00–$460.00", "truckZone": "$425.00–$452.00", "invalid": "<$420.00 (range break)",
+      "bull": "S. 6088-insulated enterprise cash compounder on a 7-day winning streak.",
+      "bear": "Stretched into $470 resistance; prefer GOOGL/META for fresh Monday capital.",
+      "council": "Hold core; bid pullbacks at $458–$460 (deeper support $452)."
+    },
+    {
+      "ticker": "NVDA", "tv": "NASDAQ:NVDA", "name": "Nvidia Corp.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 141.85, "chg1d": "0.00%", "ytd": "-32.6%", "ath": 243.37, "athDate": "Oct 6, 2026", "dd": "-41.7%",
+      "wLow": 132.00, "wHigh": 142.80, "mLow": 117.07, "mHigh": 168.00, "qLow": 117.07, "qHigh": 243.37, "avg": 173.20,
+      "pe": "10.3x Fwd", "cap": "$3.45T", "risk": 8, "conviction": "High", "stance": "Top 3 Buy / Bid $137.50", "isBuy": true,
+      "buyZone": "$137.50–$139.00", "truckZone": "$134.00", "invalid": "<$132.00 (swing break)",
+      "bull": "Even stripping 100% of China+HK (9.5% of rev) leaves ~11.4x fwd; SK hynix HBM4E early ramp confirms demand.",
+      "bear": "Singapore Megaspeed smuggling charges + unsigned S. 6088 enactment spark Monday opening volatility.",
+      "council": "Seat 2 #1 Buy: skip the first 30 min, then scale passive bids at $137.50–$139.00 & $134."
+    },
+    {
+      "ticker": "ASML", "tv": "NASDAQ:ASML", "name": "ASML Holding N.V. (EU Semis)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 1360.00, "chg1d": "0.00%", "ytd": "-6.9%", "ath": 1580.00, "athDate": "2026 Peak", "dd": "-13.9%",
+      "wLow": 1332.00, "wHigh": 1412.00, "mLow": 1290.00, "mHigh": 1460.00, "qLow": 1210.00, "qHigh": 1580.00, "avg": 1393.00,
+      "pe": "22.3x 27E", "cap": "$518B", "risk": 8, "conviction": "Medium", "stance": "Hold / Bid Deep Dips", "isBuy": false,
+      "buyZone": "$1,330–$1,342 (€1,245)", "truckZone": "$1,150–$1,200 (€1,080 floor)", "invalid": "<$1,195.00 (trend break)",
+      "bull": "Sold out through 2027–28 (+55% Q3 rev, 57.5% GM, +30% 2027 capacity expansion) with strong pricing power.",
+      "bear": "UBS flags $2.9B–$4.8B annual China risk (~20% sales) ahead of May 31 S. 6088 equipment rulemaking.",
+      "council": "Do not chase $1,360; let EU open digest S. 6088—tactical bid €1,245 ($1,330), value zone $1,150–$1,200."
+    },
+    {
+      "ticker": "AAPL", "tv": "NASDAQ:AAPL", "name": "Apple Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 348.10, "chg1d": "0.00%", "ytd": "+22.4%", "ath": 350.00, "athDate": "Dec 2026", "dd": "-0.5%",
+      "wLow": 335.00, "wHigh": 349.00, "mLow": 318.00, "mHigh": 350.00, "qLow": 295.00, "qHigh": 350.00, "avg": 316.00,
+      "pe": "34.1x", "cap": "$5.21T", "risk": 5, "conviction": "Cautious", "stance": "Hold / China Hardware Risk", "isBuy": false,
+      "buyZone": "$310–$322", "truckZone": "$280–$295", "invalid": "<$305.00 (trend break)",
+      "bull": "Fortress balance sheet and 7.53% #1 QQQ weight anchor passive inflows.",
+      "bear": "Rich ~34x P/E at 5.02% 10Y yields plus indirect China hardware demand sensitivity.",
+      "council": "Hold core only; favor GOOGL/META/NVDA for new capital."
+    },
+    {
+      "ticker": "AMZN", "tv": "NASDAQ:AMZN", "name": "Amazon.com Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 275.95, "chg1d": "0.00%", "ytd": "+10.2%", "ath": 287.20, "athDate": "2026 Peak", "dd": "-3.9%",
+      "wLow": 260.00, "wHigh": 276.80, "mLow": 248.00, "mHigh": 276.80, "qLow": 236.00, "qHigh": 287.20, "avg": 259.50,
+      "pe": "31.9x", "cap": "$2.92T", "risk": 5, "conviction": "Medium", "stance": "Hold / Wait for Dip", "isBuy": false,
+      "buyZone": "$248–$256", "truckZone": "$220–$232", "invalid": "<$245.00 (HL break)",
+      "bull": "AWS AI backlog & domestic retail insulate revenue from direct China chip curbs.",
+      "bear": "Lacks GOOGL's ~19x valuation edge while 5.02% yields cap multiple expansion.",
+      "council": "Hold core; wait for pullbacks into $248–$256."
+    },
+    {
+      "ticker": "META", "tv": "NASDAQ:META", "name": "Meta Platforms Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 721.65, "chg1d": "0.00%", "ytd": "+1.9%", "ath": 779.82, "athDate": "2026 Peak", "dd": "-7.5%",
+      "wLow": 690.00, "wHigh": 723.00, "mLow": 655.00, "mHigh": 725.00, "qLow": 620.00, "qHigh": 779.82, "avg": 690.00,
+      "pe": "28.1x", "cap": "$1.83T", "risk": 6, "conviction": "High", "stance": "Top 3 Buy (#1 Clean GARP)", "isBuy": true,
+      "buyZone": "$685–$705", "truckZone": "$620–$650", "invalid": "<$630.00 (range break)",
+      "bull": "Seat 2 Top 3 Buy: high-margin AI-ad compounding with zero S. 6088 exposure and less stretch than MSFT.",
+      "bear": "Watch Wednesday FOMC Minutes for rate-driven volatility.",
+      "council": "Preferred mega-cap entry alongside GOOGL on Monday morning dips."
+    },
+    {
+      "ticker": "TSLA", "tv": "NASDAQ:TSLA", "name": "Tesla Inc. (Cybercab Deliveries)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 393.80, "chg1d": "0.00%", "ytd": "-3.7%", "ath": 488.54, "athDate": "Dec 2024", "dd": "-19.4%",
+      "wLow": 374.00, "wHigh": 398.00, "mLow": 352.00, "mHigh": 405.00, "qLow": 330.00, "qHigh": 438.00, "avg": 379.50,
+      "pe": "86x+", "cap": "$1.25T", "risk": 8, "conviction": "Cautious", "stance": "Event Momentum / Not GARP", "isBuy": false,
+      "buyZone": "$345–$360", "truckZone": "$290–$315", "invalid": "<$340.00 (range break)",
+      "bull": "Began Cybercab customer deliveries—validating autonomy execution milestones.",
+      "bear": "Event/momentum multiple (86x+) remains vulnerable to 5.02% 10Y yields & yen-carry risk.",
+      "council": "Respect the Cybercab milestone, but stay disciplined—bid only on deeper $345–$360 pullbacks."
+    },
+    {
+      "ticker": "IMB.L", "tv": "LSE:IMB", "name": "Imperial Brands PLC (£40 Cash Bid)", "cat": "catalyst", "sym": "£", "dec": 2,
+      "cur": 38.45, "chg1d": "0.00%", "ytd": "+49.5%", "ath": 39.10, "athDate": "Dec 2026", "dd": "-1.7%",
+      "wLow": 35.40, "wHigh": 39.10, "mLow": 33.20, "mHigh": 39.10, "qLow": 30.50, "qHigh": 39.10, "avg": 34.60,
+      "pe": "12.5x", "cap": "£29.1B", "risk": 3, "conviction": "High", "stance": "Clean 4% Cash Arb (Reopens Tue)", "isBuy": true,
+      "buyZone": "£37.00–£38.00", "truckZone": "£34.00–£35.50", "invalid": "<£34.00 (deal break)",
+      "bull": "4.0% gross spread to £40 cash bid ahead of Jan 15; bidder Altria (MO) lifted 2026 EPS guidance.",
+      "bear": "London closed today (reopens tomorrow Tue Dec 29); GBP slipped -0.5% to $1.2763.",
+      "council": "Uncorrelated shelter from S. 6088 & yen-carry shocks when London reopens tomorrow."
+    },
+    {
+      "ticker": "AMD", "tv": "NASDAQ:AMD", "name": "Advanced Micro Devices (Tax-Loss)", "cat": "catalyst", "sym": "$", "dec": 2,
+      "cur": 125.45, "chg1d": "0.00%", "ytd": "-37.6%", "ath": 227.30, "athDate": "Mar 2024", "dd": "-44.8%",
+      "wLow": 123.50, "wHigh": 134.00, "mLow": 118.00, "mHigh": 148.00, "qLow": 118.00, "qHigh": 174.00, "avg": 145.00,
+      "pe": "24.1x Fwd", "cap": "$203B", "risk": 9, "conviction": "Bearish", "stance": "Avoid / Short Pair vs NVDA", "isBuy": false,
+      "buyZone": "$121.50–$123.00", "truckZone": "$114.00–$118.00", "invalid": "<$115.00 (breakdown)",
+      "bull": "Potential January-effect bounce once Dec 31 tax-loss selling finishes.",
+      "bear": "Seat 2 Avoid/Short Pair: weakest margin buffer against S. 6088 + acute Dec 28–31 tax-loss pressure.",
+      "council": "Prefer NVDA (10.3x fwd) over AMD; wait for $118–$121.50 tax-loss flush."
+    },
+    {
+      "ticker": "BTC", "tv": "BINANCE:BTCUSDT", "name": "Bitcoin (LIVE Breakdown Test)", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 48507, "chg1d": "-1.85%", "ytd": "-43.6%", "ath": 126198, "athDate": "Oct 2025", "dd": "-61.6%",
+      "wLow": 45200, "wHigh": 50740, "mLow": 40864, "mHigh": 60200, "qLow": 40864, "qHigh": 83100, "avg": 60750,
+      "pe": "N/A", "cap": "$971B", "risk": 9, "conviction": "Bearish", "stance": "Breakdown Alert / Layer Low", "isBuy": false,
+      "buyZone": "$47,600–$48,250 (small)", "truckZone": "$45,500–$46,800", "invalid": "<$44,800 (daily close)",
+      "bull": "Mining difficulty heading for 1st annual drop (classic late-cycle capitulation); reclaim >$49.2k aborts bear.",
+      "bear": "Broke $48,703 H4 pivot (BRTI $48,275; Fear back to 13); yen-intervention shock could stop-run to $46k.",
+      "council": "Do NOT market-buy breakdowns; layer passive spot limits at $47.6k–$48.25k & $45.5k–$46.8k."
+    },
+    {
+      "ticker": "ETH", "tv": "BINANCE:ETHUSDT", "name": "Ethereum (LIVE Oversold RSI)", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 1557, "chg1d": "-1.46%", "ytd": "-51.0%", "ath": 4950, "athDate": "Aug 2025", "dd": "-68.5%",
+      "wLow": 1440, "wHigh": 1595, "mLow": 1350, "mHigh": 2000, "qLow": 1350, "qHigh": 2750, "avg": 1955,
+      "pe": "N/A", "cap": "$188B", "risk": 9, "conviction": "Bearish", "stance": "Underweight / stETH Watch", "isBuy": false,
+      "buyZone": "$1,515–$1,550", "truckZone": "$1,420–$1,475", "invalid": "<$1,380 (daily close)",
+      "bull": "Hourly RSI nearing oversold at $1,557 for short-term mean reversion.",
+      "bear": "Lido/Launchnodes incident watch adds liquid-staking operational tail risk; 5.02% risk-free drag.",
+      "council": "Stay underweight pending stETH clarity; passive bids only at $1,515–$1,550."
+    },
+    {
+      "ticker": "SOL", "tv": "BINANCE:SOLUSDT", "name": "Solana (LIVE Below $60)", "cat": "crypto", "sym": "$", "dec": 2,
+      "cur": 59.09, "chg1d": "-1.68%", "ytd": "-59.5%", "ath": 294.00, "athDate": "Jan 2025", "dd": "-79.9%",
+      "wLow": 55.20, "wHigh": 62.50, "mLow": 52.00, "mHigh": 74.00, "qLow": 52.00, "qHigh": 118.00, "avg": 77.70,
+      "pe": "N/A", "cap": "$35.3B", "risk": 9, "conviction": "Bearish", "stance": "Avoid Catching $59", "isBuy": false,
+      "buyZone": "$56.50–$58.00", "truckZone": "$51.00–$54.00", "invalid": "<$49.50 (daily close)",
+      "bull": "High beta bounce candidate only once BTC reclaims $49.2k.",
+      "bear": "Lost the $60 pivot ($59.09), confirming bearish daily continuation & year-end tax-loss overhang.",
+      "council": "Do NOT catch $59; wait for $56.50–$58.00 or deeper $51–$54 liquidation wicks."
+    }
+  ],
+  "geopolitics": [
+    { "region": "US / China / Singapore", "impact": "HIGH", "title": "Trump Lets S. 6088 Become Law Unsigned; Singapore Charges Megaspeed Over Nvidia Chip Smuggling", "detail": "President Trump announced he will neither sign nor veto S. 6088 (Export Controls Modernization Act), allowing it to take full statutory force without his signature when the Jan 1 window closes (first deadlines: March 2 remote access, May 31 equipment controls). Simultaneously on Monday Dec 28, Singapore prosecutors formally charged cloud firm Megaspeed with two criminal offences over smuggling Nvidia chips to China." },
+    { "region": "Japan / FX Intervention", "impact": "HIGH", "title": "USD/JPY Breaks 162.20 Intervention Danger Zone After Split BoJ Summary of Opinions", "detail": "The BoJ's Dec 18 (7–2 hike to 1.5%) Summary of Opinions highlighted inflation risk from the weak yen, yet 2 dissenters urged caution alongside weak Japan Nov retail sales (-0.9% MoM). USD/JPY pushed past 162.20 into the MoF intervention zone while KOSPI fell -1.3% (SK hynix -2%) and SoftBank slumped nearly -4%." },
+    { "region": "Eurozone / Fed Split", "impact": "HIGH", "title": "ECB's Stournaras Signals Feb Pause as Euro Heads for Worst Year Since 2015", "detail": "ECB policymaker Yannis Stournaras said a February ECB pause is 'very likely', sharpening policy divergence against 85% odds of a Jan 27 Fed hike ahead of Wednesday's FOMC Minutes (20:00 CET). EUR/USD sits near 1.0700 and GBP slumped -0.5% to 1.2763, while US 10Y yields hold 5.02%." },
+    { "region": "Crypto & Energy", "impact": "MEDIUM", "title": "BTC Breaks $48.7k Support (Fear 13) as Mining Difficulty Heads for First Annual Drop; WTI <$80", "detail": "Bitcoin slipped -1.85% to $48,507 (BRTI $48,275) as China chip curbs dented risk appetite and mining difficulty headed for its first annual decline, while Lido/Launchnodes headlines weighed on ETH ($1,557). In energy, WTI slipped below $80 on US–Iran talks hopes while Brent held near $90.80." }
+  ],
+  "movers": [
+    { "ticker": "KOSPI / SoftBank / SK hynix", "move": "-1.3% / -4.0% / -2.0%", "tone": "down", "detail": "Asian tech & semis slid Monday on Trump's unsigned S. 6088 enactment and Singapore's Megaspeed charges—even as SK hynix announced ahead-of-schedule HBM4E mass production." },
+    { "ticker": "USD/JPY & GBP/USD", "move": "162.20 / -0.5% (1.2763)", "tone": "down", "detail": "Yen crossed the 162 intervention danger threshold post-BoJ Summary while risk-sensitive Sterling, AUD (-0.3%), and NZD (-0.6%) slumped." },
+    { "ticker": "BTC / SOL (LIVE)", "move": "-1.85% ($48.5k) / -1.68% ($59.09)", "tone": "down", "detail": "Bitcoin lost the $48,703 H4 pivot with Fear & Greed dropping back to 13 (Extreme Fear), dragging SOL below $60." },
+    { "ticker": "MRNA (Moderna — 2026 Leader)", "move": "+750% YTD (#1 S&P 500)", "tone": "up", "detail": "Highlighting extreme 2026 sector rotation: Moderna leads all S&P 500 constituents while Tesla begins Cybercab customer deliveries." }
+  ],
+  "calendar": [
+    { "when": "Mon Dec 28 · 15:30 CET", "event": "US Cash Open (London/FTSE Closed); Goods Trade Balance & Retail Inventories + Semi Reaction", "assets": "NVDA, ASML, AMD, SPY (ES 7,357), QQQ", "impact": "HIGH" },
+    { "when": "Tue Dec 29 · Open", "event": "London (FTSE / IMB.L) Reopens; Full Institutional Year-End Liquidity Returns", "assets": "IMB.L (£40 Arb), GBP/USD, European Equities", "impact": "MEDIUM" },
+    { "when": "Wed Dec 30 · 20:00 CET", "event": "FOMC Meeting Minutes — Decisive Macro Catalyst for Jan 27 Hike & EUR/USD", "assets": "US 10Y (5.02%), EUR/USD (1.0700), Gold, BTC", "impact": "HIGH" },
+    { "when": "Thu Dec 31", "event": "US Jobless Claims + Year-End Institutional Rebalancing & Tax-Loss Harvesting Cutoff", "assets": "AMD, Beaten-Down Tech, Crypto, All Equities", "impact": "HIGH" },
+    { "when": "Jan 1 · Mar 2 · May 31", "event": "S. 6088 Unsigned Enactment (Jan 1) -> China Rare-Earth Expiry (Jan 10) -> S. 6088 Deadlines (Mar 2 / May 31)", "assets": "NVDA, ASML, AMD, SK hynix, USAR", "impact": "HIGH" }
+  ]
+}

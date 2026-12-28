@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-27",
+  "latest": "2026-12-28",
   "reports": [
+    {
+      "date": "2026-12-28",
+      "label": "Mon, Dec 28, 2026 · 09:00 CET",
+      "headline": "Monday Open: Trump Lets S. 6088 Become Law Unsigned; Singapore Charges Megaspeed; USD/JPY >162.20 Intervention Watch; BTC Breaks $48.7k",
+      "regime": "Unsigned S. 6088 Shock, USD/JPY >162.20 Intervention Watch & BTC Breakdown",
+      "equitiesMood": "Risk-Off (ES -0.35%, KOSPI -1.3%, London Shut)",
+      "cryptoMood": "Breakdown Test ($48.5k · Fear 13)"
+    },
     {
       "date": "2026-12-27",
       "label": "Sun, Dec 27, 2026 · 09:00 CET",
