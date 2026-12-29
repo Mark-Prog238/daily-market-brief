@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-28",
+  "latest": "2026-12-29",
   "reports": [
+    {
+      "date": "2026-12-29",
+      "label": "Tue, Dec 29, 2026 · 09:00 CET",
+      "headline": "US Cuba Strike ('Phase 1') & 10Y Jumps to 5.07% (USD/JPY 162.72); ASML +4.3% Leads SOX Reversal; BTC Reclaims $49.2k on +$148M ETF & 1M+ Tx",
+      "regime": "US 10Y Hits 5.07% & Cuba 'Phase 1' Strike vs. Shock Semi Reversal",
+      "equitiesMood": "Resilient (S&P -0.16%, SOX +0.8%, London Open)",
+      "cryptoMood": "BTC ETF Inflow (+$148M) · SOL -3.1%"
+    },
     {
       "date": "2026-12-28",
       "label": "Mon, Dec 28, 2026 · 09:00 CET",
