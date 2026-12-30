@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-29",
+  "latest": "2026-12-30",
   "reports": [
+    {
+      "date": "2026-12-30",
+      "label": "Wed, Dec 30, 2026 · 09:00 CET",
+      "headline": "FOMC Minutes Tonight (20:00 CET) & Final 2026 Xetra/VWCE Day; S&P Death Cross (7,393) & 3rd Weak Treasury Auction (5.07%); Chips -1.9% on CXMT; BTC $48.4k (Fear 12)",
+      "regime": "S&P Death Cross, 3rd Weak Treasury Auction (5.07%) & FOMC Minutes Tonight",
+      "equitiesMood": "US Tech/Chips Slide (-1.9%) · STOXX 7W High",
+      "cryptoMood": "BTC $48.4k (Fear 12) · SOL Coiled at $60"
+    },
     {
       "date": "2026-12-29",
       "label": "Tue, Dec 29, 2026 · 09:00 CET",
