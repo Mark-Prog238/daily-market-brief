@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-30",
+  "latest": "2026-12-31",
   "reports": [
+    {
+      "date": "2026-12-31",
+      "label": "Thu, Dec 31, 2026 (NYE) · 09:00 CET",
+      "headline": "Hawkish FOMC Minutes ('2% Inflation Not Until 2029') & 30Y 10-Day Surge (5.47%); Riyadh Houthi Strikes Lift Brent +3.3%; BTC Short Squeeze Tops $51.2k",
+      "regime": "Hawkish FOMC ('2% Not Until 2029'), Riyadh Oil Spike (+3.3%) & Crypto Short Squeeze ($51.2k)",
+      "equitiesMood": "US 3rd Straight Loss (86% Red) · STOXX 9-Day Streak",
+      "cryptoMood": "NYE Short Squeeze (BTC $51.2k · SOL $61.50)"
+    },
     {
       "date": "2026-12-30",
       "label": "Wed, Dec 30, 2026 · 09:00 CET",
