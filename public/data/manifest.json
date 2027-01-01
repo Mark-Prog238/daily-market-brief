@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "reports": [
+    {
+      "date": "2027-01-01",
+      "label": "Fri, Jan 1, 2027 (New Year's Day) · 09:00 CET",
+      "headline": "2027 Opens Under Triple Stagflation Shock: Brent $90.33 (+7.1%), 15% Copper Tariff & S. 6088 Law Live Today; S&P Ends 2026 +6.1%; BTC Retests $49.1k (-4.0%)",
+      "regime": "Triple Stagflation Shock ($90.33 Oil, 15% Copper Tariff, S. 6088 Law) & Crypto Retest ($49.1k)",
+      "equitiesMood": "Markets CLOSED (Reopen Mon Jan 4) · Dec 31 88% Red",
+      "cryptoMood": "NYE Squeeze Retest (BTC $49.1k · Fear 18)"
+    },
     {
       "date": "2026-12-31",
       "label": "Thu, Dec 31, 2026 (NYE) · 09:00 CET",
