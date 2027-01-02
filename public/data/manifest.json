@@ -1,6 +1,14 @@
 {
-  "latest": "2027-01-01",
+  "latest": "2027-01-02",
   "reports": [
+    {
+      "date": "2027-01-02",
+      "label": "Sat, Jan 2, 2027 (Weekend) · 09:00 CET",
+      "headline": "BREAKING: US & Israel Launch Strikes on Iran ('Operation Epic Fury'); BTC Drops Below $47k (Fear 12); Mon $95–$102 Oil Gap Risk & TSLA Q4 Deliveries Today",
+      "regime": "BREAKING: US–Israel Strike Iran ('Operation Epic Fury'); BTC Breaks <$47k (Fear 12); Mon $95–$102 Oil Gap Risk",
+      "equitiesMood": "Weekend · Mon War-Shock Gap Risk (Wait 30m)",
+      "cryptoMood": "War-Shock Selloff (BTC $46.8k · Fear 12)"
+    },
     {
       "date": "2027-01-01",
       "label": "Fri, Jan 1, 2027 (New Year's Day) · 09:00 CET",

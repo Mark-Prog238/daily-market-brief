@@ -1,0 +1,228 @@
+{
+  "date": "2027-01-02",
+  "displayDate": "Saturday, January 2, 2027 (Weekend Edition) · 09:00 CET",
+  "regime": "BREAKING: US–Israel Strike Iran ('Operation Epic Fury'); BTC Breaks <$47k (Fear 12); Mon $95–$102 Oil Gap Risk",
+  "badges": [
+    { "text": "WAR ESCALATION: US–Israel Strike Iran", "tone": "red" },
+    { "text": "Mon Brent Gap Risk: $95–$102+/bbl", "tone": "red" },
+    { "text": "TSLA Q4 Deliveries Due Today · S. 6088 Law", "tone": "blue" },
+    { "text": "BTC $46.8k (-4.7% · Fear 12) · SOL $57.63", "tone": "red" }
+  ],
+  "files": {
+    "audio": "/files/2027-01-02/04_Audio_Summary_2027-01-02.mp3",
+    "pdf1": "/files/2027-01-02/01_Quick_Summary_2027-01-02.pdf",
+    "pdf2": "/files/2027-01-02/02_Asset_Deep_Dive_2027-01-02.pdf",
+    "pdf3": "/files/2027-01-02/03_News_and_Geopolitics_2027-01-02.pdf"
+  },
+  "kpis": [
+    { "label": "Iran War / Brent Risk", "val": "$90.33 -> $95–$102?", "sub": "US–Israel strikes on Iran (13+ killed) · Sun 23:00 UTC open", "tone": "down" },
+    { "label": "Gold / EUR-Gold Hedge", "val": "$3,586 -> $3,650+?", "sub": "War + stagflation bid · Double tailwind for EUR holders", "tone": "up" },
+    { "label": "EUR/USD · USD/JPY", "val": "1.0575 / 162.69", "sub": "EUR vulnerable to 1.045–1.050 · BoJ intervention watch", "tone": "down" },
+    { "label": "US 10Y / Jan 27 Hike", "val": "5.06% / 85%", "sub": "$95+ oil + 15% Cu tariff trap Fed hawkish · Fri NFP key", "tone": "down" },
+    { "label": "S&P 500 / Nasdaq", "val": "7,266 / 24,493", "sub": "Reopen Mon Jan 4 · Wait 30m after bell (no gap-chase)", "tone": "warn" },
+    { "label": "Bitcoin (LIVE 24/7)", "val": "$46,844", "sub": "-4.67% · Broke $48.5k stop · Fear plunged 19 -> 12", "tone": "down" },
+    { "label": "Ethereum (LIVE 24/7)", "val": "$1,530", "sub": "-3.91% · Broke $1,550 stop · Watch Sun 23:00 UTC wick", "tone": "down" },
+    { "label": "Solana (LIVE 24/7)", "val": "$57.63", "sub": "-3.68% · #1 DEX volume leader across 169 chains", "tone": "down" }
+  ],
+  "councilSeats": [
+    {
+      "seat": "Seat 1 · Macro & Geopolitics",
+      "bias": "WAR ESCALATION · LONG USD & EUR-GOLD",
+      "tone": "down",
+      "summary": "Direct US–Israel strikes on Iran (Operation Epic Fury) shift markets from proxy friction to sovereign war and Strait of Hormuz tail-risk. Expect Brent ($90.33) to gap toward $95–$102+/bbl Sunday night, Gold to test $3,650–$3,700+, and EUR/USD (1.0575) to test 1.0450–1.0500 as Europe absorbs an energy terms-of-trade shock ahead of Wed Jan 6 Eurozone CPI (prior 3.7%). Supply-side inflation keeps the Fed locked into its Jan 27 hike (~85% priced). Stay long unhedged USD & EUR-Gold, tilt EU cyclicals toward Energy & Defense, and park dry powder until Iran's retaliation scope clarifies."
+    },
+    {
+      "seat": "Seat 2 · Fundamentals & Valuation",
+      "bias": "S. 6088 TIERED HAIRCUT · FADE TSLA BEAT",
+      "tone": "up",
+      "summary": "S. 6088's enacted fine print is a tiered haircut, not a cliff: B200/MI350X are banned for China, but H100/H200 & MI300X/325X stay licensable (15-day Congress notice, 50% US sales cap) with a 150-day ally window for ASML. AMD has the best near-term CES 2027 keynote setup, while NVDA's ex-China backlog cushions B200. For TSLA ($389.99, Q4 deliveries due today; 481.9k consensus / 483.9k for record), even a beat is a fundamental fade given $27B 2027 capex and negative FCF through 2029 at 5.06% yields. Monday war-shock winners: Energy, Defense, Gold/FCX, and IMB.L. In crypto, $45k–$47k BTC nears miner-margin support; SOL (#1 DEX volume) is top rebound beta."
+    },
+    {
+      "seat": "Seat 3 · Technicals & Contrarian Risk",
+      "bias": "TRAPS EXECUTED · 25% TRUCK BIDS · WAIT SUN FUTURES",
+      "tone": "blue",
+      "summary": "Yesterday's NYE trap stops (<$48.5k BTC, <$1,550 ETH, <$58.80 SOL) saved capital cleanly as Iran strikes drove BTC to $46,844 (Fear 12), ETH to $1,530, and SOL to $57.63. Rest 25% starter limit bids at the top of Truck Zones today, keeping 75% dry powder for Sunday 23:00 UTC equity/oil futures liquidation wicks. On Monday Jan 4: NEVER buy the first 30 minutes. Use Brent $96–$100 as the kill-switch—if oil spikes and fades, buy the first 15m higher-low on SPY/QQQ/NVDA; if Brent holds >$98, stay defensive into Tue ISM/JOLTS and Fri NFP."
+    }
+  ],
+  "assets": [
+    {
+      "ticker": "VWCE", "tv": "XETR:VWCE", "name": "Vanguard FTSE All-World UCITS ETF", "cat": "etf", "sym": "€", "dec": 2,
+      "cur": 174.10, "chg1d": "0.00%", "ytd": "0.0%", "ath": 174.30, "athDate": "Dec 2026", "dd": "-0.1%",
+      "wLow": 166.15, "wHigh": 174.30, "mLow": 161.28, "mHigh": 174.30, "qLow": 158.26, "qHigh": 174.30, "avg": 166.70,
+      "pe": "15.5x", "cap": "€64.8B", "risk": 3, "conviction": "High", "stance": "Wait Mon (EUR FX Cushion Active)", "isBuy": true,
+      "buyZone": "€169.00–€172.00", "truckZone": "€162.00–€167.00", "invalid": "<€160.00 (weekly <200D)",
+      "bull": "EUR/USD sliding toward 1.0450–1.0500 cushions unhedged global equity drawdowns for EUR investors on Monday's reopen.",
+      "bear": "Direct US–Israel strikes on Iran ($95–$102 Brent risk) + Ukraine truce lapse pressure Eurozone industrial margins.",
+      "council": "Hold unhedged EUR core; skip the opening 30 min Monday and bid dips at €169–€172."
+    },
+    {
+      "ticker": "SPY", "tv": "AMEX:SPY", "name": "SPDR S&P 500 ETF Trust", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 724.18, "chg1d": "0.00%", "ytd": "0.0%", "ath": 781.62, "athDate": "Oct 2026", "dd": "-7.3%",
+      "wLow": 724.00, "wHigh": 741.20, "mLow": 688.57, "mHigh": 741.20, "qLow": 665.00, "qHigh": 781.62, "avg": 721.60,
+      "pe": "21.4x", "cap": "$634B", "risk": 6, "conviction": "Medium", "stance": "Wait Mon · Brent $96–$100 Kill-Switch", "isBuy": false,
+      "buyZone": "$708.00–$716.00", "truckZone": "$690.00–$702.00", "invalid": "<$685.00 (war breakdown)",
+      "bull": "Jan 4 pension inflows + CES 2027 can spark a reversal IF Brent spikes and fades below $96.",
+      "bear": "War-shock oil gap triggers mechanical CTA/vol-control selling at Monday's bell; 85% odds of Jan 27 Fed hike.",
+      "council": "Never buy the first 30 min Monday; bid $708–$716 only if Brent fades off opening highs."
+    },
+    {
+      "ticker": "QQQ", "tv": "NASDAQ:QQQ", "name": "Invesco QQQ Trust (Nasdaq-100)", "cat": "etf", "sym": "$", "dec": 2,
+      "cur": 661.65, "chg1d": "0.00%", "ytd": "0.0%", "ath": 762.86, "athDate": "Oct 6, 2026", "dd": "-13.3%",
+      "wLow": 660.00, "wHigh": 681.00, "mLow": 644.16, "mHigh": 682.00, "qLow": 620.00, "qHigh": 762.86, "avg": 672.80,
+      "pe": "25.7x", "cap": "$308B", "risk": 7, "conviction": "Cautious", "stance": "Wait Mon · Duration Risk >$98 Oil", "isBuy": false,
+      "buyZone": "$645.00–$654.00", "truckZone": "$625.00–$638.00", "invalid": "<$620.00 (Q4 low break)",
+      "bull": "S. 6088 fine print proved a tiered haircut (not a total cliff) ahead of CES 2027 media days Mon–Tue.",
+      "bear": "High-duration tech is vulnerable if $98+ Brent locks US 10Y yields above 5.10% into Fri NFP.",
+      "council": "Wait past Monday's opening 30 min; bid $645–$654 only if oil fades."
+    },
+    {
+      "ticker": "GOOGL", "tv": "NASDAQ:GOOGL", "name": "Alphabet Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 281.20, "chg1d": "0.00%", "ytd": "0.0%", "ath": 402.62, "athDate": "May 13, 2026", "dd": "-30.2%",
+      "wLow": 270.00, "wHigh": 294.18, "mLow": 262.57, "mHigh": 309.54, "qLow": 259.00, "qHigh": 378.00, "avg": 318.00,
+      "pe": "18.1x 27E", "cap": "$3.37T", "risk": 5, "conviction": "High", "stance": "Accumulate Mon Gap (-2% to -4%)", "isBuy": true,
+      "buyZone": "$270.00–$276.00", "truckZone": "$258.00–$265.00", "invalid": "<$253.00 (-10% close)",
+      "bull": "18.1x 27E GARP fortress with +103% YoY Cloud growth—insulated from oil/commodity margin squeeze.",
+      "bear": "Broad CTA/vol-control selling at Monday's open can drag mega-caps -2% to -4% initially.",
+      "council": "Top Monday war-gap accumulation target at $270–$276 after the opening 30 min."
+    },
+    {
+      "ticker": "MSFT", "tv": "NASDAQ:MSFT", "name": "Microsoft Corp.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 450.20, "chg1d": "0.00%", "ytd": "0.0%", "ath": 559.15, "athDate": "2026 Peak", "dd": "-19.5%",
+      "wLow": 436.00, "wHigh": 465.74, "mLow": 422.29, "mHigh": 482.00, "qLow": 418.00, "qHigh": 530.00, "avg": 469.50,
+      "pe": "23.3x", "cap": "$3.36T", "risk": 4, "conviction": "High", "stance": "Defensive Tech Anchor (-2% to -3%)", "isBuy": true,
+      "buyZone": "$436.00–$442.00", "truckZone": "$418.00–$428.00", "invalid": "<$410.00 (-9% close)",
+      "bull": "Decade-low Price/Operating Income with ~20% growth and zero direct energy-cost exposure.",
+      "bear": "Rate-sensitive if Brent >$100 pushes breakevens and 10Y yields sharply higher.",
+      "council": "Defensive Big Tech core; bid Monday war-gap pullbacks at $436–$442."
+    },
+    {
+      "ticker": "NVDA", "tv": "NASDAQ:NVDA", "name": "Nvidia Corp. (S. 6088 Tiered + CES)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 134.85, "chg1d": "0.00%", "ytd": "0.0%", "ath": 243.37, "athDate": "Oct 6, 2026", "dd": "-44.6%",
+      "wLow": 134.50, "wHigh": 143.20, "mLow": 118.25, "mHigh": 168.00, "qLow": 118.25, "qHigh": 243.37, "avg": 171.20,
+      "pe": "9.8x Fwd", "cap": "$3.24T", "risk": 8, "conviction": "High", "stance": "Buy CES Dip ($128–$132)", "isBuy": true,
+      "buyZone": "$128.00–$132.00", "truckZone": "$120.00–$125.00", "invalid": "<$118.00 (52W break)",
+      "bull": "S. 6088 fine print leaves H100/H200 licensable while ex-China hyperscalers absorb B200 allocation; CES 2027 catalyst Mon–Tue.",
+      "bear": "China's Jan 10 rare-earth pause expiry and war-shock beta cap near-term multiple expansion.",
+      "council": "Bid Monday's opening war-gap flush into $128–$132 ahead of CES 2027."
+    },
+    {
+      "ticker": "ASML", "tv": "NASDAQ:ASML", "name": "ASML Holding N.V. (150-Day Ally Window)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 1382.00, "chg1d": "0.00%", "ytd": "0.0%", "ath": 1580.00, "athDate": "2026 Peak", "dd": "-12.5%",
+      "wLow": 1334.00, "wHigh": 1425.00, "mLow": 1290.00, "mHigh": 1460.00, "qLow": 1210.00, "qHigh": 1580.00, "avg": 1395.00,
+      "pe": "22.6x 27E", "cap": "$526B", "risk": 6, "conviction": "High", "stance": "Wait Mon (-3% to -5% Gap)", "isBuy": true,
+      "buyZone": "$1,315–$1,340", "truckZone": "$1,255–$1,285", "invalid": "<$1,230.00 (-11% close)",
+      "bull": "S. 6088's 150-day Netherlands/Japan compliance period averts a Q1 booking cliff, preserving backlog visibility.",
+      "bear": "European equity gap-down on Iran strikes + 5.06% yields keep multiples sensitive.",
+      "council": "Bid Monday's -3% to -5% war-gap flush at $1,315–$1,340."
+    },
+    {
+      "ticker": "AAPL", "tv": "NASDAQ:AAPL", "name": "Apple Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 338.30, "chg1d": "0.00%", "ytd": "0.0%", "ath": 350.00, "athDate": "Dec 2026", "dd": "-3.3%",
+      "wLow": 335.00, "wHigh": 349.00, "mLow": 318.00, "mHigh": 350.00, "qLow": 295.00, "qHigh": 350.00, "avg": 317.80,
+      "pe": "33.1x", "cap": "$5.06T", "risk": 5, "conviction": "Cautious", "stance": "Hold Legacy / Rate-Capped", "isBuy": false,
+      "buyZone": "$310–$322", "truckZone": "$280–$295", "invalid": "<$305.00 (trend break)",
+      "bull": "Safe-haven balance sheet tends to outperform high-beta tech on war-shock opens.",
+      "bear": "33.1x P/E offers limited cushion if $98+ oil keeps 10Y yields >5.06%.",
+      "council": "Hold core only; rotate fresh capital into Energy/Defense/Gold or MSFT/GOOGL dips."
+    },
+    {
+      "ticker": "AMZN", "tv": "NASDAQ:AMZN", "name": "Amazon.com Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 269.40, "chg1d": "0.00%", "ytd": "0.0%", "ath": 287.20, "athDate": "2026 Peak", "dd": "-6.2%",
+      "wLow": 260.00, "wHigh": 276.80, "mLow": 248.00, "mHigh": 276.80, "qLow": 236.00, "qHigh": 287.20, "avg": 260.60,
+      "pe": "31.1x", "cap": "$2.84T", "risk": 5, "conviction": "High", "stance": "Hold / Bid War-Gap Pullbacks", "isBuy": true,
+      "buyZone": "$252–$260", "truckZone": "$228–$240", "invalid": "<$245.00 (HL break)",
+      "bull": "AWS FCF durability insulates long-term thesis.",
+      "bear": "Retail logistics face fuel-cost headwinds if Brent holds $95–$102.",
+      "council": "Wait past Monday's open; add only into $252–$260 weakness."
+    },
+    {
+      "ticker": "META", "tv": "NASDAQ:META", "name": "Meta Platforms Inc.", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 698.50, "chg1d": "0.00%", "ytd": "0.0%", "ath": 779.82, "athDate": "2026 Peak", "dd": "-10.4%",
+      "wLow": 690.00, "wHigh": 723.00, "mLow": 655.00, "mHigh": 725.00, "qLow": 620.00, "qHigh": 779.82, "avg": 691.20,
+      "pe": "27.1x", "cap": "$1.76T", "risk": 6, "conviction": "High", "stance": "Bid Mon Gap ($670–$688)", "isBuy": true,
+      "buyZone": "$670–$688", "truckZone": "$620–$650", "invalid": "<$630.00 (range break)",
+      "bull": "Self-funded AI-ad cash flow engine with minimal direct commodity/supply-chain exposure.",
+      "bear": "High-beta Nasdaq sensitivity on geopolitical gap-downs.",
+      "council": "Stagger bids at $670–$688 once Monday's opening 30 min settles."
+    },
+    {
+      "ticker": "TSLA", "tv": "NASDAQ:TSLA", "name": "Tesla Inc. (Q4 Deliveries Due TODAY)", "cat": "tech", "sym": "$", "dec": 2,
+      "cur": 389.99, "chg1d": "0.00%", "ytd": "0.0%", "ath": 488.54, "athDate": "Dec 2024", "dd": "-20.2%",
+      "wLow": 374.00, "wHigh": 398.00, "mLow": 352.00, "mHigh": 405.00, "qLow": 330.00, "qHigh": 438.00, "avg": 380.20,
+      "pe": "86x+", "cap": "$1.25T", "risk": 9, "conviction": "Bearish", "stance": "Event Risk / Fade Delivery Beat", "isBuy": false,
+      "buyZone": "$378–$382 (pivot)", "truckZone": "$362–$372 (exhaustion)", "invalid": "<$355.00 (breakdown)",
+      "bull": "Q4 deliveries due later TODAY (481.9k est / 483.9k for record); Giga Shanghai hit 1M/364d & Supercharger +27% YoY.",
+      "bear": "Seat 2: Even a record beat is a fundamental fade—$27B 2027 capex & negative FCF through 2029 at 5.06% yields; ±4.9% Mon swing.",
+      "council": "Fade any Monday delivery pop into $405–$409; break <$381.72 targets $362–$372."
+    },
+    {
+      "ticker": "IMB.L", "tv": "LSE:IMB", "name": "Imperial Brands PLC (War-Shock Shelter)", "cat": "catalyst", "sym": "£", "dec": 2,
+      "cur": 38.65, "chg1d": "0.00%", "ytd": "0.0%", "ath": 39.10, "athDate": "Dec 2026", "dd": "-1.2%",
+      "wLow": 35.40, "wHigh": 39.10, "mLow": 33.20, "mHigh": 39.10, "qLow": 30.50, "qHigh": 39.10, "avg": 34.90,
+      "pe": "12.5x", "cap": "£29.3B", "risk": 3, "conviction": "High", "stance": "Top War-Shock Shelter (£40 Arb)", "isBuy": true,
+      "buyZone": "£37.50–£38.65", "truckZone": "£34.00–£35.50", "invalid": "<£34.00 (deal break)",
+      "bull": "Hard £40 cash floor (Jan 15 firm offer deadline) + inelastic demand = premier shelter from Iran war & $98 oil.",
+      "bear": "GBP/USD volatility if DXY surges past 108 on Monday.",
+      "council": "Seat 2 top defensive war-shock anchor alongside Gold, Energy & FCX."
+    },
+    {
+      "ticker": "AMD", "tv": "NASDAQ:AMD", "name": "Advanced Micro Devices (CES Keynote Mon)", "cat": "catalyst", "sym": "$", "dec": 2,
+      "cur": 118.55, "chg1d": "0.00%", "ytd": "0.0%", "ath": 227.30, "athDate": "Mar 2024", "dd": "-47.8%",
+      "wLow": 118.00, "wHigh": 134.00, "mLow": 118.00, "mHigh": 148.00, "qLow": 118.00, "qHigh": 174.00, "avg": 143.00,
+      "pe": "22.8x Fwd", "cap": "$192B", "risk": 8, "conviction": "Medium", "stance": "Tactical CES Setup (-3% to -5% Gap)", "isBuy": false,
+      "buyZone": "$112.50–$115.00", "truckZone": "$106.50–$109.00", "invalid": "<$104.00 (-12% close)",
+      "bull": "Seat 2 best near-term semi tactical setup: MI300X/325X remain licensable under S. 6088 + Mon/Tue CES 2027 keynotes.",
+      "bear": "MI350X banned for China; war-shock open could briefly sweep $118 support.",
+      "council": "Tactical CES trade only on a Monday -3% to -5% flush ($112.50–$115.00)."
+    },
+    {
+      "ticker": "BTC", "tv": "BINANCE:BTCUSDT", "name": "Bitcoin (LIVE · <$47k War Selloff · Fear 12)", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 46844, "chg1d": "-4.67%", "ytd": "-8.5%", "ath": 126198, "athDate": "Oct 2025", "dd": "-62.9%",
+      "wLow": 45200, "wHigh": 51450, "mLow": 40864, "mHigh": 60200, "qLow": 40864, "qHigh": 83100, "avg": 60000,
+      "pe": "N/A", "cap": "$936B", "risk": 8, "conviction": "High", "stance": "25% Truck Bid / Wait Sun 23:00 UTC", "isBuy": true,
+      "buyZone": "$46,000–$46,800", "truckZone": "$44,400–$46,000", "invalid": "<$43,500 (capitulation)",
+      "bull": "Fear & Greed collapsed to 12; $45k–$47k nears miner-margin/institutional support; yesterday's <$48.5k stop preserved capital.",
+      "bear": "Thin weekend books + Sunday 23:00 UTC Brent oil gap-up risk a secondary 'Sunday Scaries' liquidation wick.",
+      "council": "Rest 25% limit bids at $46.0k–$46.8k today; keep 75% dry powder for Sunday 23:00 UTC futures open flush."
+    },
+    {
+      "ticker": "ETH", "tv": "BINANCE:ETHUSDT", "name": "Ethereum (LIVE · $1,530 War Selloff)", "cat": "crypto", "sym": "$", "dec": 0,
+      "cur": 1530, "chg1d": "-3.91%", "ytd": "-7.2%", "ath": 4950, "athDate": "Aug 2025", "dd": "-69.1%",
+      "wLow": 1440, "wHigh": 1659, "mLow": 1350, "mHigh": 2000, "qLow": 1350, "qHigh": 2750, "avg": 1930,
+      "pe": "N/A", "cap": "$185B", "risk": 8, "conviction": "Medium", "stance": "25% Bid / Wait Sun 23:00 UTC", "isBuy": false,
+      "buyZone": "$1,480–$1,520", "truckZone": "$1,420–$1,480", "invalid": "<$1,380 (breakdown)",
+      "bull": "Testing $1,536.27 rebound trigger after -69.1% ATH drawdown.",
+      "bear": "Broke our $1,550 NYE trap stop; high Sunday night futures contagion risk.",
+      "council": "Rest small 25% bids at $1,480–$1,520; save 75% for Sunday night oil-open wicks."
+    },
+    {
+      "ticker": "SOL", "tv": "BINANCE:SOLUSDT", "name": "Solana (LIVE · #1 DEX Vol · $57.63)", "cat": "crypto", "sym": "$", "dec": 2,
+      "cur": 57.63, "chg1d": "-3.68%", "ytd": "-6.3%", "ath": 294.00, "athDate": "Jan 2025", "dd": "-80.4%",
+      "wLow": 55.20, "wHigh": 61.96, "mLow": 52.00, "mHigh": 74.00, "qLow": 52.00, "qHigh": 118.00, "avg": 76.40,
+      "pe": "N/A", "cap": "$34.4B", "risk": 9, "conviction": "Medium", "stance": "Top Rebound Beta · 25% Bid", "isBuy": false,
+      "buyZone": "$55.50–$57.00", "truckZone": "$53.50–$55.50", "invalid": "<$51.50 (cascade)",
+      "bull": "Sharpest fundamental disconnect—starts 2027 as #1 DEX volume leader among 169 blockchains (top rebound beta once oil stabilizes).",
+      "bear": "Broke $58.80 stop; faces $58.72 resistance and Sunday futures liquidation risk.",
+      "council": "Rest 25% limit bids at $55.50–$57.00; keep 75% dry powder for Sunday 23:00 UTC."
+    }
+  ],
+  "geopolitics": [
+    { "region": "Middle East / Iran / US-Israel", "impact": "HIGH", "title": "BREAKING: US & Israel Launch New Wave of Strikes on Iran ('Operation Epic Fury'); 13+ Killed", "detail": "President Trump confirmed Saturday (Jan 2) that the US and Israel resumed military strikes against Iran via missiles, aircraft, and drones—killing at least 13 people and prompting protests in Tehran plus a US Embassy Jerusalem security alert. Shifting from proxy friction to direct sovereign war puts Brent ($90.33 Dec 31) at risk of gapping to $95–$102+/bbl Sunday night." },
+    { "region": "Europe / Ukraine / Russia", "impact": "HIGH", "title": "New Year Truce Expires: Missile Alerts Return to Kyiv & Russian Strike Hits Sumy (11 Injured)", "detail": "Immediately after the 48-hour New Year ceasefire expired Jan 1 at 22:01 CET, missile alerts sounded across Ukraine and an overnight Jan 2 Russian strike hit a building in Sumy (injuring 11, 54 rescued). US EUCOM noted no mass long-range strikes occurred during the 48h window ahead of the Jan 5–7 Orthodox Christmas ceasefire." },
+    { "region": "US / China / Semis", "impact": "HIGH", "title": "S. 6088 Officially Law Unsigned: B200/MI350X Banned, H100/H200 Licensable, 150-Day Ally Window", "detail": "The Export Controls Modernization Act officially became US law without Trump's signature. Fine print confirms a tiered haircut—banning NVDA B200 & AMD MI350X for China while keeping H100/H200 & MI300X/325X licensable (15-day Congress notice, 50% US sales cap) and granting allies (ASML) a 150-day compliance window. Watch China's Jan 10 rare-earth pause expiry." },
+    { "region": "US / Cuba / Trade", "impact": "MEDIUM", "title": "Raul Castro Urges Cuban Unity; 15% US Refined Copper Tariff & 15-Yr Chinese Auto Ban Live", "detail": "Following Trump's War Powers Notice on Cuba, former president Raul Castro urged Cubans to unite. Meanwhile, Trump's 15% refined copper tariff (+10.1% copper, FCX +12.5%) and 15-year US Chinese vehicle ban add fresh supply-side inflation into Monday's reopen." }
+  ],
+  "movers": [
+    { "ticker": "BTC / ETH / SOL (LIVE)", "move": "-4.7% / -3.9% / -3.7%", "tone": "down", "detail": "Crypto acted as the 24/7 war-shock liquidity valve on US–Israel strikes on Iran—BTC fell to $46,844 (Fear plunged 19 -> 12), ETH to $1,530, SOL to $57.63." },
+    { "ticker": "TSLA (Event Today)", "move": "$389.99 (±4.9% Est)", "tone": "warn", "detail": "Q4 2026 deliveries expected later today (Sat Jan 2): 481.9k consensus vs 483.9k needed for a 2026 record; Seat 2 views any beat as a fundamental fade at 5.06% yields." },
+    { "ticker": "Brent / Gold / EUR (Sun Open)", "move": "$95–$102 / $3,650+ / 1.048?", "tone": "warn", "detail": "Sunday 23:00 UTC futures open faces massive war-escalation repricing across oil, gold, EUR/USD, and defense/energy stocks." },
+    { "ticker": "NVDA / AMD / ASML (Mon + CES)", "move": "S. 6088 Fine Print + CES", "tone": "up", "detail": "Tiered S. 6088 rules (H200/MI300X licensable, 150-day ally window) soften the cliff ahead of Mon–Tue CES 2027 keynotes (AMD/Intel)." }
+  ],
+  "calendar": [
+    { "when": "Sat Jan 2 · Later Today", "event": "Tesla Q4 & Full-Year 2026 Vehicle Deliveries (481.9k Est / 483.9k for Record) + Iran Retaliation Watch", "assets": "TSLA ($389.99), Crypto (24/7)", "impact": "HIGH" },
+    { "when": "Sun Jan 3 · 23:00 UTC (00:00 CET)", "event": "Global Futures Reopen (Brent, Gold, ES, NQ, EUR/USD) — First Price Discovery on US–Israel Iran Strikes", "assets": "Brent ($90.33), Gold ($3,586), EUR/USD (1.0575), BTC", "impact": "HIGH" },
+    { "when": "Mon Jan 4 · All Day", "event": "First 2027 Equity Session (Xetra/VWCE, London, Wall Street) + CES 2027 Media Days (AMD/Intel)", "assets": "VWCE, SPY, QQQ, NVDA, AMD, ASML, TSLA, Energy/Defense", "impact": "HIGH" },
+    { "when": "Tue Jan 5 – Wed Jan 6", "event": "US ISM Mfg & JOLTS (Tue) -> Euro Area Dec CPI (Prior 3.7%) & US ADP (Wed) + Ukraine Orthodox Truce", "assets": "EUR/USD, STOXX 600, US 10Y (5.06%), Gold", "impact": "HIGH" },
+    { "when": "Thu Jan 7 – Fri Jan 8 (14:30 CET)", "event": "US ISM Services (Thu) -> US Nonfarm Payrolls (NFP, Fri Jan 8) — Tiebreaker for Jan 27 Fed Hike", "assets": "All Global Equities, US 10Y, DXY, Gold, Crypto", "impact": "HIGH" }
+  ]
+}
